@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Park's All</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #1a73e8;
@@ -171,26 +171,32 @@
     .btn-action-icon:hover { background: #f1f5f9; color: var(--text); }
     .btn-action-del:hover { background: #fee2e2; color: var(--red); border-color: #fecaca; }
 
+    /* 알파벳 아이콘 배지 [G][R][W][N][K][E][B][P] */
     .badge-icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
+      width: 24px;
       height: 24px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 12px;
+      font-weight: 800;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
       transition: transform 0.1s;
+      letter-spacing: -0.02em;
     }
     .badge-icon:hover { transform: scale(1.08); }
-    .badge-google { background: #fee2e2; border-color: #fecaca; }
-    .badge-greview { background: #ffedd5; border-color: #fed7aa; }
-    .badge-wiki { background: #f1f5f9; border-color: #cbd5e1; }
-    .badge-namu { background: #dcfce7; border-color: #bbf7d0; }
-    .badge-kino { background: #e0e7ff; border-color: #c7d2fe; }
-    .badge-kbs { background: #e0f2fe; border-color: #bae6fd; }
+    .badge-g { background: #fee2e2; border-color: #fecaca; color: #dc2626; } /* 구글 */
+    .badge-r { background: #ffedd5; border-color: #fed7aa; color: #ea580c; } /* 리뷰 */
+    .badge-w { background: #f1f5f9; border-color: #cbd5e1; color: #334155; } /* 위키 */
+    .badge-n { background: #dcfce7; border-color: #bbf7d0; color: #16a34a; } /* 나무위키 */
+    .badge-k { background: #e0e7ff; border-color: #c7d2fe; color: #4338ca; } /* 키노시네 */
+    .badge-e { background: #fce7f3; border-color: #fbcfe8; color: #db2777; } /* 에이가 */
+    .badge-b { background: #e0f2fe; border-color: #bae6fd; color: #0284c7; } /* 바이두 */
+    .badge-p { background: #f3e8ff; border-color: #e9d5ff; color: #7e22ce; } /* 프레스키트 */
 
     .movie-meta-row {
       display: flex;
@@ -285,7 +291,8 @@
       justify-content: center;
       background: #f8fafc;
       border-right: 1px solid var(--border);
-      font-size: 14px;
+      font-size: 13px;
+      font-weight: 800;
       flex-shrink: 0;
       user-select: none;
     }
@@ -642,7 +649,7 @@
     </div>
   </div>
 
-  <!-- 메인 2: 작업완료 창고 뷰 -->
+  <!-- 메인 2: 작업완료 창고 뷰 (최신순) -->
   <div id="viewArchive" style="display: none;">
     <div class="card">
       <div class="card-title">
@@ -734,32 +741,40 @@
       </div>
 
       <div style="margin: 14px 0 8px 0; font-size: 13px; font-weight: 700; color: var(--text);">
-        🔗 기본 사이트 링크 (아이콘 입력)
+        🔗 기본 사이트 링크 [G][R][W][N][K][E][B][P]
       </div>
 
       <div class="icon-input-group">
-        <span class="input-icon-label" title="구글">🌐</span>
-        <input type="url" id="newGoogleUrl" placeholder="구글 정보 URL">
+        <span class="input-icon-label" style="color:#dc2626;" title="구글">G</span>
+        <input type="url" id="newGoogleUrl" placeholder="구글 (Google) 정보 URL">
       </div>
       <div class="icon-input-group">
-        <span class="input-icon-label" title="구글리뷰">⭐</span>
-        <input type="url" id="newGoogleReviewUrl" placeholder="구글 관람평 / 리뷰 URL">
+        <span class="input-icon-label" style="color:#ea580c;" title="리뷰">R</span>
+        <input type="url" id="newGoogleReviewUrl" placeholder="리뷰 (Google Review) URL">
       </div>
       <div class="icon-input-group">
-        <span class="input-icon-label" title="위키">📖</span>
-        <input type="url" id="newWikiUrl" placeholder="위키백과 URL">
+        <span class="input-icon-label" style="color:#334155;" title="위키">W</span>
+        <input type="url" id="newWikiUrl" placeholder="위키 (Wikipedia) URL">
       </div>
       <div class="icon-input-group">
-        <span class="input-icon-label" title="나무위키">🌳</span>
-        <input type="url" id="newNamuUrl" placeholder="나무위키 URL">
+        <span class="input-icon-label" style="color:#16a34a;" title="나무위키">N</span>
+        <input type="url" id="newNamuUrl" placeholder="나무위키 (Namuwiki) URL">
       </div>
       <div class="icon-input-group">
-        <span class="input-icon-label" title="Kinocine">🎬</span>
-        <input type="url" id="newKinoUrl" placeholder="Kinocine 리뷰 URL">
+        <span class="input-icon-label" style="color:#4338ca;" title="키노시네">K</span>
+        <input type="url" id="newKinoUrl" placeholder="키노시네 (Kinocine) URL">
       </div>
       <div class="icon-input-group">
-        <span class="input-icon-label" title="KBS">📺</span>
-        <input type="url" id="newKbsUrl" placeholder="KBS 기사 / 리뷰 URL">
+        <span class="input-icon-label" style="color:#db2777;" title="에이가">E</span>
+        <input type="url" id="newEigaUrl" placeholder="에이가 (Eiga.com) URL">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#0284c7;" title="바이두">B</span>
+        <input type="url" id="newBaiduUrl" placeholder="바이두 (Baidu) URL">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#7e22ce;" title="프레스키트">P</span>
+        <input type="url" id="newPressUrl" placeholder="프레스키트 (Press Kit) URL">
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin: 16px 0 8px 0;">
@@ -835,7 +850,9 @@
               id: t["할일ID"] || 'task_' + idx,
               text: t["할일내용"] || '',
               status: t["완료여부"] ? 'done' : (t["키핑여부"] ? 'keep' : 'active'),
-              priority: t["우선순위"] || (idx + 1)
+              priority: t["우선순위"] || (idx + 1),
+              note: t["비고"] || '',
+              completedAt: t["완료일시"] || 0
             }));
           }
           renderTodoBoard();
@@ -891,19 +908,21 @@
   function getPlatformBadgesHTML(movie, size = 'default') {
     if (!movie) return '';
     const badges = [
-      { key: "URL1", icon: "🌐", title: "구글 정보", class: "badge-google", defaultUrl: `https://www.google.com/search?q=${encodeURIComponent(movie["영화제목"])}` },
-      { key: "URL2", icon: "⭐", title: "구글 관람평/리뷰", class: "badge-greview", defaultUrl: `https://www.google.com/search?q=${encodeURIComponent(movie["영화제목"] + " 리뷰")}` },
-      { key: "URL3", icon: "📖", title: "위키백과", class: "badge-wiki", defaultUrl: movie["URL3"] },
-      { key: "URL4", icon: "🌳", title: "나무위키", class: "badge-namu", defaultUrl: movie["URL4"] },
-      { key: "URL5", icon: "🎬", title: "Kinocine 리뷰", class: "badge-kino", defaultUrl: movie["URL5"] },
-      { key: "URL6", icon: "📺", title: "KBS 기사/리뷰", class: "badge-kbs", defaultUrl: movie["URL6"] }
+      { key: "URL1", icon: "G", title: "구글 (Google)", class: "badge-g", defaultUrl: `https://www.google.com/search?q=${encodeURIComponent(movie["영화제목"])}` },
+      { key: "URL2", icon: "R", title: "리뷰 (Google Review)", class: "badge-r", defaultUrl: `https://www.google.com/search?q=${encodeURIComponent(movie["영화제목"] + " 리뷰")}` },
+      { key: "URL3", icon: "W", title: "위키 (Wikipedia)", class: "badge-w", defaultUrl: movie["URL3"] },
+      { key: "URL4", icon: "N", title: "나무위키 (Namuwiki)", class: "badge-n", defaultUrl: movie["URL4"] },
+      { key: "URL5", icon: "K", title: "키노시네 (Kinocine)", class: "badge-k", defaultUrl: movie["URL5"] },
+      { key: "URL6", icon: "E", title: "에이가 (Eiga.com)", class: "badge-e", defaultUrl: movie["URL6"] },
+      { key: "URL7", icon: "B", title: "바이두 (Baidu)", class: "badge-b", defaultUrl: movie["URL7"] },
+      { key: "URL8", icon: "P", title: "프레스키트 (Press Kit)", class: "badge-p", defaultUrl: movie["URL8"] }
     ];
 
     let html = '';
     badges.forEach(b => {
       const link = movie[b.key] || b.defaultUrl;
       if (link) {
-        const style = size === 'small' ? 'width:22px; height:20px; font-size:11px;' : '';
+        const style = size === 'small' ? 'width:20px; height:20px; font-size:10px;' : '';
         html += `<a href="${link}" target="_blank" class="badge-icon ${b.class}" style="${style}" title="${b.title}" onclick="event.stopPropagation()">${b.icon}</a>`;
       }
     });
@@ -999,7 +1018,9 @@
     document.getElementById('newWikiUrl').value = currentMovie["URL3"] || '';
     document.getElementById('newNamuUrl').value = currentMovie["URL4"] || '';
     document.getElementById('newKinoUrl').value = currentMovie["URL5"] || '';
-    document.getElementById('newKbsUrl').value = currentMovie["URL6"] || '';
+    document.getElementById('newEigaUrl').value = currentMovie["URL6"] || '';
+    document.getElementById('newBaiduUrl').value = currentMovie["URL7"] || '';
+    document.getElementById('newPressUrl').value = currentMovie["URL8"] || '';
 
     const dynContainer = document.getElementById('dynamicReviewsContainer');
     dynContainer.innerHTML = '';
@@ -1062,7 +1083,9 @@
     document.getElementById('newWikiUrl').value = '';
     document.getElementById('newNamuUrl').value = '';
     document.getElementById('newKinoUrl').value = '';
-    document.getElementById('newKbsUrl').value = '';
+    document.getElementById('newEigaUrl').value = '';
+    document.getElementById('newBaiduUrl').value = '';
+    document.getElementById('newPressUrl').value = '';
 
     const dynContainer = document.getElementById('dynamicReviewsContainer');
     dynContainer.innerHTML = '';
@@ -1163,7 +1186,9 @@
       document.getElementById('newWikiUrl').value.trim(),
       document.getElementById('newNamuUrl').value.trim(),
       document.getElementById('newKinoUrl').value.trim(),
-      document.getElementById('newKbsUrl').value.trim()
+      document.getElementById('newEigaUrl').value.trim(),
+      document.getElementById('newBaiduUrl').value.trim(),
+      document.getElementById('newPressUrl').value.trim()
     ];
 
     const rows = document.querySelectorAll('.review-dynamic-row');
@@ -1314,7 +1339,7 @@
     }
   }
 
-  /* ================== 창고 (작업 완료) 로직 ================== */
+  /* ================== 창고 (작업 완료 - 최신순) 로직 ================== */
   function renderArchiveView() {
     const container = document.getElementById('archiveListContainer');
     const totalCountSpan = document.getElementById('archiveTotalCount');
@@ -1331,9 +1356,11 @@
       return;
     }
 
-    // 영/숫자/가나다(한글) 정렬
+    // 최신순 정렬: 숫자(타임스탬프)와 시트 날짜 문자열 모두 지원
     const sortedDone = [...doneTasks].sort((a, b) => {
-      return a.text.localeCompare(b.text, 'ko', { numeric: true, sensitivity: 'base' });
+      const timeA = a.completedAt ? new Date(String(a.completedAt).replace(/-/g, '/')).getTime() || Number(a.completedAt) || 0 : 0;
+      const timeB = b.completedAt ? new Date(String(b.completedAt).replace(/-/g, '/')).getTime() || Number(b.completedAt) || 0 : 0;
+      return timeB - timeA;
     });
 
     const displayList = sortedDone.slice(0, archivePageSize);
@@ -1344,7 +1371,7 @@
       const clickableClass = isMovie ? 'todo-row-clickable' : '';
       const clickAttr = isMovie ? `onclick="goToMovieDetailIfMatches('${escapeHtml(t.text)}')"` : '';
 
-      // 등록된 영화인 경우 아이콘 배지 추출 (크기 축소)
+      // 등록된 영화인 경우 알파벳 아이콘 배지 추출 (크기 축소)
       let badgesHtml = '';
       if (isMovie) {
         badgesHtml = `<span style="display:inline-flex; gap:3px; margin-left:4px;">${getPlatformBadgesHTML(movieData, 'small')}</span>`;
@@ -1397,7 +1424,8 @@
         id: 'task_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
         text: text,
         status: 'active',
-        priority: tasks.length + 1
+        priority: tasks.length + 1,
+        note: ''
       });
     });
 
@@ -1411,7 +1439,8 @@
       id: 'task_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
       text: text,
       status: 'active',
-      priority: tasks.length + 1
+      priority: tasks.length + 1,
+      note: ''
     });
     renderTodoBoard();
     syncTodoServer();
@@ -1446,9 +1475,19 @@
   }
 
   function setTaskStatus(id, newStatus) {
-    const target = tasks.find(t => t.id === id);
-    if (target) {
+    const targetIdx = tasks.findIndex(t => t.id === id);
+    if (targetIdx > -1) {
+      const target = tasks[targetIdx];
       target.status = newStatus;
+
+      if (newStatus === 'done') {
+        target.completedAt = Date.now();
+        tasks.splice(targetIdx, 1);
+        tasks.unshift(target);
+      } else {
+        target.completedAt = "";
+      }
+
       renderTodoBoard();
       if (document.getElementById('viewArchive').style.display === 'block') {
         renderArchiveView();
