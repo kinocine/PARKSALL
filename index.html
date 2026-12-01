@@ -201,7 +201,7 @@
     .movie-meta-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-size: 13px;
       color: var(--subtext);
     }
@@ -219,10 +219,23 @@
       transition: all 0.2s;
     }
     .meta-action-btn:hover { background: #f1f5f9; }
-    .meta-action-btn.active-target {
+    .meta-action-btn:active { transform: scale(0.94); }
+
+    /* 스핀판 버튼: 미포함 시 흑백, 포함 시 컬러 */
+    #btnMovieTargetToggle {
+      filter: grayscale(100%);
+      opacity: 0.45;
+      background: #f8fafc;
+    }
+    #btnMovieTargetToggle:hover {
+      opacity: 0.75;
+    }
+    #btnMovieTargetToggle.active-target {
+      filter: grayscale(0%);
+      opacity: 1;
       background: #eff6ff;
       border-color: var(--primary);
-      filter: drop-shadow(0 0 2px rgba(26,115,232,0.4));
+      box-shadow: 0 0 0 1px rgba(26, 115, 232, 0.2);
     }
 
     /* 리뷰 리스트 */
@@ -319,19 +332,25 @@
     .target-toggle-icon {
       font-size: 18px;
       filter: grayscale(100%);
-      transition: filter 0.2s;
+      opacity: 0.45;
+      transition: all 0.2s;
     }
-    .target-toggle-icon.active { filter: grayscale(0%); }
+    .target-toggle-icon.active {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
 
-    /* 매체 리뷰 동적 행 스타일 */
+    /* 매체 리뷰 동적 행 스타일 (균등 3분할) */
     .review-dynamic-row {
       display: flex;
-      gap: 4px;
-      margin-bottom: 6px;
+      gap: 6px;
+      margin-bottom: 8px;
       align-items: center;
     }
     .review-dynamic-row input {
-      padding: 7px 8px;
+      flex: 1;
+      min-width: 0;
+      padding: 8px 9px;
       border: 1px solid var(--border);
       border-radius: 6px;
       font-size: 12px;
@@ -345,7 +364,7 @@
     }
     .btn-circle-action {
       width: 24px;
-      height: 28px;
+      height: 30px;
       border-radius: 5px;
       border: 1px solid var(--border);
       background: #ffffff;
@@ -602,6 +621,28 @@
       font-weight: 600;
       display: none;
     }
+
+    /* 토스트 메시지 */
+    .copy-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.9);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .copy-toast.show {
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
@@ -697,6 +738,7 @@
           <span>개봉일: <strong id="detailReleaseDateText">미정</strong></span>
           <button class="meta-action-btn" onclick="switchView('timeline')" title="개봉일 목록">📅</button>
           <button class="meta-action-btn" id="btnMovieTargetToggle" onclick="handleToggleMoviePriority()" title="순서 추가/삭제">🎯</button>
+          <button class="meta-action-btn" onclick="copyAllMovieUrls()" title="등록된 모든 URL 복사">📋</button>
         </div>
       </div>
 
@@ -789,6 +831,8 @@
 
 </div>
 
+<div id="copyToast" class="copy-toast"></div>
+
 <script>
   const GAS_URL = "https://script.google.com/macros/s/AKfycbzzeY6T2kLpwzA-sOlwojt1_KPR2N3ekjqS0zPSlZ8UJ7XzsQ7GYTOohKf3-2_L3urR/exec";
 
@@ -810,6 +854,15 @@
 
   function showLoading(show) {
     document.getElementById('loadingStatus').style.display = show ? 'block' : 'none';
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('copyToast');
+    toast.innerText = msg;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2200);
   }
 
   function switchView(viewName) {
@@ -927,6 +980,61 @@
       }
     });
     return html;
+  }
+
+  function copyAllMovieUrls() {
+    if (!currentMovie) return;
+    const urlList = [];
+
+    // 1. 기본 사이트 URL1 ~ URL8 중 등록된 항목만 추출
+    for (let i = 1; i <= 8; i++) {
+      const u = (currentMovie[`URL${i}`] || '').trim();
+      if (u && !urlList.includes(u)) {
+        urlList.push(u);
+      }
+    }
+
+    // 2. 매체별 리뷰 링크 URL 추출
+    if (currentReviews && currentReviews.length > 0) {
+      currentReviews.forEach(r => {
+        const u = extractReviewUrl(r).trim();
+        if (u && !urlList.includes(u)) {
+          urlList.push(u);
+        }
+      });
+    }
+
+    if (urlList.length === 0) {
+      showToast("복사할 등록된 URL이 없습니다.");
+      return;
+    }
+
+    const textToCopy = urlList.join('\n');
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(textToCopy)
+        .then(() => showToast(`📋 URL ${urlList.length}개가 클립보드에 복사되었습니다.`))
+        .catch(() => fallbackCopyText(textToCopy, urlList.length));
+    } else {
+      fallbackCopyText(textToCopy, urlList.length);
+    }
+  }
+
+  function fallbackCopyText(text, count) {
+    const textArea = document.createElement("textarea");
+    textArea.value = text;
+    textArea.style.position = "fixed";
+    textArea.style.left = "-9999px";
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    try {
+      document.execCommand('copy');
+      showToast(`📋 URL ${count}개가 클립보드에 복사되었습니다.`);
+    } catch (err) {
+      alert("복사에 실패했습니다: " + err);
+    }
+    document.body.removeChild(textArea);
   }
 
   function showMovieDetail(movie, reviews) {
@@ -1099,9 +1207,9 @@
     const row = document.createElement('div');
     row.className = 'review-dynamic-row';
     row.innerHTML = `
-      <input type="text" placeholder="매체명" class="dyn-media" value="${escapeHtml(mediaVal)}" style="width: 25%;">
-      <input type="text" placeholder="기사제목" class="dyn-title" value="${escapeHtml(titleVal)}" style="width: 35%;">
-      <input type="url" placeholder="URL" class="dyn-url" value="${escapeHtml(urlVal)}" style="flex: 1;">
+      <input type="text" placeholder="매체명" class="dyn-media" value="${escapeHtml(mediaVal)}">
+      <input type="text" placeholder="기사제목" class="dyn-title" value="${escapeHtml(titleVal)}">
+      <input type="url" placeholder="URL" class="dyn-url" value="${escapeHtml(urlVal)}">
       <div class="dyn-row-btns">
         <button type="button" class="btn-circle-action btn-circle-move" onclick="moveRowUp(this)" title="위로 이동">▲</button>
         <button type="button" class="btn-circle-action btn-circle-move" onclick="moveRowDown(this)" title="아래로 이동">▼</button>
