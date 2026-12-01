@@ -189,14 +189,14 @@
       letter-spacing: -0.02em;
     }
     .badge-icon:hover { transform: scale(1.08); }
-    .badge-g { background: #fee2e2; border-color: #fecaca; color: #dc2626; } /* 구글 */
-    .badge-r { background: #ffedd5; border-color: #fed7aa; color: #ea580c; } /* 리뷰 */
-    .badge-w { background: #f1f5f9; border-color: #cbd5e1; color: #334155; } /* 위키 */
-    .badge-n { background: #dcfce7; border-color: #bbf7d0; color: #16a34a; } /* 나무위키 */
-    .badge-k { background: #e0e7ff; border-color: #c7d2fe; color: #4338ca; } /* 키노시네 */
-    .badge-e { background: #fce7f3; border-color: #fbcfe8; color: #db2777; } /* 에이가 */
-    .badge-b { background: #e0f2fe; border-color: #bae6fd; color: #0284c7; } /* 바이두 */
-    .badge-p { background: #f3e8ff; border-color: #e9d5ff; color: #7e22ce; } /* 프레스키트 */
+    .badge-g { background: #fee2e2; border-color: #fecaca; color: #dc2626; }
+    .badge-r { background: #ffedd5; border-color: #fed7aa; color: #ea580c; }
+    .badge-w { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+    .badge-n { background: #dcfce7; border-color: #bbf7d0; color: #16a34a; }
+    .badge-k { background: #e0e7ff; border-color: #c7d2fe; color: #4338ca; }
+    .badge-e { background: #fce7f3; border-color: #fbcfe8; color: #db2777; }
+    .badge-b { background: #e0f2fe; border-color: #bae6fd; color: #0284c7; }
+    .badge-p { background: #f3e8ff; border-color: #e9d5ff; color: #7e22ce; }
 
     .movie-meta-row {
       display: flex;
@@ -628,13 +628,13 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       color: #ffffff;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
       z-index: 9999;
       opacity: 0;
       pointer-events: none;
@@ -642,6 +642,89 @@
     }
     .copy-toast.show {
       opacity: 1;
+    }
+
+    /* 북마클릿 코드 안내 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9998;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      border: 1px solid var(--border);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .modal-desc {
+      font-size: 12px;
+      color: var(--subtext);
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .modal-code-box {
+      width: 100%;
+      height: 110px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: #334155;
+      resize: none;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .btn-modal-copy {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-modal-copy:hover {
+      background: var(--primary-hover);
+    }
+    .btn-modal-close {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -739,6 +822,7 @@
           <button class="meta-action-btn" onclick="switchView('timeline')" title="개봉일 목록">📅</button>
           <button class="meta-action-btn" id="btnMovieTargetToggle" onclick="handleToggleMoviePriority()" title="순서 추가/삭제">🎯</button>
           <button class="meta-action-btn" onclick="copyAllMovieUrls()" title="등록된 모든 URL 복사">📋</button>
+          <button class="meta-action-btn" onclick="openBookmarkletModal()" title="유튜브 7분+ URL 추출 북마클릿 코드 복사">📺</button>
         </div>
       </div>
 
@@ -831,10 +915,30 @@
 
 </div>
 
+<!-- 북마클릿 코드 복사 모달 -->
+<div id="bookmarkletModal" class="modal-backdrop" onclick="if(event.target===this) closeBookmarkletModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">📺 유튜브 7분 이상 URL 추출 북마클릿</span>
+      <button class="btn-action-icon" onclick="closeBookmarkletModal()">×</button>
+    </div>
+    <div class="modal-desc">
+      외부 PC나 출장지 브라우저에서도 아래 코드를 북마크(즐겨찾기) <strong>URL(주소)</strong> 칸에 붙여넣어 저장해 두면, 유튜브 검색 결과 화면에서 클릭 한 번으로 7분 이상 영상 주소만 복사할 수 있습니다.
+    </div>
+    <textarea id="bookmarkletCodeArea" class="modal-code-box" readonly onclick="this.select()"></textarea>
+    <div class="modal-actions">
+      <button class="btn-modal-close" onclick="closeBookmarkletModal()">닫기</button>
+      <button class="btn-modal-copy" onclick="copyBookmarkletCode()">코드 다시 복사</button>
+    </div>
+  </div>
+</div>
+
 <div id="copyToast" class="copy-toast"></div>
 
 <script>
   const GAS_URL = "https://script.google.com/macros/s/AKfycbzzeY6T2kLpwzA-sOlwojt1_KPR2N3ekjqS0zPSlZ8UJ7XzsQ7GYTOohKf3-2_L3urR/exec";
+
+  const YT_BOOKMARKLET_CODE = "javascript:(function(){const items=document.querySelectorAll('ytd-video-renderer');const urls=[];items.forEach(item=>{const timeEl=item.querySelector('ytd-thumbnail-overlay-time-status-renderer span, badge-shape .badge-shape-wiz__text');const linkEl=item.querySelector('a#video-title');if(timeEl&&linkEl){const parts=timeEl.innerText.trim().split(':').map(Number);let sec=0;if(parts.length===3)sec=parts[0]*3600+parts[1]*60+parts[2];else if(parts.length===2)sec=parts[0]*60+parts[1];if(sec>=420){const url=new URL(linkEl.href,location.origin);urls.push('https://www.youtube.com/watch?v='+url.searchParams.get('v'));}}});const unique=[...new Set(urls)];if(!unique.length){alert('7분 이상 동영상을 찾지 못했습니다. 스크롤을 조금 내려 영상을 불러온 뒤 다시 눌러주세요.');return;}navigator.clipboard.writeText(unique.join('\\n')).then(()=>alert('🎬 7분 이상 유튜브 URL '+unique.length+'개가 복사되었습니다!\\n\\n'+unique.join('\\n')));})();";
 
   let allMovies = [];
   let tasks = [];
@@ -849,6 +953,7 @@
   let timelineFutureCount = 5;
 
   window.onload = function() {
+    document.getElementById('bookmarkletCodeArea').value = YT_BOOKMARKLET_CODE;
     loadInitialData();
   };
 
@@ -862,7 +967,7 @@
     toast.classList.add('show');
     setTimeout(() => {
       toast.classList.remove('show');
-    }, 2200);
+    }, 2400);
   }
 
   function switchView(viewName) {
@@ -916,6 +1021,29 @@
         showLoading(false);
         console.error("데이터 로드 오류:", err);
       });
+  }
+
+  /* ================== 북마클릿 코드 복사 모달 ================== */
+  function openBookmarkletModal() {
+    document.getElementById('bookmarkletCodeArea').value = YT_BOOKMARKLET_CODE;
+    document.getElementById('bookmarkletModal').classList.add('open');
+    copyBookmarkletCode();
+  }
+
+  function closeBookmarkletModal() {
+    document.getElementById('bookmarkletModal').classList.remove('open');
+  }
+
+  function copyBookmarkletCode() {
+    const area = document.getElementById('bookmarkletCodeArea');
+    area.select();
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(YT_BOOKMARKLET_CODE)
+        .then(() => showToast("📺 유튜브 7분+ 추출 북마클릿 코드가 복사되었습니다!"))
+        .catch(() => fallbackCopyText(YT_BOOKMARKLET_CODE, null, "📺 유튜브 7분+ 추출 북마클릿 코드가 복사되었습니다!"));
+    } else {
+      fallbackCopyText(YT_BOOKMARKLET_CODE, null, "📺 유튜브 7분+ 추출 북마클릿 코드가 복사되었습니다!");
+    }
   }
 
   /* ================== 검색 & 상세 ================== */
@@ -976,7 +1104,7 @@
       const link = movie[b.key] || b.defaultUrl;
       if (link) {
         const style = size === 'small' ? 'width:20px; height:20px; font-size:10px;' : '';
-        html += `<a href="${link}" target="_blank" class="badge-icon ${b.class}" style="${style}" title="${b.title}" onclick="event.stopPropagation()">${b.icon}</a>`;
+        html += `<a href="${link}" target="_blank" rel="noopener noreferrer" class="badge-icon ${b.class}" style="${style}" title="${b.title}" onclick="event.stopPropagation()">${b.icon}</a>`;
       }
     });
     return html;
@@ -1020,7 +1148,7 @@
     }
   }
 
-  function fallbackCopyText(text, count) {
+  function fallbackCopyText(text, count, customMsg) {
     const textArea = document.createElement("textarea");
     textArea.value = text;
     textArea.style.position = "fixed";
@@ -1030,7 +1158,7 @@
     textArea.select();
     try {
       document.execCommand('copy');
-      showToast(`📋 URL ${count}개가 클립보드에 복사되었습니다.`);
+      showToast(customMsg || `📋 URL ${count}개가 클립보드에 복사되었습니다.`);
     } catch (err) {
       alert("복사에 실패했습니다: " + err);
     }
@@ -1067,7 +1195,7 @@
         const displayText = titleText ? titleText : urlText;
         
         item.innerHTML = `
-          <a href="${urlText}" target="_blank">
+          <a href="${urlText}" target="_blank" rel="noopener noreferrer">
             <span class="review-media-tag">${escapeHtml(mediaName)}</span>${escapeHtml(displayText)}
           </a>
           <span style="font-size:11px; color:#94a3b8; flex-shrink:0;">${r["작성일"] ? r["작성일"].substring(0, 10) : ''}</span>
