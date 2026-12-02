@@ -25,7 +25,7 @@
       background: var(--bg);
       color: var(--text);
       padding: 12px;
-      padding-bottom: 60px;
+      padding-bottom: 72px;
     }
     .container {
       max-width: 680px;
@@ -136,7 +136,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
     .movie-title-left {
       display: flex;
@@ -148,6 +148,13 @@
       font-size: 20px;
       font-weight: 800;
       color: #0f172a;
+    }
+    .movie-original-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--subtext);
+      margin-bottom: 10px;
+      display: none;
     }
     .movie-admin-actions {
       display: flex;
@@ -171,7 +178,7 @@
     .btn-action-icon:hover { background: #f1f5f9; color: var(--text); }
     .btn-action-del:hover { background: #fee2e2; color: var(--red); border-color: #fecaca; }
 
-    /* 알파벳 아이콘 배지 [G][R][W][N][K][E][B][P] */
+    /* 알파벳 및 제미나이 아이콘 배지 [G][R][W][N][K][E][B][P][✨] */
     .badge-icon {
       display: inline-flex;
       align-items: center;
@@ -197,6 +204,12 @@
     .badge-e { background: #fce7f3; border-color: #fbcfe8; color: #db2777; }
     .badge-b { background: #e0f2fe; border-color: #bae6fd; color: #0284c7; }
     .badge-p { background: #f3e8ff; border-color: #e9d5ff; color: #7e22ce; }
+    .badge-gemini {
+      background: linear-gradient(135deg, #eff6ff 0%, #f3e8ff 100%);
+      border-color: #c7d2fe;
+      color: #4f46e5;
+      font-size: 13px;
+    }
 
     .movie-meta-row {
       display: flex;
@@ -204,6 +217,7 @@
       gap: 6px;
       font-size: 13px;
       color: var(--subtext);
+      margin-top: 8px;
     }
     .meta-action-btn {
       background: #ffffff;
@@ -613,19 +627,28 @@
       color: var(--primary);
     }
 
-    .loading-bar {
-      text-align: center;
+    /* 하단 고정 동기화/업데이트 상태 바 */
+    .bottom-loading-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(26, 115, 232, 0.95);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
       font-size: 12px;
-      color: var(--primary);
-      margin-bottom: 8px;
-      font-weight: 600;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(26, 115, 232, 0.35);
+      z-index: 10000;
       display: none;
+      white-space: nowrap;
     }
 
     /* 토스트 메시지 */
     .copy-toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 58px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.92);
@@ -639,6 +662,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s;
+      white-space: nowrap;
     }
     .copy-toast.show {
       opacity: 1;
@@ -748,8 +772,6 @@
     </div>
   </header>
 
-  <div id="loadingStatus" class="loading-bar">데이터를 동기화 중입니다...</div>
-
   <!-- 메인 1: 순서 (스피너 & To-Do) -->
   <div id="viewTodo">
     <div class="card">
@@ -793,13 +815,13 @@
         <button class="icon-btn" onclick="switchView('todo')" style="font-size:12px; padding:3px 8px;">닫기</button>
       </div>
 
-      <button id="btnTimelinePrev" class="btn-load-more" onclick="loadPrevTimeline()" style="margin-bottom:8px; display:none;">▲ 이전 개봉작 더보기 (-5)</button>
+      <button id="btnTimelinePrev" class="btn-load-more" onclick="loadPrevTimeline()" style="margin-bottom:8px; display:none;">▲ 이전 개봉작 더보기 (-10)</button>
       
       <div id="timelinePastContainer"></div>
       <div id="timelineTodayDivider" class="timeline-today-divider">📍 오늘 기준 (Today)</div>
       <div id="timelineFutureContainer"></div>
 
-      <button id="btnTimelineNext" class="btn-load-more" onclick="loadNextTimeline()" style="margin-top:8px; display:none;">▼ 이후 개봉작 더보기 (+5)</button>
+      <button id="btnTimelineNext" class="btn-load-more" onclick="loadNextTimeline()" style="margin-top:8px; display:none;">▼ 이후 개봉작 더보기 (+10)</button>
     </div>
   </div>
 
@@ -817,6 +839,7 @@
             <div id="platformBadgesArea" style="display:inline-flex; gap:4px; flex-wrap:wrap; margin-left:4px;"></div>
           </div>
         </div>
+        <div class="movie-original-name" id="detailMovieOriginalTitle"></div>
         <div class="movie-meta-row">
           <span>개봉일: <strong id="detailReleaseDateText">미정</strong></span>
           <button class="meta-action-btn" onclick="switchView('timeline')" title="개봉일 목록">📅</button>
@@ -857,6 +880,10 @@
         <input type="text" id="newTitle" required>
       </div>
       <div class="form-group">
+        <label>원제 (Original Title)</label>
+        <input type="text" id="newOriginalTitle" placeholder="영문/원어 제목 입력 (선택)">
+      </div>
+      <div class="form-group">
         <label>개봉일</label>
         <input type="date" id="newReleaseDate">
       </div>
@@ -867,7 +894,7 @@
       </div>
 
       <div style="margin: 14px 0 8px 0; font-size: 13px; font-weight: 700; color: var(--text);">
-        🔗 기본 사이트 링크 [G][R][W][N][K][E][B][P]
+        🔗 기본 사이트 링크 [G][R][W][N][K][E][B][P][✨]
       </div>
 
       <div class="icon-input-group">
@@ -902,6 +929,10 @@
         <span class="input-icon-label" style="color:#7e22ce;" title="프레스키트">P</span>
         <input type="url" id="newPressUrl" placeholder="프레스키트 (Press Kit) URL">
       </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#4f46e5;" title="제미나이">✨</span>
+        <input type="url" id="newGeminiUrl" placeholder="제미나이 (Gemini) 질문/공유 단축 URL">
+      </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin: 16px 0 8px 0;">
         <span style="font-size: 13px; font-weight: 700; color: var(--text);">📝 매체 리뷰 동시 추가 / 순서 편집</span>
@@ -933,6 +964,8 @@
   </div>
 </div>
 
+<!-- 하단 고정 상태 안내 바 -->
+<div id="loadingStatus" class="bottom-loading-bar">정보를 업데이트 하고 있습니다...</div>
 <div id="copyToast" class="copy-toast"></div>
 
 <script>
@@ -950,15 +983,17 @@
   // 페이징 관리 변수
   let archivePageSize = 10;
   let timelinePastCount = 5;
-  let timelineFutureCount = 5;
+  let timelineFutureCount = 10;
 
   window.onload = function() {
     document.getElementById('bookmarkletCodeArea').value = YT_BOOKMARKLET_CODE;
     loadInitialData();
   };
 
-  function showLoading(show) {
-    document.getElementById('loadingStatus').style.display = show ? 'block' : 'none';
+  function showLoading(show, customText = "정보를 업데이트 하고 있습니다...") {
+    const el = document.getElementById('loadingStatus');
+    el.innerText = customText;
+    el.style.display = show ? 'block' : 'none';
   }
 
   function showToast(msg) {
@@ -987,7 +1022,7 @@
     }
     if (viewName === 'timeline') {
       timelinePastCount = 5;
-      timelineFutureCount = 5;
+      timelineFutureCount = 10;
       renderFullTimeline();
     }
     if (viewName === 'todo') {
@@ -996,7 +1031,7 @@
   }
 
   function loadInitialData() {
-    showLoading(true);
+    showLoading(true, "데이터를 동기화 중입니다...");
     fetch(`${GAS_URL}?action=getInitialData`)
       .then(res => res.json())
       .then(data => {
@@ -1054,7 +1089,7 @@
       return;
     }
 
-    showLoading(true);
+    showLoading(true, "영화 정보를 불러오는 중입니다...");
     fetch(`${GAS_URL}?action=searchMovie&title=${encodeURIComponent(query)}`)
       .then(res => res.json())
       .then(res => {
@@ -1096,7 +1131,8 @@
       { key: "URL5", icon: "K", title: "키노시네 (Kinocine)", class: "badge-k", defaultUrl: movie["URL5"] },
       { key: "URL6", icon: "E", title: "에이가 (Eiga.com)", class: "badge-e", defaultUrl: movie["URL6"] },
       { key: "URL7", icon: "B", title: "바이두 (Baidu)", class: "badge-b", defaultUrl: movie["URL7"] },
-      { key: "URL8", icon: "P", title: "프레스키트 (Press Kit)", class: "badge-p", defaultUrl: movie["URL8"] }
+      { key: "URL8", icon: "P", title: "프레스키트 (Press Kit)", class: "badge-p", defaultUrl: movie["URL8"] },
+      { key: "URL9", icon: "✨", title: "제미나이 (Gemini)", class: "badge-gemini", defaultUrl: movie["URL9"] }
     ];
 
     let html = '';
@@ -1114,8 +1150,8 @@
     if (!currentMovie) return;
     const urlList = [];
 
-    // 1. 기본 사이트 URL1 ~ URL8 중 등록된 항목만 추출
-    for (let i = 1; i <= 8; i++) {
+    // 1. 기본 사이트 URL1 ~ URL9 중 등록된 항목만 추출
+    for (let i = 1; i <= 9; i++) {
       const u = (currentMovie[`URL${i}`] || '').trim();
       if (u && !urlList.includes(u)) {
         urlList.push(u);
@@ -1171,6 +1207,18 @@
     switchView('detail');
 
     document.getElementById('detailMovieTitle').innerText = movie["영화제목"];
+
+    // 원제 표시 제어
+    const origEl = document.getElementById('detailMovieOriginalTitle');
+    const origText = (movie["원제"] || '').trim();
+    if (origText) {
+      origEl.innerText = origText;
+      origEl.style.display = 'block';
+    } else {
+      origEl.innerText = '';
+      origEl.style.display = 'none';
+    }
+
     document.getElementById('detailReleaseDateText').innerText = movie["개봉일"] ? movie["개봉일"].substring(0, 10) : "미정";
 
     // 플랫폼 배지 생성
@@ -1247,6 +1295,7 @@
     document.getElementById('btnSubmitMovieForm').innerText = "수정 내용 저장";
 
     document.getElementById('newTitle').value = currentMovie["영화제목"] || '';
+    document.getElementById('newOriginalTitle').value = currentMovie["원제"] || '';
     document.getElementById('newReleaseDate').value = currentMovie["개봉일"] ? currentMovie["개봉일"].substring(0, 10) : '';
 
     document.getElementById('newGoogleUrl').value = currentMovie["URL1"] || '';
@@ -1257,6 +1306,7 @@
     document.getElementById('newEigaUrl').value = currentMovie["URL6"] || '';
     document.getElementById('newBaiduUrl').value = currentMovie["URL7"] || '';
     document.getElementById('newPressUrl').value = currentMovie["URL8"] || '';
+    document.getElementById('newGeminiUrl').value = currentMovie["URL9"] || '';
 
     const dynContainer = document.getElementById('dynamicReviewsContainer');
     dynContainer.innerHTML = '';
@@ -1282,7 +1332,7 @@
     const confirmDelete = confirm(`⚠️ [삭제 확인]\n\n'${title}' 영화 정보를 정말 삭제하시겠습니까?\n등록된 리뷰 링크도 함께 삭제됩니다.`);
     if (!confirmDelete) return;
 
-    showLoading(true);
+    showLoading(true, "영화 정보를 삭제하고 있습니다...");
     fetch(GAS_URL, {
       method: "POST",
       body: JSON.stringify({
@@ -1313,6 +1363,7 @@
     document.getElementById('btnSubmitMovieForm').innerText = "영화 등록 완료";
 
     document.getElementById('newTitle').value = prefillTitle || '';
+    document.getElementById('newOriginalTitle').value = '';
     document.getElementById('newReleaseDate').value = '';
     document.getElementById('newGoogleUrl').value = '';
     document.getElementById('newGoogleReviewUrl').value = '';
@@ -1322,6 +1373,7 @@
     document.getElementById('newEigaUrl').value = '';
     document.getElementById('newBaiduUrl').value = '';
     document.getElementById('newPressUrl').value = '';
+    document.getElementById('newGeminiUrl').value = '';
 
     const dynContainer = document.getElementById('dynamicReviewsContainer');
     dynContainer.innerHTML = '';
@@ -1415,6 +1467,7 @@
     const title = document.getElementById('newTitle').value.trim();
     if (!title) { alert("영화 제목을 입력해주세요."); return; }
 
+    const originalTitle = document.getElementById('newOriginalTitle').value.trim();
     const releaseDate = document.getElementById('newReleaseDate').value;
     const urls = [
       document.getElementById('newGoogleUrl').value.trim(),
@@ -1424,7 +1477,8 @@
       document.getElementById('newKinoUrl').value.trim(),
       document.getElementById('newEigaUrl').value.trim(),
       document.getElementById('newBaiduUrl').value.trim(),
-      document.getElementById('newPressUrl').value.trim()
+      document.getElementById('newPressUrl').value.trim(),
+      document.getElementById('newGeminiUrl').value.trim()
     ];
 
     const rows = document.querySelectorAll('.review-dynamic-row');
@@ -1442,13 +1496,14 @@
       action: editModeOriginalTitle ? "updateMovieFull" : "saveMovieWithReview",
       originalTitle: editModeOriginalTitle || title,
       title: title,
+      origTitle: originalTitle,
       releaseDate: releaseDate,
       urls: urls,
       reviews: multiReviews,
       addToPriority: isNewMovieTargetActive
     };
 
-    showLoading(true);
+    showLoading(true, "정보를 업데이트 하고 있습니다...");
     fetch(GAS_URL, {
       method: "POST",
       body: JSON.stringify(payload)
@@ -1476,7 +1531,7 @@
 
     if (!url) { alert("리뷰 URL을 입력해주세요."); return; }
 
-    showLoading(true);
+    showLoading(true, "정보를 업데이트 하고 있습니다...");
     fetch(GAS_URL, {
       method: "POST",
       body: JSON.stringify({
@@ -1592,7 +1647,6 @@
       return;
     }
 
-    // 최신순 정렬: 숫자(타임스탬프)와 시트 날짜 문자열 모두 지원
     const sortedDone = [...doneTasks].sort((a, b) => {
       const timeA = a.completedAt ? new Date(String(a.completedAt).replace(/-/g, '/')).getTime() || Number(a.completedAt) || 0 : 0;
       const timeB = b.completedAt ? new Date(String(b.completedAt).replace(/-/g, '/')).getTime() || Number(b.completedAt) || 0 : 0;
@@ -1607,7 +1661,6 @@
       const clickableClass = isMovie ? 'todo-row-clickable' : '';
       const clickAttr = isMovie ? `onclick="goToMovieDetailIfMatches('${escapeHtml(t.text)}')"` : '';
 
-      // 등록된 영화인 경우 알파벳 아이콘 배지 추출 (크기 축소)
       let badgesHtml = '';
       if (isMovie) {
         badgesHtml = `<span style="display:inline-flex; gap:3px; margin-left:4px;">${getPlatformBadgesHTML(movieData, 'small')}</span>`;
@@ -1629,7 +1682,6 @@
       container.appendChild(row);
     });
 
-    // 10개 단위 더보기 노출 여부
     if (sortedDone.length > archivePageSize) {
       loadMoreBtn.style.display = 'block';
     } else {
@@ -1767,7 +1819,6 @@
       return;
     }
 
-    // 날짜 오름차순 정렬
     const sorted = [...allMovies].sort((a, b) => {
       const da = a["개봉일"] ? a["개봉일"].substring(0, 10) : '';
       const db = b["개봉일"] ? b["개봉일"].substring(0, 10) : '';
@@ -1777,7 +1828,6 @@
       return da.localeCompare(db);
     });
 
-    // 오늘 날짜 문자열 (YYYY-MM-DD)
     const today = new Date().toISOString().substring(0, 10);
 
     const pastList = [];
@@ -1792,22 +1842,17 @@
       }
     });
 
-    // 오늘 기준 과거 N개 (최신 과거순)
     const visiblePast = pastList.slice(Math.max(0, pastList.length - timelinePastCount));
-    // 오늘 기준 미래 N개
     const visibleFuture = futureList.slice(0, timelineFutureCount);
 
-    // 과거 렌더링
     visiblePast.forEach(m => {
       pastContainer.appendChild(createTimelineRowElement(m));
     });
 
-    // 미래 렌더링
     visibleFuture.forEach(m => {
       futureContainer.appendChild(createTimelineRowElement(m));
     });
 
-    // 버튼 표시 제어
     prevBtn.style.display = pastList.length > timelinePastCount ? 'block' : 'none';
     nextBtn.style.display = futureList.length > timelineFutureCount ? 'block' : 'none';
   }
@@ -1825,12 +1870,12 @@
   }
 
   function loadPrevTimeline() {
-    timelinePastCount += 5;
+    timelinePastCount += 10;
     renderFullTimeline();
   }
 
   function loadNextTimeline() {
-    timelineFutureCount += 5;
+    timelineFutureCount += 10;
     renderFullTimeline();
   }
 
