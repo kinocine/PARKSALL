@@ -237,12 +237,6 @@
     .meta-action-btn:hover { background: #f1f5f9; }
     .meta-action-btn:active { transform: scale(0.94); }
 
-    /* 유튜브 7분+ URL 복사 버튼 (저장된 URL이 있을 때 강조) */
-    #btnCopyYtUrls.has-yt {
-      background: #fef2f2;
-      border-color: #fecaca;
-    }
-
     /* 진정한 [ALL] 통합 추출 버튼 */
     .btn-all-pack {
       background: linear-gradient(135deg, #1a73e8 0%, #4f46e5 100%);
@@ -996,7 +990,6 @@
           <button class="meta-action-btn" onclick="switchView('timeline')" title="개봉일 목록">📅</button>
           <button class="meta-action-btn" id="btnMovieTargetToggle" onclick="handleToggleMoviePriority()" title="순서 추가/삭제">🎯</button>
           <button class="meta-action-btn" onclick="copyAllMovieUrls()" title="등록된 매체/참고 URL만 복사">📋</button>
-          <button class="meta-action-btn" id="btnCopyYtUrls" onclick="copyStoredYoutubeUrls()" title="저장된 유튜브 7분+ URL 일괄 복사 (NotebookLM용)">📺</button>
           <button class="meta-action-btn btn-all-pack" onclick="exportAllMovieBundle()" title="매체 URL + 유튜브 URL + 추가 본문 전체 합산 복사 및 TXT 저장">ALL</button>
         </div>
       </div>
@@ -1020,14 +1013,14 @@
       <!-- 유튜브 7분+ URL 전용 보관함 -->
       <div class="sub-box-section">
         <div class="sub-box-header">
-          <span class="sub-box-label">📺 유튜브 7분+ 리뷰 URL 보관함 (상단 📺 · ALL 연동)</span>
+          <span class="sub-box-label">📺 유튜브 7분+ 리뷰 URL 보관함 (ALL 연동)</span>
           <div class="sub-box-tools">
             <button type="button" class="btn-mini-tool btn-yt-search" onclick="openYoutubeReviewSearch()" title="원제 + review 유튜브 새 창 검색">▶ 유튜브 검색</button>
             <button type="button" class="btn-mini-tool" onclick="copyStoredYoutubeUrls()" title="유튜브 URL만 복사">📋 유튜브만 복사</button>
             <button type="button" class="btn-mini-tool" onclick="clearYoutubePasteText()" title="유튜브 URL 비우기">초기화</button>
           </div>
         </div>
-        <textarea id="movieYoutubePasteArea" class="yt-paste-textarea" placeholder="유튜브 검색 화면에서 [7분] 북마클릿으로 추출한 영상 URL 묶음을 여기에 붙여 넣으세요. 상단 📺 버튼으로 유튜브만 따로 복사하거나, [ALL] 버튼으로 외신·본문과 한꺼번에 합칠 수 있습니다." oninput="saveYoutubePasteToLocal()"></textarea>
+        <textarea id="movieYoutubePasteArea" class="yt-paste-textarea" placeholder="유튜브 검색 화면에서 [7분] 북마클릿으로 추출한 영상 URL 묶음을 여기에 붙여 넣으세요. [📋 유튜브만 복사]로 유튜브만 따로 복사하거나, 상단 [ALL] 버튼으로 외신·본문과 한꺼번에 합칠 수 있습니다." oninput="saveYoutubePasteToLocal()"></textarea>
         <div class="sub-box-footer">
           <span id="ytPasteStatusText">브라우저 자동 임시저장 (중복 자동 제거)</span>
           <span id="ytPasteUrlCount">0개</span>
@@ -1613,15 +1606,8 @@
   function updateYoutubePasteCounter() {
     const list = getStoredYoutubeUrlList();
     const countEl = document.getElementById('ytPasteUrlCount');
-    const topBtn = document.getElementById('btnCopyYtUrls');
     if (countEl) {
       countEl.innerText = `${list.length}개`;
-    }
-    if (topBtn) {
-      topBtn.classList.toggle('has-yt', list.length > 0);
-      topBtn.title = list.length > 0
-        ? `저장된 유튜브 7분+ URL ${list.length}개 일괄 복사`
-        : "유튜브 7분+ URL 복사 (아래 보관함에 먼저 붙여넣으세요)";
     }
   }
 
