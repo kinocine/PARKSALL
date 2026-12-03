@@ -13,7 +13,7 @@
       --card-bg: #ffffff;
       --border: #e2e8f0;
       --text: #1e293b;
-      --subtext: #64748b;
+      --subtext: #64708b;
       --green: #10b981;
       --red: #ef4444;
       --amber: #f59e0b;
@@ -242,11 +242,16 @@
       background: linear-gradient(135deg, #1a73e8 0%, #4f46e5 100%);
       color: #ffffff;
       border: none;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: 0.03em;
-      padding: 0 9px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
       box-shadow: 0 1px 3px rgba(26, 115, 232, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     .btn-all-pack:hover {
       background: linear-gradient(135deg, #1557b0 0%, #4338ca 100%);
@@ -268,6 +273,22 @@
       border-color: var(--primary);
       box-shadow: 0 0 0 1px rgba(26, 115, 232, 0.2);
     }
+
+    /* 단계 배지 */
+    .step-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #ffffff;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .step-pill-1 { background: #1a73e8; }
+    .step-pill-2 { background: #0f766e; }
+    .step-pill-3 { background: #e11d48; }
+    .step-pill-4 { background: #4f46e5; }
 
     /* 리뷰 리스트 */
     .review-item {
@@ -298,10 +319,10 @@
       margin-right: 6px;
     }
 
-    /* 입력 박스 공통 섹션 (유튜브 URL 보관함 & 추가 본문) */
+    /* 입력 박스 공통 섹션 (추가 본문 & 유튜브 URL 보관함) */
     .sub-box-section {
       margin-top: 16px;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px dashed var(--border);
     }
     .sub-box-header {
@@ -313,7 +334,7 @@
       flex-wrap: wrap;
     }
     .sub-box-label {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text);
     }
@@ -321,6 +342,7 @@
       display: flex;
       gap: 4px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .btn-mini-tool {
       background: #f8fafc;
@@ -337,6 +359,16 @@
       background: #eff6ff;
       color: var(--primary);
       border-color: #bfdbfe;
+    }
+    .btn-teal-tool {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+      color: #0f766e;
+      font-weight: 700;
+    }
+    .btn-teal-tool:hover {
+      background: #ccfbf1;
+      color: #115e59;
     }
     /* 유튜브 바로 검색 버튼 */
     .btn-yt-search {
@@ -396,21 +428,33 @@
       color: var(--subtext);
     }
 
-    /* 하단 보조 유틸리티 바 (북마클릿 코드 & NotebookLM 오디오 프롬프트) */
+    /* 최하단 STEP 4 통합 및 NotebookLM 작업 바 */
+    .bottom-final-box {
+      margin-top: 18px;
+      padding: 14px;
+      background: #f8faff;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+    }
+    .bottom-final-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
     .bottom-helper-bar {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      justify-content: flex-end;
+      justify-content: flex-start;
     }
     .btn-helper-pill {
-      background: #f1f5f9;
+      background: #ffffff;
       border: 1px solid var(--border);
       color: #334155;
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 6px 10px;
       font-size: 11.5px;
       font-weight: 600;
@@ -421,8 +465,9 @@
       transition: all 0.15s;
     }
     .btn-helper-pill:hover {
-      background: #e2e8f0;
-      color: #0f172a;
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e40af;
     }
 
     /* 폼 요소 */
@@ -970,7 +1015,7 @@
     </div>
   </div>
 
-  <!-- 메인 4: 영화 상세 뷰 -->
+  <!-- 메인 4: 영화 상세 뷰 (4단계 일직선 워크플로우 적용) -->
   <div id="viewMovieDetail" style="display: none;">
     <div class="card">
       <div class="movie-detail-header">
@@ -989,19 +1034,19 @@
           <span>개봉일: <strong id="detailReleaseDateText">미정</strong></span>
           <button class="meta-action-btn" onclick="switchView('timeline')" title="개봉일 목록">📅</button>
           <button class="meta-action-btn" id="btnMovieTargetToggle" onclick="handleToggleMoviePriority()" title="순서 추가/삭제">🎯</button>
-          <button class="meta-action-btn" onclick="copyAllMovieUrls()" title="등록된 매체/참고 URL만 복사">📋</button>
-          <button class="meta-action-btn btn-all-pack" onclick="exportAllMovieBundle()" title="매체 URL + 유튜브 URL + 추가 본문 전체 합산 복사 및 TXT 저장">ALL</button>
+          <button class="meta-action-btn" onclick="copyAllMovieUrls()" title="등록된 매체/참고 URL만 복사 (구글 검색결과 자동 제외)">📋 URL만 복사</button>
         </div>
       </div>
 
+      <!-- STEP 1: 매체별 리뷰 링크 -->
       <div class="card-title" style="font-size: 14px;">
-        <span>📝 매체별 리뷰 링크</span>
+        <span><span class="step-pill step-pill-1">STEP 1</span>📝 매체별 리뷰 링크</span>
       </div>
       <div id="movieReviewsArea"></div>
 
       <!-- 리뷰 링크 추가 등록 -->
       <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border);">
-        <div style="font-size: 12px; font-weight: 600; color:var(--subtext); margin-bottom: 6px;">+ 새 리뷰 링크 등록</div>
+        <div style="font-size: 12px; font-weight: 600; color:var(--subtext); margin-bottom: 6px;">+ 새 리뷰 링크 등록 (※ google.com/search 검색결과 주소는 자동 제외됨)</div>
         <div style="display: flex; gap: 6px; margin-bottom: 6px;">
           <input type="text" id="addReviewMedia" placeholder="매체명 (예: 로저 에버, KBS)" style="width: 35%; padding: 7px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px;">
           <input type="text" id="addReviewTitle" placeholder="기사/글 제목" style="flex: 1; padding: 7px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px;">
@@ -1010,43 +1055,51 @@
         <button class="btn-submit-main" style="padding: 8px; font-size: 13px;" onclick="handleAddReviewOnly()">리뷰 링크 추가</button>
       </div>
 
-      <!-- 유튜브 7분+ URL 전용 보관함 -->
+      <!-- STEP 2: 대형 원문 붙여넣기 텍스트창 (유튜브 위로 배치하여 글 작업 먼저 완결) -->
       <div class="sub-box-section">
         <div class="sub-box-header">
-          <span class="sub-box-label">📺 유튜브 7분+ 리뷰 URL 보관함 (ALL 연동)</span>
+          <span class="sub-box-label"><span class="step-pill step-pill-2">STEP 2</span>📄 추가 본문 / 막힌 기사 / 메모</span>
           <div class="sub-box-tools">
-            <button type="button" class="btn-mini-tool btn-yt-search" onclick="openYoutubeReviewSearch()" title="원제 + review 유튜브 새 창 검색">▶ 유튜브 검색</button>
-            <button type="button" class="btn-mini-tool" onclick="copyStoredYoutubeUrls()" title="유튜브 URL만 복사">📋 유튜브만 복사</button>
-            <button type="button" class="btn-mini-tool" onclick="clearYoutubePasteText()" title="유튜브 URL 비우기">초기화</button>
-          </div>
-        </div>
-        <textarea id="movieYoutubePasteArea" class="yt-paste-textarea" placeholder="유튜브 검색 화면에서 [7분] 북마클릿으로 추출한 영상 URL 묶음을 여기에 붙여 넣으세요. [📋 유튜브만 복사]로 유튜브만 따로 복사하거나, 상단 [ALL] 버튼으로 외신·본문과 한꺼번에 합칠 수 있습니다." oninput="saveYoutubePasteToLocal()"></textarea>
-        <div class="sub-box-footer">
-          <span id="ytPasteStatusText">브라우저 자동 임시저장 (중복 자동 제거)</span>
-          <span id="ytPasteUrlCount">0개</span>
-        </div>
-      </div>
-
-      <!-- 대형 원문 붙여넣기 텍스트창 (막힌 기사 본문 / 통합 메모용) -->
-      <div class="sub-box-section">
-        <div class="sub-box-header">
-          <span class="sub-box-label">📄 추가 본문 / 막힌 기사 / 메모 (ALL 통합용)</span>
-          <div class="sub-box-tools">
+            <button type="button" class="btn-mini-tool btn-teal-tool" onclick="copyTextMaterialsOnly()" title="매체 URL + 추가 본문만 합쳐서 복사">📋 글만 통합복사</button>
             <button type="button" class="btn-mini-tool" onclick="cleanRawPasteText()" title="불필요한 공백 및 웹 광고 찌꺼기 정리">🧹 잡텍스트 정리</button>
             <button type="button" class="btn-mini-tool" onclick="clearRawPasteText()" title="텍스트창 비우기">초기화</button>
           </div>
         </div>
-        <textarea id="movieRawPasteArea" class="raw-paste-textarea" placeholder="열리지 않는 외신 기사 본문(Ctrl+C/V)이나 제미나이 통합 정리본을 여기에 붙여 넣으세요. 상단 [ALL] 버튼을 누르면 위의 매체 URL + 유튜브 URL과 합쳐져 복사 및 TXT 파일로 저장됩니다." oninput="saveRawPasteToLocal()"></textarea>
+        <textarea id="movieRawPasteArea" class="raw-paste-textarea" placeholder="STEP 1에서 접근이 막힌 외신 기사 본문(Ctrl+C/V)을 여기에 붙여 넣으세요. 유튜브 없이 기사 원문만으로 1차 요약을 뽑을 때는 우측 [📋 글만 통합복사]를 누르세요." oninput="saveRawPasteToLocal()"></textarea>
         <div class="sub-box-footer">
           <span id="rawPasteStatusText">브라우저 자동 임시저장 지원</span>
           <span id="rawPasteCharCount">0자</span>
         </div>
       </div>
 
-      <!-- 하단 보조 도구 모음 (북마클릿 코드 & NotebookLM 오디오 프롬프트) -->
-      <div class="bottom-helper-bar">
-        <button type="button" class="btn-helper-pill" onclick="openBookmarkletModal()" title="외부 PC 북마크 등록용 유튜브 7분+ 추출 코드">📺 북마클릿 코드 보기</button>
-        <button type="button" class="btn-helper-pill" onclick="copyAudioOverviewPrompt()" title="NotebookLM AI 오디오 오버뷰 심층 분석용 맞춤 프롬프트 복사">🎙️ 노트북LM 오디오 프롬프트 복사</button>
+      <!-- STEP 3: 유튜브 7분+ URL 전용 보관함 (추가 본문 아래로 분리 배치) -->
+      <div class="sub-box-section">
+        <div class="sub-box-header">
+          <span class="sub-box-label"><span class="step-pill step-pill-3">STEP 3</span>📺 유튜브 7분+ 리뷰 URL 보관함</span>
+          <div class="sub-box-tools">
+            <button type="button" class="btn-mini-tool btn-yt-search" onclick="openYoutubeReviewSearch()" title="원제 + review 유튜브 새 창 검색">▶ 유튜브 검색</button>
+            <button type="button" class="btn-mini-tool" onclick="copyStoredYoutubeUrls()" title="유튜브 URL만 복사">📋 유튜브만 복사</button>
+            <button type="button" class="btn-mini-tool" onclick="clearYoutubePasteText()" title="유튜브 URL 비우기">초기화</button>
+          </div>
+        </div>
+        <textarea id="movieYoutubePasteArea" class="yt-paste-textarea" placeholder="유튜브 검색 화면에서 [7분] 북마클릿으로 추출한 영상 URL 묶음을 여기에 붙여 넣으세요. [📋 유튜브만 복사]로 따로 쓰거나, 아래 STEP 4에서 전체 통합할 수 있습니다." oninput="saveYoutubePasteToLocal()"></textarea>
+        <div class="sub-box-footer">
+          <span id="ytPasteStatusText">브라우저 자동 임시저장 (중복 자동 제거)</span>
+          <span id="ytPasteUrlCount">0개</span>
+        </div>
+      </div>
+
+      <!-- STEP 4: 최하단 최종 통합(ALL) 및 NotebookLM 작업 바 -->
+      <div class="bottom-final-box">
+        <div class="bottom-final-header">
+          <span class="sub-box-label"><span class="step-pill step-pill-4">STEP 4</span>🚀 최종 통합 (ALL) 및 NotebookLM 작업</span>
+          <button type="button" class="btn-all-pack" onclick="exportAllMovieBundle()" title="매체 URL + 추가 본문 + 유튜브 URL 전체 합산 복사 및 TXT 저장">🚀 ALL 통합 복사 / TXT 저장</button>
+        </div>
+        <div class="bottom-helper-bar">
+          <button type="button" class="btn-helper-pill" onclick="window.open('https://notebooklm.google.com/', '_blank', 'noopener,noreferrer')" title="NotebookLM 새 창 열기">📓 NotebookLM 열기</button>
+          <button type="button" class="btn-helper-pill" onclick="copyAudioOverviewPrompt()" title="NotebookLM AI 오디오 오버뷰 심층 분석용 맞춤 프롬프트 복사">🎙️ 오디오 프롬프트 복사</button>
+          <button type="button" class="btn-helper-pill" onclick="openBookmarkletModal()" title="외부 PC 북마크 등록용 유튜브 7분+ 추출 코드">📺 북마클릿 코드 보기</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1175,6 +1228,36 @@
     document.getElementById('bookmarkletCodeArea').value = YT_BOOKMARKLET_CODE;
     loadInitialData();
   };
+
+  /* ================== 구글 서치 검색결과 차단 & 리다이렉트 정제 ================== */
+  function normalizeAndFilterMediaUrl(rawUrl) {
+    if (!rawUrl) return { valid: false, reason: 'empty', url: '' };
+    const trimmed = String(rawUrl).trim();
+    if (!/^https?:\/\//i.test(trimmed)) return { valid: false, reason: 'invalid', url: '' };
+
+    try {
+      const u = new URL(trimmed);
+      const host = u.hostname.toLowerCase();
+
+      // 1. 순수 구글 검색결과 목록 페이지(/search) 차단
+      if ((host.includes('google.') || host.includes('bing.') || host.includes('search.naver.')) && u.pathname.includes('/search')) {
+        return { valid: false, reason: 'google_search', url: '' };
+      }
+
+      // 2. 구글 검색 리다이렉트 링크(google.com/url?q=실제주소)는 실제 기사 URL만 추출
+      if (host.includes('google.') && u.pathname === '/url') {
+        const realTarget = u.searchParams.get('q') || u.searchParams.get('url');
+        if (realTarget && /^https?:\/\//i.test(realTarget)) {
+          return normalizeAndFilterMediaUrl(realTarget);
+        }
+        return { valid: false, reason: 'google_search', url: '' };
+      }
+
+      return { valid: true, reason: 'ok', url: u.href };
+    } catch (e) {
+      return { valid: false, reason: 'invalid', url: '' };
+    }
+  }
 
   /* ================== 보안 PIN 관리 ================== */
   function getApiPin() {
@@ -1409,7 +1492,7 @@
     window.open(ytSearchUrl, '_blank', 'noopener,noreferrer');
   }
 
-  /* ================== URL 수집 (매체 URL vs 유튜브 7분+ URL 분리 및 통합) ================== */
+  /* ================== URL 수집 (매체 URL vs 유튜브 7분+ URL 분리 및 구글 검색결과 제외) ================== */
   function getStoredYoutubeUrlList() {
     const area = document.getElementById('movieYoutubePasteArea');
     if (!area || !area.value.trim()) return [];
@@ -1426,13 +1509,21 @@
 
     for (let i = 1; i <= 9; i++) {
       const u = (currentMovie[`URL${i}`] || '').trim();
-      if (u) rawList.push(u);
+      if (!u) continue;
+      const checked = normalizeAndFilterMediaUrl(u);
+      if (checked.valid) {
+        rawList.push(checked.url);
+      }
     }
 
     if (currentReviews && currentReviews.length > 0) {
       currentReviews.forEach(r => {
         const u = extractReviewUrl(r).trim();
-        if (u) rawList.push(u);
+        if (!u) return;
+        const checked = normalizeAndFilterMediaUrl(u);
+        if (checked.valid) {
+          rawList.push(checked.url);
+        }
       });
     }
 
@@ -1466,11 +1557,49 @@
     }
   }
 
+  /* STEP 2 전용: 매체 URL + 추가 본문만 통합 복사 (유튜브 제외) */
+  function copyTextMaterialsOnly() {
+    if (!currentMovie) return;
+    const title = (currentMovie["영화제목"] || "영화자료").trim();
+    const origTitle = (currentMovie["원제"] || "").trim();
+    const { webUrls } = collectUniqueMovieUrls();
+    const rawText = (document.getElementById('movieRawPasteArea').value || '').trim();
+
+    if (webUrls.length === 0 && !rawText) {
+      showToast("복사할 매체 URL이나 추가 본문이 없습니다.");
+      return;
+    }
+
+    const lines = [];
+    lines.push(`🎬 작품명: ${title}${origTitle ? ` (${origTitle})` : ''}`);
+    if (webUrls.length > 0) {
+      lines.push("");
+      lines.push(`[1. 매체 및 참고 URL (${webUrls.length}건)]`);
+      webUrls.forEach(u => lines.push(u));
+    }
+    if (rawText) {
+      lines.push("");
+      lines.push("[2. 추가 붙여넣기 본문 / 메모]");
+      lines.push(rawText);
+    }
+
+    const textToCopy = lines.join('\n');
+    const toastMsg = `📄 글 자료(매체 URL ${webUrls.length}건${rawText ? ' + 추가본문' : ''})가 복사되었습니다!`;
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(textToCopy)
+        .then(() => showToast(toastMsg))
+        .catch(() => fallbackCopyText(textToCopy, null, toastMsg));
+    } else {
+      fallbackCopyText(textToCopy, null, toastMsg);
+    }
+  }
+
   function copyStoredYoutubeUrls() {
     const { ytUrls } = collectUniqueMovieUrls();
 
     if (ytUrls.length === 0) {
-      showToast("저장된 유튜브 7분+ URL이 없습니다. 아래 보관함에 먼저 붙여 넣어 주세요.");
+      showToast("저장된 유튜브 7분+ URL이 없습니다. 보관함에 먼저 붙여 넣어 주세요.");
       return;
     }
 
@@ -1518,21 +1647,21 @@
       webUrls.forEach(u => lines.push(u));
     }
 
-    if (ytUrls.length > 0) {
-      lines.push("");
-      lines.push(`[2. 유튜브 7분+ 리뷰 영상 URL (${ytUrls.length}건)]`);
-      ytUrls.forEach(u => lines.push(u));
-    }
-
     if (rawText) {
       lines.push("");
-      lines.push("[3. 추가 붙여넣기 본문 / 메모]");
+      lines.push("[2. 추가 붙여넣기 본문 / 메모]");
       lines.push(rawText);
+    }
+
+    if (ytUrls.length > 0) {
+      lines.push("");
+      lines.push(`[3. 유튜브 7분+ 리뷰 영상 URL (${ytUrls.length}건)]`);
+      ytUrls.forEach(u => lines.push(u));
     }
 
     const finalBundleText = lines.join('\n');
 
-    const successToast = `✨ [ALL] 매체 ${webUrls.length} + 유튜브 ${ytUrls.length}${rawText ? ' + 본문' : ''} 복사 및 TXT 저장 완료!`;
+    const successToast = `✨ [ALL] 매체 ${webUrls.length}${rawText ? ' + 본문' : ''} + 유튜브 ${ytUrls.length} 복사 및 TXT 저장 완료!`;
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(finalBundleText)
         .then(() => showToast(successToast))
@@ -2034,14 +2163,28 @@
 
     const rows = document.querySelectorAll('.review-dynamic-row');
     const multiReviews = [];
+    let skippedGoogleCount = 0;
+
     rows.forEach(r => {
-      const u = r.querySelector('.dyn-url').value.trim();
+      const rawU = r.querySelector('.dyn-url').value.trim();
       const m = r.querySelector('.dyn-media').value.trim();
       const t = r.querySelector('.dyn-title').value.trim();
-      if (u || m || t) {
-        multiReviews.push({ media: m, title: t, url: u });
+
+      if (rawU) {
+        const checked = normalizeAndFilterMediaUrl(rawU);
+        if (!checked.valid && checked.reason === 'google_search') {
+          skippedGoogleCount++;
+          return;
+        }
+        multiReviews.push({ media: m, title: t, url: checked.valid ? checked.url : rawU });
+      } else if (m || t) {
+        multiReviews.push({ media: m, title: t, url: '' });
       }
     });
+
+    if (skippedGoogleCount > 0) {
+      showToast(`ℹ️ 구글 검색결과 URL ${skippedGoogleCount}개는 자동 제외되었습니다.`);
+    }
 
     const payload = {
       action: editModeOriginalTitle ? "updateMovieFull" : "saveMovieWithReview",
@@ -2086,9 +2229,19 @@
     if (!currentMovie) return;
     const media = document.getElementById('addReviewMedia').value.trim();
     const title = document.getElementById('addReviewTitle').value.trim();
-    const url = document.getElementById('addReviewUrl').value.trim();
+    const rawUrl = document.getElementById('addReviewUrl').value.trim();
 
-    if (!url) { alert("리뷰 URL을 입력해주세요."); return; }
+    if (!rawUrl) { alert("리뷰 URL을 입력해주세요."); return; }
+
+    const checked = normalizeAndFilterMediaUrl(rawUrl);
+    if (!checked.valid) {
+      if (checked.reason === 'google_search') {
+        alert("⚠️ 구글 검색결과(google.com/search) 주소는 기사 본문이 아니므로 등록할 수 없습니다.\n검색 결과 안의 실제 기사 링크를 복사해서 넣어주세요.");
+      } else {
+        alert("올바른 URL(https://...)을 입력해주세요.");
+      }
+      return;
+    }
 
     showLoading(true, "정보를 업데이트 하고 있습니다...");
     fetch(GAS_URL, {
@@ -2099,7 +2252,7 @@
         title: currentMovie["영화제목"],
         media: media,
         articleTitle: title,
-        reviewUrl: url
+        reviewUrl: checked.url
       })
     })
     .then(res => res.json())
