@@ -178,7 +178,7 @@
     .btn-action-icon:hover { background: #f1f5f9; color: var(--text); }
     .btn-action-del:hover { background: #fee2e2; color: var(--red); border-color: #fecaca; }
 
-    /* 알파벳 및 제미나이 아이콘 배지 [G][R][W][N][K][E][B][P][✨] */
+    /* 알파벳 및 제미나이/노트북LM 배지 */
     .badge-icon {
       display: inline-flex;
       align-items: center;
@@ -210,6 +210,17 @@
       color: #4f46e5;
       font-size: 13px;
     }
+    .badge-nlm {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #3730a3;
+      font-size: 13px;
+    }
+    .badge-ext {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #475569;
+    }
 
     .movie-meta-row {
       display: flex;
@@ -239,15 +250,12 @@
     .meta-action-btn:hover { background: #f1f5f9; }
     .meta-action-btn:active { transform: scale(0.94); }
 
-    /* 스핀판 버튼: 미포함 시 흑백, 포함 시 컬러 */
     #btnMovieTargetToggle {
       filter: grayscale(100%);
       opacity: 0.45;
       background: #f8fafc;
     }
-    #btnMovieTargetToggle:hover {
-      opacity: 0.75;
-    }
+    #btnMovieTargetToggle:hover { opacity: 0.75; }
     #btnMovieTargetToggle.active-target {
       filter: grayscale(0%);
       opacity: 1;
@@ -301,13 +309,47 @@
       color: var(--primary);
       margin-right: 6px;
     }
+
+    /* 접속 불가(막힘) 리뷰 회색 처리 및 하단 배치 스타일 */
+    .review-item.blocked-review {
+      background: #f1f5f9;
+      border-left-color: #94a3b8;
+      opacity: 0.72;
+    }
+    .review-item.blocked-review a {
+      color: #64748b;
+    }
+    .review-item.blocked-review .review-media-tag {
+      color: #64748b;
+    }
+    .blocked-tag-badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-right: 5px;
+      flex-shrink: 0;
+    }
+    .blocked-divider-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64748b;
+      margin: 10px 0 6px 0;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
     .review-right-meta {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
-    .btn-single-url-copy {
+    .btn-single-url-copy,
+    .btn-block-toggle {
       background: #ffffff;
       border: 1px solid #cbd5e1;
       color: #475569;
@@ -323,8 +365,35 @@
       color: var(--primary);
       border-color: #93c5fd;
     }
+    .btn-block-toggle.active-blocked {
+      background: #475569;
+      color: #ffffff;
+      border-color: #475569;
+    }
 
-    /* STEP 1.5: 제미나이 1차 URL 검증 및 요약 안내 바 */
+    .blocked-bulk-bar {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .blocked-bulk-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 6px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 11.5px;
+      background: #f8fafc;
+      outline: none;
+    }
+    .blocked-bulk-input:focus {
+      background: #ffffff;
+      border-color: #64748b;
+    }
+
+    /* STEP 1.5: 제미나이 1차 URL 검증 및 막힌 사이트 색출 브릿지 */
     .gemini-bridge-box {
       margin-top: 14px;
       padding: 12px 13px;
@@ -379,7 +448,7 @@
       line-height: 1.5;
     }
 
-    /* 입력 박스 공통 섹션 (추가 본문 & 유튜브 URL 보관함) */
+    /* 입력 박스 공통 섹션 */
     .sub-box-section {
       margin-top: 16px;
       padding-top: 14px;
@@ -430,7 +499,6 @@
       background: #ccfbf1;
       color: #115e59;
     }
-    /* 유튜브 바로 검색 버튼 */
     .btn-yt-search {
       background: #fee2e2;
       border-color: #fecaca;
@@ -614,7 +682,7 @@
       opacity: 1;
     }
 
-    /* 매체 리뷰 동적 행 스타일 (균등 3분할) */
+    /* 매체 리뷰 동적 행 스타일 */
     .review-dynamic-row {
       display: flex;
       gap: 6px;
@@ -756,9 +824,7 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .todo-row-clickable {
-      cursor: pointer;
-    }
+    .todo-row-clickable { cursor: pointer; }
     .todo-row-clickable:hover .todo-text {
       color: var(--primary);
       text-decoration: underline;
@@ -837,15 +903,15 @@
 
     .btn-load-more {
       width: 100%;
-      padding: 10px;
+      padding: 9px;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 8px;
       color: var(--subtext);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 8px;
       transition: all 0.2s;
     }
     .btn-load-more:hover {
@@ -887,7 +953,6 @@
       color: var(--primary);
     }
 
-    /* 하단 고정 동기화/업데이트 상태 바 */
     .bottom-loading-bar {
       position: fixed;
       bottom: 16px;
@@ -905,7 +970,6 @@
       white-space: nowrap;
     }
 
-    /* 토스트 메시지 */
     .copy-toast {
       position: fixed;
       bottom: 58px;
@@ -924,11 +988,8 @@
       transition: opacity 0.25s;
       white-space: nowrap;
     }
-    .copy-toast.show {
-      opacity: 1;
-    }
+    .copy-toast.show { opacity: 1; }
 
-    /* 북마클릿 코드 안내 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -939,9 +1000,7 @@
       padding: 16px;
       z-index: 9998;
     }
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
     .modal-box {
       background: #ffffff;
       border-radius: 14px;
@@ -997,9 +1056,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-modal-copy:hover {
-      background: var(--primary-hover);
-    }
+    .btn-modal-copy:hover { background: var(--primary-hover); }
     .btn-modal-close {
       background: #f1f5f9;
       color: var(--text);
@@ -1048,7 +1105,6 @@
 
       <div id="todoListContainer" class="todo-list-container"></div>
 
-      <!-- 키핑 보관함 -->
       <div class="keep-section" id="keepSection" style="display:none;">
         <div class="section-label">📌 키핑 보관함 (스핀 제외)</div>
         <div id="keepListContainer" class="todo-list-container"></div>
@@ -1086,7 +1142,7 @@
     </div>
   </div>
 
-  <!-- 메인 4: 영화 상세 뷰 (제미나이 1차 검증 단계가 통합된 일직선 워크플로우) -->
+  <!-- 메인 4: 영화 상세 뷰 -->
   <div id="viewMovieDetail" style="display: none;">
     <div class="card">
       <div class="movie-detail-header">
@@ -1109,11 +1165,19 @@
         </div>
       </div>
 
-      <!-- STEP 1: 매체별 리뷰 링크 -->
-      <div class="card-title" style="font-size: 14px;">
-        <span><span class="step-pill step-pill-1">STEP 1</span>📝 매체별 리뷰 링크</span>
+      <!-- STEP 1: 매체별 리뷰 링크 (10개 단위 더보기 + 접속 불가 회색 처리/하단 배치) -->
+      <div class="card-title" style="font-size: 14px; margin-bottom: 8px;">
+        <span><span class="step-pill step-pill-1">STEP 1</span>📝 매체별 리뷰 링크 (<span id="reviewCountLabel">0</span>)</span>
       </div>
       <div id="movieReviewsArea"></div>
+      <button id="btnReviewsLoadMore" class="btn-load-more" onclick="loadMoreReviews()" style="display:none;">▼ 리뷰 더보기 (+10)</button>
+
+      <!-- 접속 불가 URL 일괄 회색화/하단 이동 도구 -->
+      <div class="blocked-bulk-bar">
+        <input type="text" id="blockedUrlBulkInput" class="blocked-bulk-input" placeholder="접속 안 된 URL 붙여넣기 (여러 개 줄바꿈/쉼표 구분) → 회색 처리 후 하단 이동">
+        <button type="button" class="btn-mini-tool" onclick="applyBlockedUrlsFromInput()">🚫 막힌 URL 하단 이동</button>
+        <button type="button" class="btn-mini-tool" onclick="clearBlockedUrls()">회색 해제</button>
+      </div>
 
       <!-- 리뷰 링크 추가 등록 -->
       <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border);">
@@ -1136,21 +1200,21 @@
           </div>
         </div>
         <div class="gemini-bridge-guide">
-          ① <strong>[1차 검증용 복사]</strong> 클릭 → ② <strong>[Gemini 열기]</strong> 후 붙여넣기(Ctrl+V) → ③ 제미나이가 표시한 <strong>접근 불가 매체</strong>만 위 링크를 눌러 본문 복사(Ctrl+A/C) 후 아래 <strong>STEP 2</strong>에 붙여넣기
+          ① <strong>[1차 검증용 복사]</strong> 클릭 → ② <strong>[Gemini 열기]</strong> 후 붙여넣기(Ctrl+V) → ③ 막힌 URL은 위 <strong>[🚫 막힌 URL 하단 이동]</strong> 또는 각 항목의 <strong>[🚫]</strong>로 회색 처리 후 링크를 열어 본문 복사(Ctrl+A/C) → ④ 아래 <strong>STEP 2</strong>에 붙여넣기
         </div>
       </div>
 
-      <!-- STEP 2: 대형 원문 붙여넣기 텍스트창 -->
+      <!-- STEP 2: 대형 원문 붙여넣기 텍스트창 (1작업 URL + 2작업 본문 = 3작업 종합본 복사) -->
       <div class="sub-box-section">
         <div class="sub-box-header">
-          <span class="sub-box-label"><span class="step-pill step-pill-2">STEP 2</span>📄 추가 본문 / 막힌 기사 / 메모</span>
+          <span class="sub-box-label"><span class="step-pill step-pill-2">STEP 2</span>📄 추가 본문 / 막힌 기사 / 메모 (→ 3작업 종합본 통합)</span>
           <div class="sub-box-tools">
             <button type="button" class="btn-mini-tool" onclick="cleanRawPasteText()" title="불필요한 공백 및 웹 광고 찌꺼기 정리">🧹 잡텍스트 정리</button>
-            <button type="button" class="btn-mini-tool btn-teal-tool" onclick="copyTextMaterialsOnly()" title="지시문 + 매체 URL + 추가 본문 통합 복사 (MD 문서화 요청 포함)">📋 글만 통합복사</button>
+            <button type="button" class="btn-mini-tool btn-teal-tool" onclick="copyTextMaterialsOnly()" title="1작업(매체 URL) + 2작업(추가 본문)을 합쳐 3작업 종합 정리 요청으로 복사">📋 3작업 종합본 복사 (1+2)</button>
             <button type="button" class="btn-mini-tool" onclick="clearRawPasteText()" title="텍스트창 비우기">초기화</button>
           </div>
         </div>
-        <textarea id="movieRawPasteArea" class="raw-paste-textarea" placeholder="STEP 1.5에서 제미나이가 읽지 못한 외신 기사 본문(Ctrl+A → Ctrl+C)을 여기에 붙여 넣으세요. ① [🧹 잡텍스트 정리]로 정리한 뒤 ② [📋 글만 통합복사]를 눌러 제미나이 채팅창에 이어 붙이면 됩니다." oninput="saveRawPasteToLocal()"></textarea>
+        <textarea id="movieRawPasteArea" class="raw-paste-textarea" placeholder="접속 안 된 외신 기사 본문(Ctrl+A → Ctrl+C)을 여기에 붙여 넣으세요. ① [🧹 잡텍스트 정리]로 정리한 뒤 ② [📋 3작업 종합본 복사 (1+2)]를 누르면, 매체 URL과 붙여넣은 본문을 모두 합쳐 최대한 자세히 정리하는 프롬프트가 복사됩니다." oninput="saveRawPasteToLocal()"></textarea>
         <div class="sub-box-footer">
           <span id="rawPasteStatusText">브라우저 자동 임시저장 지원</span>
           <span id="rawPasteCharCount">0자</span>
@@ -1174,7 +1238,7 @@
         </div>
       </div>
 
-      <!-- STEP 4: 최하단 NotebookLM 출발대 -->
+      <!-- STEP 4: 최하단 NotebookLM 작업 바 -->
       <div class="bottom-final-box">
         <div class="bottom-final-header">
           <span class="sub-box-label"><span class="step-pill step-pill-4">STEP 4</span>📓 NotebookLM 작업</span>
@@ -1215,7 +1279,7 @@
       </div>
 
       <div style="margin: 14px 0 8px 0; font-size: 13px; font-weight: 700; color: var(--text);">
-        🔗 기본 사이트 링크 [G][R][W][N][K][E][B][P][✨]
+        🔗 기본 사이트 링크 [G][R][W][N][K][E][B][P][✨][📓][A][C][D][H][I][Z]
       </div>
 
       <div class="icon-input-group">
@@ -1252,7 +1316,35 @@
       </div>
       <div class="icon-input-group">
         <span class="input-icon-label" style="color:#4f46e5;" title="제미나이">✨</span>
-        <input type="url" id="newGeminiUrl" placeholder="제미나이 (Gemini) 질문/공유 단축 URL">
+        <input type="url" id="newGeminiUrl" placeholder="제미나이 (Gemini) URL">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#3730a3;" title="노트북LM">📓</span>
+        <input type="url" id="newNotebookLmUrl" placeholder="노트북LM (NotebookLM) 노트북 URL">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#475569;" title="A">A</span>
+        <input type="url" id="newUrlA" placeholder="[A] 커스텀 URL (미확정)">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#475569;" title="C">C</span>
+        <input type="url" id="newUrlC" placeholder="[C] 커스텀 URL (미확정)">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#475569;" title="D">D</span>
+        <input type="url" id="newUrlD" placeholder="[D] 커스텀 URL (미확정)">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#475569;" title="H">H</span>
+        <input type="url" id="newUrlH" placeholder="[H] 커스텀 URL (미확정)">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#475569;" title="I">I</span>
+        <input type="url" id="newUrlI" placeholder="[I] 커스텀 URL (미확정)">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#475569;" title="Z">Z</span>
+        <input type="url" id="newUrlZ" placeholder="[Z] 커스텀 URL (미확정)">
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin: 16px 0 8px 0;">
@@ -1300,10 +1392,11 @@
   let tasks = [];
   let currentMovie = null;
   let currentReviews = [];
+  let blockedReviewUrls = new Set();
+  let reviewDisplayLimit = 10;
   let isNewMovieTargetActive = false;
   let editModeOriginalTitle = null;
 
-  // 페이징 관리 변수
   let archivePageSize = 10;
   let timelinePastCount = 5;
   let timelineFutureCount = 10;
@@ -1313,7 +1406,6 @@
     loadInitialData();
   };
 
-  /* ================== 구글 서치 검색결과 차단 & 리다이렉트 정제 ================== */
   function normalizeAndFilterMediaUrl(rawUrl) {
     if (!rawUrl) return { valid: false, reason: 'empty', url: '' };
     const trimmed = String(rawUrl).trim();
@@ -1341,7 +1433,6 @@
     }
   }
 
-  /* ================== 보안 PIN 관리 ================== */
   function getApiPin() {
     return sessionStorage.getItem('parksall_api_pin') || '';
   }
@@ -1361,7 +1452,6 @@
     }
   }
 
-  /* ================== 한국 시간(KST) 오늘 날짜 ================== */
   function getTodayKST() {
     const now = new Date();
     const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
@@ -1446,7 +1536,6 @@
       });
   }
 
-  /* ================== 북마클릿 & 오디오 프롬프트 복사 ================== */
   function openBookmarkletModal() {
     document.getElementById('bookmarkletCodeArea').value = YT_BOOKMARKLET_CODE;
     document.getElementById('bookmarkletModal').classList.add('open');
@@ -1477,7 +1566,6 @@
     }
   }
 
-  /* ================== 검색 & 상세 ================== */
   function executeSearch() {
     const query = document.getElementById('mainSearchInput').value.trim();
     if (!query) {
@@ -1533,29 +1621,227 @@
     return '';
   }
 
+  /* 제목 옆 배지: [G][R][W][N][K][E][B][P][✨][📓][A][C][D][H][I][Z] */
   function getPlatformBadgesHTML(movie, size = 'default') {
     if (!movie) return '';
     const badges = [
-      { key: "URL1", icon: "G", title: "구글 (Google)", class: "badge-g", defaultUrl: `https://www.google.com/search?q=${encodeURIComponent(movie["영화제목"])}` },
-      { key: "URL2", icon: "R", title: "리뷰 (Google Review)", class: "badge-r", defaultUrl: `https://www.google.com/search?q=${encodeURIComponent(movie["영화제목"] + " 리뷰")}` },
-      { key: "URL3", icon: "W", title: "위키 (Wikipedia)", class: "badge-w", defaultUrl: movie["URL3"] },
-      { key: "URL4", icon: "N", title: "나무위키 (Namuwiki)", class: "badge-n", defaultUrl: movie["URL4"] },
-      { key: "URL5", icon: "K", title: "키노시네 (Kinocine)", class: "badge-k", defaultUrl: movie["URL5"] },
-      { key: "URL6", icon: "E", title: "에이가 (Eiga.com)", class: "badge-e", defaultUrl: movie["URL6"] },
-      { key: "URL7", icon: "B", title: "바이두 (Baidu)", class: "badge-b", defaultUrl: movie["URL7"] },
-      { key: "URL8", icon: "P", title: "프레스키트 (Press Kit)", class: "badge-p", defaultUrl: movie["URL8"] },
-      { key: "URL9", icon: "✨", title: "제미나이 (Gemini)", class: "badge-gemini", defaultUrl: movie["URL9"] }
+      { key: "URL1", icon: "G", title: "구글 (Google)", class: "badge-g", defaultUrl: `https://www.google.com/search?q=${encodeURIComponent(movie["영화제목"])}`, alwaysShow: true },
+      { key: "URL2", icon: "R", title: "리뷰 (Google Review)", class: "badge-r", defaultUrl: `https://www.google.com/search?q=${encodeURIComponent(movie["영화제목"] + " 리뷰")}`, alwaysShow: true },
+      { key: "URL3", icon: "W", title: "위키 (Wikipedia)", class: "badge-w", defaultUrl: movie["URL3"], alwaysShow: false },
+      { key: "URL4", icon: "N", title: "나무위키 (Namuwiki)", class: "badge-n", defaultUrl: movie["URL4"], alwaysShow: false },
+      { key: "URL5", icon: "K", title: "키노시네 (Kinocine)", class: "badge-k", defaultUrl: movie["URL5"], alwaysShow: false },
+      { key: "URL6", icon: "E", title: "에이가 (Eiga.com)", class: "badge-e", defaultUrl: movie["URL6"], alwaysShow: false },
+      { key: "URL7", icon: "B", title: "바이두 (Baidu)", class: "badge-b", defaultUrl: movie["URL7"], alwaysShow: false },
+      { key: "URL8", icon: "P", title: "프레스키트 (Press Kit)", class: "badge-p", defaultUrl: movie["URL8"], alwaysShow: false },
+      { key: "URL9", icon: "✨", title: "제미나이 (Gemini)", class: "badge-gemini", defaultUrl: movie["URL9"], alwaysShow: false },
+      { key: "URL10", icon: "📓", title: "노트북LM (NotebookLM)", class: "badge-nlm", defaultUrl: movie["URL10"] || "https://notebooklm.google.com/", alwaysShow: true },
+      { key: "URL11", icon: "A", title: "A 링크 (미확정)", class: "badge-ext", defaultUrl: movie["URL11"], alwaysShow: false },
+      { key: "URL12", icon: "C", title: "C 링크 (미확정)", class: "badge-ext", defaultUrl: movie["URL12"], alwaysShow: false },
+      { key: "URL13", icon: "D", title: "D 링크 (미확정)", class: "badge-ext", defaultUrl: movie["URL13"], alwaysShow: false },
+      { key: "URL14", icon: "H", title: "H 링크 (미확정)", class: "badge-ext", defaultUrl: movie["URL14"], alwaysShow: false },
+      { key: "URL15", icon: "I", title: "I 링크 (미확정)", class: "badge-ext", defaultUrl: movie["URL15"], alwaysShow: false },
+      { key: "URL16", icon: "Z", title: "Z 링크 (미확정)", class: "badge-ext", defaultUrl: movie["URL16"], alwaysShow: false }
     ];
 
     let html = '';
     badges.forEach(b => {
-      const safeLink = sanitizeUrl(movie[b.key] || b.defaultUrl);
+      const rawTarget = b.alwaysShow ? (movie[b.key] || b.defaultUrl) : movie[b.key];
+      const safeLink = sanitizeUrl(rawTarget);
       if (safeLink) {
         const style = size === 'small' ? 'width:20px; height:20px; font-size:10px;' : '';
         html += `<a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="badge-icon ${b.class}" style="${style}" title="${escapeHtml(b.title)}" onclick="event.stopPropagation()">${b.icon}</a>`;
       }
     });
     return html;
+  }
+
+  /* ================== 막힌(접속 불가) URL 상태 관리 ================== */
+  function getBlockedStorageKey(title) {
+    return `parksall_blocked_${title}`;
+  }
+
+  function loadBlockedUrlsFromLocal(title) {
+    blockedReviewUrls = new Set();
+    if (!title) return;
+    try {
+      const raw = localStorage.getItem(getBlockedStorageKey(title));
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          arr.forEach(u => blockedReviewUrls.add(String(u).trim()));
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveBlockedUrlsToLocal() {
+    if (!currentMovie) return;
+    const key = getBlockedStorageKey(currentMovie["영화제목"]);
+    const arr = [...blockedReviewUrls];
+    if (arr.length === 0) {
+      localStorage.removeItem(key);
+    } else {
+      localStorage.setItem(key, JSON.stringify(arr));
+    }
+  }
+
+  function toggleReviewBlocked(rawUrl) {
+    if (!rawUrl) return;
+    const clean = rawUrl.trim();
+    if (blockedReviewUrls.has(clean)) {
+      blockedReviewUrls.delete(clean);
+      showToast("회색 처리를 해제했습니다.");
+    } else {
+      blockedReviewUrls.add(clean);
+      showToast("🚫 접속 불가로 회색 처리 후 하단으로 내렸습니다.");
+    }
+    saveBlockedUrlsToLocal();
+    renderMovieReviewsList();
+  }
+
+  function applyBlockedUrlsFromInput() {
+    const input = document.getElementById('blockedUrlBulkInput');
+    if (!input || !input.value.trim()) {
+      showToast("접속 안 된 URL을 먼저 붙여넣어 주세요.");
+      return;
+    }
+    const tokens = input.value
+      .split(/[\s,]+/)
+      .map(s => s.trim())
+      .filter(s => /^https?:\/\//i.test(s));
+
+    let added = 0;
+    tokens.forEach(t => {
+      if (!blockedReviewUrls.has(t)) {
+        blockedReviewUrls.add(t);
+        added++;
+      }
+    });
+
+    saveBlockedUrlsToLocal();
+    renderMovieReviewsList();
+    input.value = '';
+    showToast(`🚫 ${added}개 URL을 회색 처리하고 하단으로 이동했습니다.`);
+  }
+
+  function clearBlockedUrls() {
+    if (blockedReviewUrls.size === 0) return;
+    blockedReviewUrls.clear();
+    saveBlockedUrlsToLocal();
+    renderMovieReviewsList();
+    showToast("모든 회색 처리를 해제했습니다.");
+  }
+
+  /* ================== 리뷰 10개 단위 렌더링 + 더보기 ================== */
+  function renderMovieReviewsList() {
+    const reviewsArea = document.getElementById('movieReviewsArea');
+    const loadMoreBtn = document.getElementById('btnReviewsLoadMore');
+    const countLabel = document.getElementById('reviewCountLabel');
+
+    reviewsArea.innerHTML = '';
+    const list = currentReviews || [];
+    countLabel.innerText = `${list.length}건`;
+
+    if (list.length === 0) {
+      reviewsArea.innerHTML = '<div style="font-size:12px; color:#94a3b8; padding:8px 0;">등록된 리뷰 링크가 없습니다.</div>';
+      loadMoreBtn.style.display = 'none';
+      return;
+    }
+
+    // 접속 가능 항목 위쪽, 접속 불가(회색) 항목 아래쪽 정렬
+    const normalItems = [];
+    const blockedItems = [];
+
+    list.forEach(r => {
+      const u = extractReviewUrl(r).trim();
+      if (u && blockedReviewUrls.has(u)) {
+        blockedItems.push(r);
+      } else {
+        normalItems.push(r);
+      }
+    });
+
+    const ordered = [...normalItems, ...blockedItems];
+    const visibleItems = ordered.slice(0, reviewDisplayLimit);
+
+    let dividerInserted = false;
+
+    visibleItems.forEach(r => {
+      const media = extractReviewMedia(r);
+      const titleText = extractReviewTitle(r);
+      const rawUrl = extractReviewUrl(r).trim();
+      const isBlocked = !!(rawUrl && blockedReviewUrls.has(rawUrl));
+
+      if (isBlocked && !dividerInserted) {
+        const divEl = document.createElement('div');
+        divEl.className = 'blocked-divider-label';
+        divEl.textContent = `🚫 접속 불가 / 수동 복사 대상 (${blockedItems.length}건 — 클릭해 원문 복사 후 STEP 2에 붙여넣기)`;
+        reviewsArea.appendChild(divEl);
+        dividerInserted = true;
+      }
+
+      const item = document.createElement('div');
+      item.className = `review-item ${isBlocked ? 'blocked-review' : ''}`;
+
+      const safeUrl = sanitizeUrl(rawUrl) || '#';
+      const mediaName = media ? `[${media}]` : '';
+      const displayText = titleText ? titleText : rawUrl;
+
+      const linkEl = document.createElement('a');
+      linkEl.href = safeUrl;
+      linkEl.target = '_blank';
+      linkEl.rel = 'noopener noreferrer';
+      linkEl.innerHTML = `${isBlocked ? '<span class="blocked-tag-badge">막힘</span>' : ''}<span class="review-media-tag">${escapeHtml(mediaName)}</span>${escapeHtml(displayText)}`;
+
+      const metaDiv = document.createElement('div');
+      metaDiv.className = 'review-right-meta';
+
+      if (rawUrl) {
+        const blockBtn = document.createElement('button');
+        blockBtn.type = 'button';
+        blockBtn.className = `btn-block-toggle ${isBlocked ? 'active-blocked' : ''}`;
+        blockBtn.title = isBlocked ? '회색 처리 해제' : '접속 불가(회색·하단 이동)';
+        blockBtn.textContent = '🚫';
+        blockBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleReviewBlocked(rawUrl);
+        });
+        metaDiv.appendChild(blockBtn);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn-single-url-copy';
+        copyBtn.title = '이 기사 URL 복사';
+        copyBtn.textContent = '📋';
+        copyBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          copyStringToClipboard(rawUrl, `📋 ${media || '기사'} URL이 복사되었습니다.`);
+        });
+        metaDiv.appendChild(copyBtn);
+      }
+
+      const dateSpan = document.createElement('span');
+      dateSpan.style.cssText = 'font-size:11px; color:#94a3b8;';
+      dateSpan.textContent = r["작성일"] ? r["작성일"].substring(0, 10) : '';
+      metaDiv.appendChild(dateSpan);
+
+      item.appendChild(linkEl);
+      item.appendChild(metaDiv);
+      reviewsArea.appendChild(item);
+    });
+
+    if (ordered.length > reviewDisplayLimit) {
+      const remain = ordered.length - reviewDisplayLimit;
+      loadMoreBtn.textContent = `▼ 리뷰 더보기 (남은 ${remain}건 중 +10)`;
+      loadMoreBtn.style.display = 'block';
+    } else {
+      loadMoreBtn.style.display = 'none';
+    }
+  }
+
+  function loadMoreReviews() {
+    reviewDisplayLimit += 10;
+    renderMovieReviewsList();
   }
 
   /* ================== 유튜브 원제 + review 새 창 검색 ================== */
@@ -1571,7 +1857,6 @@
     window.open(ytSearchUrl, '_blank', 'noopener,noreferrer');
   }
 
-  /* ================== URL 수집 (매체 URL vs 유튜브 7분+ URL 분리 및 구글 검색결과 제외) ================== */
   function getStoredYoutubeUrlList() {
     const area = document.getElementById('movieYoutubePasteArea');
     if (!area || !area.value.trim()) return [];
@@ -1586,7 +1871,7 @@
     if (!currentMovie) return { webUrls: [], ytUrls: [], allUrls: [] };
     const rawList = [];
 
-    for (let i = 1; i <= 9; i++) {
+    for (let i = 1; i <= 16; i++) {
       const u = (currentMovie[`URL${i}`] || '').trim();
       if (!u) continue;
       const checked = normalizeAndFilterMediaUrl(u);
@@ -1617,7 +1902,6 @@
     return { webUrls, ytUrls, allUrls };
   }
 
-  /* 상단 순수 URL만 복사 */
   function copyAllMovieUrls() {
     const { webUrls } = collectUniqueMovieUrls();
     if (webUrls.length === 0) {
@@ -1627,7 +1911,6 @@
     copyStringToClipboard(webUrls.join('\n'), `📋 순수 URL ${webUrls.length}개가 클립보드에 복사되었습니다.`);
   }
 
-  /* STEP 1.5 전용: 제미나이 1차 검증용 (전체 URL 출력 강제 프롬프트 + 매체 URL) */
   function copyUrlsWithGeminiPrompt() {
     if (!currentMovie) return;
     const title = (currentMovie["영화제목"] || "영화자료").trim();
@@ -1647,7 +1930,7 @@
     lines.push("- 내가 클릭하거나 복사하기 쉽도록 각 항목마다 클릭 가능한 전체 URL 링크와 복사 전용 코드 블록을 함께 출력해 줘.");
     lines.push("");
     lines.push("2. [접속 성공 매체 핵심 요약]:");
-    lines.push("- 읽을 수 있는 기사들의 작품 개요, 주요 논점, 매체별 비평 시각 차이를 핵심 위주로 정리해 줘.");
+    lines.push("- 읽을 수 있는 기사들의 작품 개요, 주요 논점, 매체별 비평 시각 차이를 최대한 자세히 정리해 줘.");
     lines.push("");
     lines.push("[검증할 URL 목록]");
     webUrls.forEach(u => lines.push(u));
@@ -1658,7 +1941,7 @@
     );
   }
 
-  /* STEP 2 전용: 매체 URL + 추가 본문만 통합 복사 (MD 문서 내보내기 요청 포함) */
+  /* 1작업(매체 URL) + 2작업(추가 본문) = 3작업 종합 정리 요청 복사 */
   function copyTextMaterialsOnly() {
     if (!currentMovie) return;
     const title = (currentMovie["영화제목"] || "영화자료").trim();
@@ -1672,8 +1955,9 @@
     }
 
     const lines = [];
-    lines.push(`영화 《${title}${origTitle ? ` (${origTitle})` : ''}》에 대한 아래 매체 URL과 추가 본문을 모두 통합해서 핵심 줄거리, 해외 비평 시각, 리뷰 작성 포인트를 일목요연하게 정리해 줘.`);
-    lines.push("정리된 최종 결과물은 '내보내기'로 문서화해 활용하기 좋게 구조화된 마크다운(MD) 문서 형태로도 함께 정리해 줘.");
+    lines.push(`영화 《${title}${origTitle ? ` (${origTitle})` : ''}》에 대한 아래 [1. 매체 및 참고 URL]과 [2. 추가 붙여넣기 본문(접속 안 된 사이트 원문 등)]을 모두 합쳐서 종합본을 만들어 줘.`);
+    lines.push("생략이나 축약을 최소화하고, 작품 개요, 장면·연출 분석, 주요 논점, 매체별 비평 시각 차이와 리뷰 작성 포인트를 최대한 많이 자세히 정리해 줘.");
+    lines.push("정리된 최종 결과물은 구조화된 마크다운(MD) 문서 형태로도 함께 정리해 줘.");
     lines.push("");
     if (webUrls.length > 0) {
       lines.push(`[1. 매체 및 참고 URL (${webUrls.length}건)]`);
@@ -1681,11 +1965,11 @@
     }
     if (rawText) {
       lines.push("");
-      lines.push("[2. 추가 붙여넣기 본문 / 메모]");
+      lines.push("[2. 추가 붙여넣기 본문 / 접속 불가 기사 원문]");
       lines.push(rawText);
     }
 
-    const toastMsg = `📄 글 자료(지시문+MD요청 + 매체 URL ${webUrls.length}건${rawText ? ' + 추가본문' : ''})가 복사되었습니다!`;
+    const toastMsg = `📄 3작업 종합본 프롬프트(URL ${webUrls.length}건${rawText ? ' + 추가본문' : ''})가 복사되었습니다!`;
     copyStringToClipboard(lines.join('\n'), toastMsg);
   }
 
@@ -1699,7 +1983,6 @@
     copyStringToClipboard(ytUrls.join('\n'), toastMsg);
   }
 
-  /* ================== 유튜브 7분+ URL 보관함 관리 (localStorage) ================== */
   function getYtStorageKey(title) {
     return `parksall_yt_${title}`;
   }
@@ -1756,7 +2039,6 @@
     }
   }
 
-  /* ================== 대형 원문 텍스트창 관리 (용량 자동 정리 포함) ================== */
   function getRawStorageKey(title) {
     return `parksall_raw_${title}`;
   }
@@ -1883,6 +2165,7 @@
   function showMovieDetail(movie, reviews) {
     currentMovie = movie;
     currentReviews = reviews || [];
+    reviewDisplayLimit = 10;
     switchView('detail');
 
     document.getElementById('detailMovieTitle').innerText = movie["영화제목"];
@@ -1903,57 +2186,10 @@
     badgeContainer.innerHTML = getPlatformBadgesHTML(movie);
 
     updateMovieTargetButtonUI();
+    loadBlockedUrlsFromLocal(movie["영화제목"]);
     loadYoutubePasteFromLocal(movie["영화제목"]);
     loadRawPasteFromLocal(movie["영화제목"]);
-
-    const reviewsArea = document.getElementById('movieReviewsArea');
-    reviewsArea.innerHTML = '';
-
-    if (!reviews || reviews.length === 0) {
-      reviewsArea.innerHTML = '<div style="font-size:12px; color:#94a3b8; padding:8px 0;">등록된 리뷰 링크가 없습니다.</div>';
-    } else {
-      reviews.forEach(r => {
-        const item = document.createElement('div');
-        item.className = 'review-item';
-        const media = extractReviewMedia(r);
-        const titleText = extractReviewTitle(r);
-        const rawUrl = extractReviewUrl(r).trim();
-        const safeUrl = sanitizeUrl(rawUrl) || '#';
-        const mediaName = media ? `[${media}]` : '';
-        const displayText = titleText ? titleText : rawUrl;
-
-        const linkEl = document.createElement('a');
-        linkEl.href = safeUrl;
-        linkEl.target = '_blank';
-        linkEl.rel = 'noopener noreferrer';
-        linkEl.innerHTML = `<span class="review-media-tag">${escapeHtml(mediaName)}</span>${escapeHtml(displayText)}`;
-
-        const metaDiv = document.createElement('div');
-        metaDiv.className = 'review-right-meta';
-
-        if (rawUrl) {
-          const copyBtn = document.createElement('button');
-          copyBtn.type = 'button';
-          copyBtn.className = 'btn-single-url-copy';
-          copyBtn.title = '이 기사 URL 복사';
-          copyBtn.textContent = '📋';
-          copyBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            copyStringToClipboard(rawUrl, `📋 ${media || '기사'} URL이 복사되었습니다.`);
-          });
-          metaDiv.appendChild(copyBtn);
-        }
-
-        const dateSpan = document.createElement('span');
-        dateSpan.style.cssText = 'font-size:11px; color:#94a3b8;';
-        dateSpan.textContent = r["작성일"] ? r["작성일"].substring(0, 10) : '';
-        metaDiv.appendChild(dateSpan);
-
-        item.appendChild(linkEl);
-        item.appendChild(metaDiv);
-        reviewsArea.appendChild(item);
-      });
-    }
+    renderMovieReviewsList();
   }
 
   function isMovieInActiveTasks(title) {
@@ -1988,7 +2224,6 @@
     }
   }
 
-  /* ================== 영화 수정 & 삭제 ================== */
   function openEditMovieView() {
     if (!currentMovie) return;
     editModeOriginalTitle = currentMovie["영화제목"];
@@ -2010,6 +2245,13 @@
     document.getElementById('newBaiduUrl').value = currentMovie["URL7"] || '';
     document.getElementById('newPressUrl').value = currentMovie["URL8"] || '';
     document.getElementById('newGeminiUrl').value = currentMovie["URL9"] || '';
+    document.getElementById('newNotebookLmUrl').value = currentMovie["URL10"] || '';
+    document.getElementById('newUrlA').value = currentMovie["URL11"] || '';
+    document.getElementById('newUrlC').value = currentMovie["URL12"] || '';
+    document.getElementById('newUrlD').value = currentMovie["URL13"] || '';
+    document.getElementById('newUrlH').value = currentMovie["URL14"] || '';
+    document.getElementById('newUrlI').value = currentMovie["URL15"] || '';
+    document.getElementById('newUrlZ').value = currentMovie["URL16"] || '';
 
     const dynContainer = document.getElementById('dynamicReviewsContainer');
     dynContainer.innerHTML = '';
@@ -2053,6 +2295,7 @@
       }
       localStorage.removeItem(getYtStorageKey(title));
       localStorage.removeItem(getRawStorageKey(title));
+      localStorage.removeItem(getBlockedStorageKey(title));
       alert(`'${title}' 영화가 삭제되었습니다.`);
       allMovies = allMovies.filter(m => m["영화제목"] !== title);
       tasks = tasks.filter(t => t.text !== title);
@@ -2084,6 +2327,13 @@
     document.getElementById('newBaiduUrl').value = '';
     document.getElementById('newPressUrl').value = '';
     document.getElementById('newGeminiUrl').value = '';
+    document.getElementById('newNotebookLmUrl').value = '';
+    document.getElementById('newUrlA').value = '';
+    document.getElementById('newUrlC').value = '';
+    document.getElementById('newUrlD').value = '';
+    document.getElementById('newUrlH').value = '';
+    document.getElementById('newUrlI').value = '';
+    document.getElementById('newUrlZ').value = '';
 
     const dynContainer = document.getElementById('dynamicReviewsContainer');
     dynContainer.innerHTML = '';
@@ -2188,7 +2438,14 @@
       document.getElementById('newEigaUrl').value.trim(),
       document.getElementById('newBaiduUrl').value.trim(),
       document.getElementById('newPressUrl').value.trim(),
-      document.getElementById('newGeminiUrl').value.trim()
+      document.getElementById('newGeminiUrl').value.trim(),
+      document.getElementById('newNotebookLmUrl').value.trim(),
+      document.getElementById('newUrlA').value.trim(),
+      document.getElementById('newUrlC').value.trim(),
+      document.getElementById('newUrlD').value.trim(),
+      document.getElementById('newUrlH').value.trim(),
+      document.getElementById('newUrlI').value.trim(),
+      document.getElementById('newUrlZ').value.trim()
     ];
 
     const rows = document.querySelectorAll('.review-dynamic-row');
@@ -2394,7 +2651,6 @@
     }
   }
 
-  /* ================== 창고 (작업 완료 - 최신순) 로직 ================== */
   function renderArchiveView() {
     const container = document.getElementById('archiveListContainer');
     const totalCountSpan = document.getElementById('archiveTotalCount');
@@ -2584,7 +2840,6 @@
     });
   }
 
-  /* ================== 한국 시간(KST) 기준 개봉일 타임라인 로직 ================== */
   function renderFullTimeline() {
     const pastContainer = document.getElementById('timelinePastContainer');
     const futureContainer = document.getElementById('timelineFutureContainer');
