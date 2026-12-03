@@ -178,7 +178,7 @@
     .btn-action-icon:hover { background: #f1f5f9; color: var(--text); }
     .btn-action-del:hover { background: #fee2e2; color: var(--red); border-color: #fecaca; }
 
-    /* 알파벳 및 제미나이/노트북LM 배지 */
+    /* 알파벳 및 제미나이 배지 */
     .badge-icon {
       display: inline-flex;
       align-items: center;
@@ -208,12 +208,6 @@
       background: linear-gradient(135deg, #eff6ff 0%, #f3e8ff 100%);
       border-color: #c7d2fe;
       color: #4f46e5;
-      font-size: 13px;
-    }
-    .badge-nlm {
-      background: #eef2ff;
-      border-color: #c7d2fe;
-      color: #3730a3;
       font-size: 13px;
     }
     .badge-ext {
@@ -310,7 +304,6 @@
       margin-right: 6px;
     }
 
-    /* 접속 불가(막힘) 리뷰 회색 처리 및 하단 배치 스타일 */
     .review-item.blocked-review {
       background: #f1f5f9;
       border-left-color: #94a3b8;
@@ -393,7 +386,7 @@
       border-color: #64748b;
     }
 
-    /* STEP 1.5: 제미나이 1차 URL 검증 및 막힌 사이트 색출 브릿지 */
+    /* STEP 1.5 */
     .gemini-bridge-box {
       margin-top: 14px;
       padding: 12px 13px;
@@ -682,7 +675,6 @@
       opacity: 1;
     }
 
-    /* 매체 리뷰 동적 행 스타일 */
     .review-dynamic-row {
       display: flex;
       gap: 6px;
@@ -864,7 +856,6 @@
       margin-bottom: 8px;
     }
 
-    /* 창고 (작업 완료) */
     .archive-row {
       display: flex;
       align-items: center;
@@ -919,7 +910,6 @@
       color: var(--text);
     }
 
-    /* 타임라인 뷰 리스트 */
     .timeline-row {
       display: flex;
       justify-content: space-between;
@@ -1190,17 +1180,17 @@
         <button class="btn-submit-main" style="padding: 8px; font-size: 13px;" onclick="handleAddReviewOnly()">리뷰 링크 추가</button>
       </div>
 
-      <!-- STEP 1.5: 제미나이 1차 URL 검증 및 막힌 사이트 색출 브릿지 -->
+      <!-- STEP 1.5: 제미나이 1차 번역·정리 브릿지 -->
       <div class="gemini-bridge-box">
         <div class="gemini-bridge-header">
-          <span class="sub-box-label" style="color:#3730a3;"><span class="step-pill step-pill-15">STEP 1.5</span>✨ 제미나이 1차 검증 (막힌 기사 색출 + 요약)</span>
+          <span class="sub-box-label" style="color:#3730a3;"><span class="step-pill step-pill-15">STEP 1.5</span>✨ 제미나이 1차 번역·정리 (원문 약 50% · MD 출력)</span>
           <div class="gemini-bridge-btns">
-            <button type="button" class="btn-gemini-copy" onclick="copyUrlsWithGeminiPrompt()" title="막힌 URL 전체 주소 표시 지시문 + 매체 URL 함께 복사">📋 1차 검증용 복사 (URL+지시문)</button>
+            <button type="button" class="btn-gemini-copy" onclick="copyUrlsWithGeminiPrompt()" title="0.접속안된사이트 뭉치 + 1.매체명(원제) 약 50% 번역정리 + MD 출력 요청 복사">📋 1차 검증용 복사 (URL+지시문)</button>
             <button type="button" class="btn-gemini-open" onclick="window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer')" title="제미나이 새 창 열기">✨ Gemini 열기</button>
           </div>
         </div>
         <div class="gemini-bridge-guide">
-          ① <strong>[1차 검증용 복사]</strong> 클릭 → ② <strong>[Gemini 열기]</strong> 후 붙여넣기(Ctrl+V) → ③ 막힌 URL은 위 <strong>[🚫 막힌 URL 하단 이동]</strong> 또는 각 항목의 <strong>[🚫]</strong>로 회색 처리 후 링크를 열어 본문 복사(Ctrl+A/C) → ④ 아래 <strong>STEP 2</strong>에 붙여넣기
+          ① <strong>[1차 검증용 복사]</strong> 클릭 → ② <strong>[Gemini 열기]</strong> 후 붙여넣기(Ctrl+V) → ③ <strong>0.접속안된사이트</strong> 뭉치 URL을 열어 본문 복사(Ctrl+A/C) 후 아래 <strong>STEP 2</strong>에 붙여넣기
         </div>
       </div>
 
@@ -1214,7 +1204,7 @@
             <button type="button" class="btn-mini-tool" onclick="clearRawPasteText()" title="텍스트창 비우기">초기화</button>
           </div>
         </div>
-        <textarea id="movieRawPasteArea" class="raw-paste-textarea" placeholder="접속 안 된 외신 기사 본문(Ctrl+A → Ctrl+C)을 여기에 붙여 넣으세요. ① [🧹 잡텍스트 정리]로 정리한 뒤 ② [📋 3작업 종합본 복사 (1+2)]를 누르면, 매체 URL과 붙여넣은 본문을 모두 합쳐 최대한 자세히 정리하는 프롬프트가 복사됩니다." oninput="saveRawPasteToLocal()"></textarea>
+        <textarea id="movieRawPasteArea" class="raw-paste-textarea" placeholder="접속 안 된 기사 본문(Ctrl+A → Ctrl+C)을 여기에 붙여 넣으세요. ① [🧹 잡텍스트 정리]로 정리한 뒤 ② [📋 3작업 종합본 복사 (1+2)]를 누르면, 매체 URL과 붙여넣은 본문을 모두 합쳐 원문 약 50% 분량 수준의 상세 번역·종합본(MD)을 만드는 프롬프트가 복사됩니다." oninput="saveRawPasteToLocal()"></textarea>
         <div class="sub-box-footer">
           <span id="rawPasteStatusText">브라우저 자동 임시저장 지원</span>
           <span id="rawPasteCharCount">0자</span>
@@ -1279,7 +1269,7 @@
       </div>
 
       <div style="margin: 14px 0 8px 0; font-size: 13px; font-weight: 700; color: var(--text);">
-        🔗 기본 사이트 링크 [G][R][W][N][K][E][B][P][✨][📓][A][C][D][H][I][Z]
+        🔗 기본 사이트 링크 [G][R][W][N][K][E][B][P][✨] + [A][C][D][H][I][Z]
       </div>
 
       <div class="icon-input-group">
@@ -1316,35 +1306,31 @@
       </div>
       <div class="icon-input-group">
         <span class="input-icon-label" style="color:#4f46e5;" title="제미나이">✨</span>
-        <input type="url" id="newGeminiUrl" placeholder="제미나이 (Gemini) URL">
-      </div>
-      <div class="icon-input-group">
-        <span class="input-icon-label" style="color:#3730a3;" title="노트북LM">📓</span>
-        <input type="url" id="newNotebookLmUrl" placeholder="노트북LM (NotebookLM) 노트북 URL">
+        <input type="url" id="newGeminiUrl" placeholder="제미나이 (Gemini) 링크 URL">
       </div>
       <div class="icon-input-group">
         <span class="input-icon-label" style="color:#475569;" title="A">A</span>
-        <input type="url" id="newUrlA" placeholder="[A] 커스텀 URL (미확정)">
+        <input type="url" id="newUrlA" placeholder="[A] URL">
       </div>
       <div class="icon-input-group">
         <span class="input-icon-label" style="color:#475569;" title="C">C</span>
-        <input type="url" id="newUrlC" placeholder="[C] 커스텀 URL (미확정)">
+        <input type="url" id="newUrlC" placeholder="[C] URL">
       </div>
       <div class="icon-input-group">
         <span class="input-icon-label" style="color:#475569;" title="D">D</span>
-        <input type="url" id="newUrlD" placeholder="[D] 커스텀 URL (미확정)">
+        <input type="url" id="newUrlD" placeholder="[D] URL">
       </div>
       <div class="icon-input-group">
         <span class="input-icon-label" style="color:#475569;" title="H">H</span>
-        <input type="url" id="newUrlH" placeholder="[H] 커스텀 URL (미확정)">
+        <input type="url" id="newUrlH" placeholder="[H] URL">
       </div>
       <div class="icon-input-group">
         <span class="input-icon-label" style="color:#475569;" title="I">I</span>
-        <input type="url" id="newUrlI" placeholder="[I] 커스텀 URL (미확정)">
+        <input type="url" id="newUrlI" placeholder="[I] URL">
       </div>
       <div class="icon-input-group">
         <span class="input-icon-label" style="color:#475569;" title="Z">Z</span>
-        <input type="url" id="newUrlZ" placeholder="[Z] 커스텀 URL (미확정)">
+        <input type="url" id="newUrlZ" placeholder="[Z] URL">
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin: 16px 0 8px 0;">
@@ -1621,7 +1607,7 @@
     return '';
   }
 
-  /* 제목 옆 배지: [G][R][W][N][K][E][B][P][✨][📓][A][C][D][H][I][Z] */
+  /* 제목 옆 배지: [G][R][W][N][K][E][B][P][✨] + [A][C][D][H][I][Z] */
   function getPlatformBadgesHTML(movie, size = 'default') {
     if (!movie) return '';
     const badges = [
@@ -1634,13 +1620,12 @@
       { key: "URL7", icon: "B", title: "바이두 (Baidu)", class: "badge-b", defaultUrl: movie["URL7"], alwaysShow: false },
       { key: "URL8", icon: "P", title: "프레스키트 (Press Kit)", class: "badge-p", defaultUrl: movie["URL8"], alwaysShow: false },
       { key: "URL9", icon: "✨", title: "제미나이 (Gemini)", class: "badge-gemini", defaultUrl: movie["URL9"], alwaysShow: false },
-      { key: "URL10", icon: "📓", title: "노트북LM (NotebookLM)", class: "badge-nlm", defaultUrl: movie["URL10"] || "https://notebooklm.google.com/", alwaysShow: true },
-      { key: "URL11", icon: "A", title: "A 링크 (미확정)", class: "badge-ext", defaultUrl: movie["URL11"], alwaysShow: false },
-      { key: "URL12", icon: "C", title: "C 링크 (미확정)", class: "badge-ext", defaultUrl: movie["URL12"], alwaysShow: false },
-      { key: "URL13", icon: "D", title: "D 링크 (미확정)", class: "badge-ext", defaultUrl: movie["URL13"], alwaysShow: false },
-      { key: "URL14", icon: "H", title: "H 링크 (미확정)", class: "badge-ext", defaultUrl: movie["URL14"], alwaysShow: false },
-      { key: "URL15", icon: "I", title: "I 링크 (미확정)", class: "badge-ext", defaultUrl: movie["URL15"], alwaysShow: false },
-      { key: "URL16", icon: "Z", title: "Z 링크 (미확정)", class: "badge-ext", defaultUrl: movie["URL16"], alwaysShow: false }
+      { key: "URL10", icon: "A", title: "A 링크", class: "badge-ext", defaultUrl: movie["URL10"], alwaysShow: false },
+      { key: "URL11", icon: "C", title: "C 링크", class: "badge-ext", defaultUrl: movie["URL11"], alwaysShow: false },
+      { key: "URL12", icon: "D", title: "D 링크", class: "badge-ext", defaultUrl: movie["URL12"], alwaysShow: false },
+      { key: "URL13", icon: "H", title: "H 링크", class: "badge-ext", defaultUrl: movie["URL13"], alwaysShow: false },
+      { key: "URL14", icon: "I", title: "I 링크", class: "badge-ext", defaultUrl: movie["URL14"], alwaysShow: false },
+      { key: "URL15", icon: "Z", title: "Z 링크", class: "badge-ext", defaultUrl: movie["URL15"], alwaysShow: false }
     ];
 
     let html = '';
@@ -1748,7 +1733,6 @@
       return;
     }
 
-    // 접속 가능 항목 위쪽, 접속 불가(회색) 항목 아래쪽 정렬
     const normalItems = [];
     const blockedItems = [];
 
@@ -1844,7 +1828,6 @@
     renderMovieReviewsList();
   }
 
-  /* ================== 유튜브 원제 + review 새 창 검색 ================== */
   function openYoutubeReviewSearch() {
     if (!currentMovie) return;
     const origTitle = (currentMovie["원제"] || "").trim();
@@ -1871,7 +1854,7 @@
     if (!currentMovie) return { webUrls: [], ytUrls: [], allUrls: [] };
     const rawList = [];
 
-    for (let i = 1; i <= 16; i++) {
+    for (let i = 1; i <= 15; i++) {
       const u = (currentMovie[`URL${i}`] || '').trim();
       if (!u) continue;
       const checked = normalizeAndFilterMediaUrl(u);
@@ -1911,6 +1894,7 @@
     copyStringToClipboard(webUrls.join('\n'), `📋 순수 URL ${webUrls.length}개가 클립보드에 복사되었습니다.`);
   }
 
+  /* STEP 1.5 복사: 0.접속안된사이트 뭉치 + 1.매체명(원제) 50% 번역정리 + MD 출력 요청 */
   function copyUrlsWithGeminiPrompt() {
     if (!currentMovie) return;
     const title = (currentMovie["영화제목"] || "영화자료").trim();
@@ -1918,30 +1902,28 @@
     const { webUrls } = collectUniqueMovieUrls();
 
     if (webUrls.length === 0) {
-      showToast("검증할 매체/참고 URL이 없습니다. STEP 1에서 링크를 먼저 등록해 주세요.");
+      showToast("정리할 매체/참고 URL이 없습니다. STEP 1에서 링크를 먼저 등록해 주세요.");
       return;
     }
 
     const lines = [];
-    lines.push(`영화 《${title}${origTitle ? ` (${origTitle})` : ''}》 관련 아래 ${webUrls.length}개 URL에 모두 접속해서 확인하고, 다음 2가지 형식으로 답해 줘.`);
+    lines.push(`영화 《${title}${origTitle ? ` (${origTitle})` : ''}》 관련 아래 ${webUrls.length}개 URL을 확인하고 정리해 줘.`);
     lines.push("");
-    lines.push("1. [접근 불가 URL 목록] (맨 위에 먼저 표시):");
-    lines.push("- 유료 장벽(Paywall)이나 차단으로 본문을 읽지 못한 URL이 있다면, 앞뒤를 '...'으로 절대 생략하지 말고 'https://'부터 끝까지 전체 주소를 그대로 보여줘.");
-    lines.push("- 내가 클릭하거나 복사하기 쉽도록 각 항목마다 클릭 가능한 전체 URL 링크와 복사 전용 코드 블록을 함께 출력해 줘.");
+    lines.push("[출력 형식 규칙]");
+    lines.push("1. 맨 위에는 '0.접속안된사이트' 제목 아래에 접속이 안 된 URL들만 줄바꿈으로 한 뭉치로 보여줘. (장황한 설명이나 항목별 코드블록 반복 없이 URL 뭉치만 간결하게)");
+    lines.push("2. 그 아래에는 접속된 사이트들을 '1. 매체명 (영어원제)', '2. 매체명 (영어원제)' 번호 형식으로 매기고, 각 기사를 원기사 분량의 약 50% 수준으로 빠짐없이 번역·정리해 줘.");
+    lines.push("3. 전체 결과를 그대로 MD(마크다운) 파일로 다운로드/저장하기 좋게 마크다운 문서 형식으로 정리해 줘.");
     lines.push("");
-    lines.push("2. [접속 성공 매체 핵심 요약]:");
-    lines.push("- 읽을 수 있는 기사들의 작품 개요, 주요 논점, 매체별 비평 시각 차이를 최대한 자세히 정리해 줘.");
-    lines.push("");
-    lines.push("[검증할 URL 목록]");
+    lines.push("[대상 URL 목록]");
     webUrls.forEach(u => lines.push(u));
 
     copyStringToClipboard(
       lines.join('\n'),
-      `✨ 제미나이 1차 검증용 지시문 + URL ${webUrls.length}개가 복사되었습니다!`
+      `✨ 1차 검증/번역정리(50%·MD) 프롬프트 + URL ${webUrls.length}개가 복사되었습니다!`
     );
   }
 
-  /* 1작업(매체 URL) + 2작업(추가 본문) = 3작업 종합 정리 요청 복사 */
+  /* STEP 2 복사: 1작업(매체 URL) + 2작업(추가 본문) = 3작업 종합본(원문 50% 수준·MD) */
   function copyTextMaterialsOnly() {
     if (!currentMovie) return;
     const title = (currentMovie["영화제목"] || "영화자료").trim();
@@ -1955,21 +1937,20 @@
     }
 
     const lines = [];
-    lines.push(`영화 《${title}${origTitle ? ` (${origTitle})` : ''}》에 대한 아래 [1. 매체 및 참고 URL]과 [2. 추가 붙여넣기 본문(접속 안 된 사이트 원문 등)]을 모두 합쳐서 종합본을 만들어 줘.`);
-    lines.push("생략이나 축약을 최소화하고, 작품 개요, 장면·연출 분석, 주요 논점, 매체별 비평 시각 차이와 리뷰 작성 포인트를 최대한 많이 자세히 정리해 줘.");
-    lines.push("정리된 최종 결과물은 구조화된 마크다운(MD) 문서 형태로도 함께 정리해 줘.");
+    lines.push(`영화 《${title}${origTitle ? ` (${origTitle})` : ''}》에 대한 아래 [1. 매체 URL]과 [2. 추가 붙여넣기 본문(접속 안 된 사이트 원문 등)]을 합쳐서 종합본을 만들어 줘.`);
+    lines.push("각 매체·자료의 핵심 논점과 비평 내용을 원문 분량의 약 50% 수준으로 충실히 번역·정리하되, '1. 매체명 (영어원제)' 순으로 구조화하고 MD(마크다운) 문서로 다운로드하기 좋게 출력해 줘.");
     lines.push("");
     if (webUrls.length > 0) {
-      lines.push(`[1. 매체 및 참고 URL (${webUrls.length}건)]`);
+      lines.push(`[1. 매체 URL (${webUrls.length}건)]`);
       webUrls.forEach(u => lines.push(u));
     }
     if (rawText) {
       lines.push("");
-      lines.push("[2. 추가 붙여넣기 본문 / 접속 불가 기사 원문]");
+      lines.push("[2. 추가 붙여넣기 본문]");
       lines.push(rawText);
     }
 
-    const toastMsg = `📄 3작업 종합본 프롬프트(URL ${webUrls.length}건${rawText ? ' + 추가본문' : ''})가 복사되었습니다!`;
+    const toastMsg = `📄 3작업 종합본(50%·MD) 프롬프트(URL ${webUrls.length}건${rawText ? ' + 추가본문' : ''})가 복사되었습니다!`;
     copyStringToClipboard(lines.join('\n'), toastMsg);
   }
 
@@ -2245,13 +2226,12 @@
     document.getElementById('newBaiduUrl').value = currentMovie["URL7"] || '';
     document.getElementById('newPressUrl').value = currentMovie["URL8"] || '';
     document.getElementById('newGeminiUrl').value = currentMovie["URL9"] || '';
-    document.getElementById('newNotebookLmUrl').value = currentMovie["URL10"] || '';
-    document.getElementById('newUrlA').value = currentMovie["URL11"] || '';
-    document.getElementById('newUrlC').value = currentMovie["URL12"] || '';
-    document.getElementById('newUrlD').value = currentMovie["URL13"] || '';
-    document.getElementById('newUrlH').value = currentMovie["URL14"] || '';
-    document.getElementById('newUrlI').value = currentMovie["URL15"] || '';
-    document.getElementById('newUrlZ').value = currentMovie["URL16"] || '';
+    document.getElementById('newUrlA').value = currentMovie["URL10"] || '';
+    document.getElementById('newUrlC').value = currentMovie["URL11"] || '';
+    document.getElementById('newUrlD').value = currentMovie["URL12"] || '';
+    document.getElementById('newUrlH').value = currentMovie["URL13"] || '';
+    document.getElementById('newUrlI').value = currentMovie["URL14"] || '';
+    document.getElementById('newUrlZ').value = currentMovie["URL15"] || '';
 
     const dynContainer = document.getElementById('dynamicReviewsContainer');
     dynContainer.innerHTML = '';
@@ -2327,7 +2307,6 @@
     document.getElementById('newBaiduUrl').value = '';
     document.getElementById('newPressUrl').value = '';
     document.getElementById('newGeminiUrl').value = '';
-    document.getElementById('newNotebookLmUrl').value = '';
     document.getElementById('newUrlA').value = '';
     document.getElementById('newUrlC').value = '';
     document.getElementById('newUrlD').value = '';
@@ -2439,7 +2418,6 @@
       document.getElementById('newBaiduUrl').value.trim(),
       document.getElementById('newPressUrl').value.trim(),
       document.getElementById('newGeminiUrl').value.trim(),
-      document.getElementById('newNotebookLmUrl').value.trim(),
       document.getElementById('newUrlA').value.trim(),
       document.getElementById('newUrlC').value.trim(),
       document.getElementById('newUrlD').value.trim(),
@@ -2563,7 +2541,6 @@
     });
   }
 
-  /* ================== To-Do / 스피너 로직 ================== */
   function findMovieData(title) {
     return allMovies.find(m => m["영화제목"] === title);
   }
