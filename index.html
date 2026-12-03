@@ -931,6 +931,7 @@
           <button class="meta-action-btn" onclick="copyAllMovieUrls()" title="등록된 모든 URL 복사">📋</button>
           <button class="meta-action-btn" onclick="openBookmarkletModal()" title="유튜브 7분+ URL 추출 북마클릿 코드 복사">📺</button>
           <button class="meta-action-btn btn-all-pack" onclick="exportAllMovieBundle()" title="URL + 유튜브 + 붙여넣은 본문을 모두 합쳐 복사 및 TXT 저장">ALL</button>
+          <button class="meta-action-btn" onclick="copyAudioOverviewPrompt()" title="NotebookLM AI 오디오 오버뷰 심층 분석 프롬프트 복사">🎙️</button>
         </div>
       </div>
 
@@ -1074,6 +1075,8 @@
 
   const YT_BOOKMARKLET_CODE = "javascript:(function(){const items=document.querySelectorAll('ytd-video-renderer');const urls=[];items.forEach(item=>{const timeEl=item.querySelector('ytd-thumbnail-overlay-time-status-renderer span, badge-shape .badge-shape-wiz__text');const linkEl=item.querySelector('a#video-title');if(timeEl&&linkEl){const parts=timeEl.innerText.trim().split(':').map(Number);let sec=0;if(parts.length===3)sec=parts[0]*3600+parts[1]*60+parts[2];else if(parts.length===2)sec=parts[0]*60+parts[1];if(sec>=420){const url=new URL(linkEl.href,location.origin);urls.push('https://www.youtube.com/watch?v='+url.searchParams.get('v'));}}});const unique=[...new Set(urls)];if(!unique.length){alert('7분 이상 동영상을 찾지 못했습니다. 스크롤을 조금 내려 영상을 불러온 뒤 다시 눌러주세요.');return;}navigator.clipboard.writeText(unique.join('\\n')).then(()=>alert('🎬 7분 이상 유튜브 URL '+unique.length+'개가 복사되었습니다!\\n\\n'+unique.join('\\n')));})();";
 
+  const NOTEBOOKLM_AUDIO_PROMPT = "잡담이나 감탄사는 최소화하고, 소스에 포함된 모든 매체별 비평 포인트, 구체적인 장면 묘사, 감독의 연출 의도, 찬반 논쟁 지점을 빠짐없이 상세하게 다뤄주세요. 중복되는 줄거리 요약은 한 번만 짚고 심층 분석 위주로 진행해 주세요.";
+
   let allMovies = [];
   let tasks = [];
   let currentMovie = null;
@@ -1159,7 +1162,7 @@
       });
   }
 
-  /* ================== 북마클릿 코드 복사 모달 ================== */
+  /* ================== 북마클릿 & 오디오 프롬프트 복사 ================== */
   function openBookmarkletModal() {
     document.getElementById('bookmarkletCodeArea').value = YT_BOOKMARKLET_CODE;
     document.getElementById('bookmarkletModal').classList.add('open');
@@ -1179,6 +1182,17 @@
         .catch(() => fallbackCopyText(YT_BOOKMARKLET_CODE, null, "📺 유튜브 7분+ 추출 북마클릿 코드가 복사되었습니다!"));
     } else {
       fallbackCopyText(YT_BOOKMARKLET_CODE, null, "📺 유튜브 7분+ 추출 북마클릿 코드가 복사되었습니다!");
+    }
+  }
+
+  function copyAudioOverviewPrompt() {
+    const toastMsg = "🎙️ NotebookLM 오디오 오버뷰 심층 분석 프롬프트가 복사되었습니다!";
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(NOTEBOOKLM_AUDIO_PROMPT)
+        .then(() => showToast(toastMsg))
+        .catch(() => fallbackCopyText(NOTEBOOKLM_AUDIO_PROMPT, null, toastMsg));
+    } else {
+      fallbackCopyText(NOTEBOOKLM_AUDIO_PROMPT, null, toastMsg);
     }
   }
 
