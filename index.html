@@ -344,6 +344,17 @@
       color: var(--primary);
       border-color: #bfdbfe;
     }
+    /* 유튜브 바로 검색 버튼 */
+    .btn-yt-search {
+      background: #fee2e2;
+      border-color: #fecaca;
+      color: #dc2626;
+      font-weight: 700;
+    }
+    .btn-yt-search:hover {
+      background: #fecaca;
+      color: #b91c1c;
+    }
     .yt-paste-textarea {
       width: 100%;
       min-height: 92px;
@@ -1011,6 +1022,7 @@
         <div class="sub-box-header">
           <span class="sub-box-label">📺 유튜브 7분+ 리뷰 URL 보관함 (상단 📺 · ALL 연동)</span>
           <div class="sub-box-tools">
+            <button type="button" class="btn-mini-tool btn-yt-search" onclick="openYoutubeReviewSearch()" title="원제 + review 유튜브 새 창 검색">▶ 유튜브 검색</button>
             <button type="button" class="btn-mini-tool" onclick="copyStoredYoutubeUrls()" title="유튜브 URL만 복사">📋 유튜브만 복사</button>
             <button type="button" class="btn-mini-tool" onclick="clearYoutubePasteText()" title="유튜브 URL 비우기">초기화</button>
           </div>
@@ -1389,6 +1401,19 @@
       }
     });
     return html;
+  }
+
+  /* ================== 유튜브 원제 + review 새 창 검색 ================== */
+  function openYoutubeReviewSearch() {
+    if (!currentMovie) return;
+    const origTitle = (currentMovie["원제"] || "").trim();
+    const korTitle = (currentMovie["영화제목"] || "").trim();
+
+    const queryText = origTitle ? `${origTitle} review` : `${korTitle} 리뷰`;
+    const encodedQuery = encodeURIComponent(queryText).replace(/%20/g, '+');
+    const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodedQuery}`;
+
+    window.open(ytSearchUrl, '_blank', 'noopener,noreferrer');
   }
 
   /* ================== URL 수집 (매체 URL vs 유튜브 7분+ URL 분리 및 통합) ================== */
