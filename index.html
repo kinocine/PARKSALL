@@ -1149,11 +1149,11 @@
         <span class="quick-run-label">[Run!</span>
         <button type="button" class="quick-action-btn" onclick="copyAllMovieUrls()" title="위에 등록된 전체 URL 뭉치 복사">URLs</button>
         <span>|</span>
-        <button type="button" class="quick-action-btn" onclick="copyStoredYoutubeUrls()" title="유튜브 7분+ 리뷰 URL 뭉치 복사">유튜브</button>
+        <button type="button" class="quick-action-btn" onclick="openYoutubeReviewSearch()" title="원제 + review 유튜브 새 창 열기">유튜브</button>
         <span>|</span>
         <button type="button" class="quick-action-btn" onclick="copyAudioOverviewPrompt()" title="노트북LM 오디오 오버뷰 프롬프트 복사">노트북</button>
         <span>|</span>
-        <button type="button" class="quick-action-btn" onclick="copyUrlsWithGeminiPrompt()" title="제미나이 1차 번역·정리 프롬프트 + URL 뭉치 복사">제미나이</button>
+        <button type="button" class="quick-action-btn" onclick="window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer')" title="제미나이 새 창 열기">제미나이</button>
         <span>]</span>
         <button type="button" class="quick-expand-btn" id="btnToggleQuickDrawer" onclick="toggleQuickDrawer()">(펼치기)</button>
       </div>
@@ -1862,34 +1862,6 @@
       return;
     }
     copyStringToClipboard(webUrls.join('\n'), `📋 URL 뭉치 ${webUrls.length}개가 복사되었습니다.`);
-  }
-
-  function copyUrlsWithGeminiPrompt() {
-    if (!currentMovie) return;
-    const title = (currentMovie["영화제목"] || "영화자료").trim();
-    const origTitle = (currentMovie["원제"] || "").trim();
-    const { webUrls } = collectUniqueMovieUrls();
-
-    if (webUrls.length === 0) {
-      showToast("정리할 매체/참고 URL이 없습니다.");
-      return;
-    }
-
-    const lines = [];
-    lines.push(`영화 《${title}${origTitle ? ` (${origTitle})` : ''}》 관련 아래 ${webUrls.length}개 URL을 확인하고 정리해 줘.`);
-    lines.push("");
-    lines.push("[출력 형식 규칙]");
-    lines.push("1. 맨 위에는 '0.접속안된사이트' 제목 아래에 접속이 안 된 URL들만 줄바꿈으로 한 뭉치로 보여줘.");
-    lines.push("2. 그 아래에는 접속된 사이트들을 '1. 매체명 (영어원제)', '2. 매체명 (영어원제)' 번호 형식으로 매기고, 각 기사를 원기사 분량의 약 50% 수준으로 빠짐없이 번역·정리해 줘.");
-    lines.push("3. 전체 결과를 그대로 MD(마크다운) 파일로 저장하기 좋게 마크다운 형식으로 출력해 줘.");
-    lines.push("");
-    lines.push("[대상 URL 목록]");
-    webUrls.forEach(u => lines.push(u));
-
-    copyStringToClipboard(
-      lines.join('\n'),
-      `✨ 제미나이 프롬프트 + URL ${webUrls.length}개가 복사되었습니다!`
-    );
   }
 
   function copyTextMaterialsOnly() {
