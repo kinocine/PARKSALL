@@ -64,14 +64,14 @@
       border: 1px solid var(--border);
       background: #f8fafc;
       color: #334155;
-      padding: 3px 7px;
+      padding: 4px 8px;
       border-radius: 6px;
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
       transition: all 0.15s;
     }
     .mini-cat-btn:hover {
@@ -1019,6 +1019,7 @@
       flex-wrap: wrap;
       gap: 8px;
       font-size: 12px;
+      font-weight: 700;
       color: var(--subtext);
     }
     .backup-btn-group {
@@ -1171,14 +1172,13 @@
     <div class="header-top">
       <div class="brand-cluster">
         <div class="site-title" onclick="switchView('todo')">Park's All</div>
-        <button type="button" class="mini-cat-btn" id="topBtnBook" onclick="switchView('book')" title="책 목록 (최신순)">📚 [책]</button>
-        <button type="button" class="mini-cat-btn" id="topBtnStage" onclick="switchView('stage')" title="공연 목록 (최신순)">🎭 [공연]</button>
+        <button type="button" class="mini-cat-btn" id="topBtnBook" onclick="switchView('book')" title="책 목록">📚</button>
+        <button type="button" class="mini-cat-btn" id="topBtnStage" onclick="switchView('stage')" title="공연 목록">🎭</button>
       </div>
       <div class="nav-shortcuts">
-        <button class="icon-btn" id="navBtnRelease" onclick="switchView('timeline')" title="영화 개봉일 타임라인">📅</button>
-        <button class="icon-btn active" id="navBtnTodo" onclick="switchView('todo')" title="작업 순서 (스피너)">🎯</button>
+        <button class="icon-btn" id="navBtnRelease" onclick="switchView('timeline')" title="개봉일 타임라인">📅</button>
+        <button class="icon-btn active" id="navBtnTodo" onclick="switchView('todo')" title="작업 순서">🎯</button>
         <button class="icon-btn" id="navBtnArchive" onclick="switchView('archive')" title="작업완료 창고">📦</button>
-        <button class="icon-btn" onclick="resetApiPin()" title="보안 PIN 설정" style="font-size:13px; padding:6px 8px;">🔑</button>
       </div>
     </div>
     <div class="search-wrapper">
@@ -1508,12 +1508,12 @@
     </div>
   </div>
 
-  <!-- 최하단 JSON 백업 / 복구 바 -->
+  <!-- 최하단 팍스올 데이터 백업 / 복구 바 -->
   <footer class="backup-footer-bar">
-    <span>Park's All 로컬·작업 데이터 보관</span>
+    <span>팍스올 데이터</span>
     <div class="backup-btn-group">
-      <button type="button" class="btn-backup-action" onclick="exportAllDataAsJson()" title="전체 데이터를 JSON 파일로 다운로드">💾 전체 백업 (JSON 다운)</button>
-      <button type="button" class="btn-backup-action" onclick="triggerJsonRestorePicker()" title="백업된 JSON 파일 선택하여 복구">📂 백업 복구 (JSON 선택)</button>
+      <button type="button" class="btn-backup-action" onclick="exportAllDataAsJson()" title="백업">💾 [백업]</button>
+      <button type="button" class="btn-backup-action" onclick="triggerJsonRestorePicker()" title="복구">📂 [복구]</button>
       <input type="file" id="jsonRestoreFileInput" accept=".json,application/json" style="display:none;" onchange="handleJsonRestoreFile(event)">
     </div>
   </footer>
@@ -1574,6 +1574,7 @@
   let reviewDisplayLimit = 10;
   let isNewMovieTargetActive = false;
   let editModeOriginalTitle = null;
+  let editModeOriginalId = null;
   let isQuickDrawerOpen = false;
 
   let archivePageSize = 10;
@@ -1588,6 +1589,28 @@
     loadInitialData();
   };
 
+  /* ================== ID & 키 헬퍼 ================== */
+  function getItemId(item) {
+    if (!item) return '';
+    return String(item["영화ID"] || item["id"] || '').trim();
+  }
+
+  function generateItemId() {
+    const rand = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID().slice(0, 8)
+      : Math.random().toString(36).substring(2, 8);
+    return `M_${rand}`;
+  }
+
+  function getItemKey(itemOrTitle) {
+    if (typeof itemOrTitle === 'object' && itemOrTitle !== null) {
+      const id = getItemId(itemOrTitle);
+      if (id) return id;
+      return String(itemOrTitle["영화제목"] || '').trim();
+    }
+    return String(itemOrTitle || '').trim();
+  }
+
   /* ================== 전체 JSON 백업 / 복구 ================== */
   function exportAllDataAsJson() {
     const localExtra = {};
@@ -1600,7 +1623,7 @@
 
     const backupPayload = {
       app: "Park's All",
-      version: 2,
+      version: 3,
       exportedAt: new Date().toISOString(),
       allMovies: allMovies,
       tasks: tasks,
@@ -1620,7 +1643,7 @@
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showToast("💾 전체 백업 JSON 파일이 다운로드되었습니다.");
+    showToast("💾 백업 JSON 파일이 다운로드되었습니다.");
   }
 
   function triggerJsonRestorePicker() {
@@ -1701,12 +1724,12 @@
           renderCategoryListView('stage');
         }
         if (currentMovie) {
-          const updatedCurrent = findMovieData(currentMovie["영화제목"]) || currentMovie;
+          const updatedCurrent = findMovieData(currentMovie["영화제목"], getItemId(currentMovie)) || currentMovie;
           const revMap = getLocalReviewsMap();
-          showMovieDetail(updatedCurrent, revMap[updatedCurrent["영화제목"]] || currentReviews);
+          showMovieDetail(updatedCurrent, revMap[getItemId(updatedCurrent)] || revMap[updatedCurrent["영화제목"]] || currentReviews);
         }
 
-        showToast("📂 백업 JSON 데이터가 성공적으로 복구되었습니다.");
+        showToast("📂 백업 데이터가 복구되었습니다.");
       } catch (err) {
         alert("JSON 파일을 읽는 중 오류가 발생했습니다: " + err.message);
       }
@@ -1797,17 +1820,27 @@
   function saveItemToLocalCatalog(item) {
     if (!item || !item["영화제목"]) return;
     const map = getLocalCatalogMap();
-    map[item["영화제목"]] = item;
+    const id = getItemId(item);
+    const key = id || String(item["영화제목"]).trim();
+    map[key] = item;
     try {
       localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(map));
     } catch (e) {}
   }
 
-  function removeItemFromLocalCatalog(title) {
-    if (!title) return;
+  function removeItemFromLocalCatalog(titleOrId) {
+    if (!titleOrId) return;
+    const target = String(titleOrId).trim();
     const map = getLocalCatalogMap();
-    if (map[title]) {
-      delete map[title];
+    let changed = false;
+    Object.keys(map).forEach(k => {
+      const entry = map[k];
+      if (k === target || getItemId(entry) === target || String((entry && entry["영화제목"]) || '').trim() === target) {
+        delete map[k];
+        changed = true;
+      }
+    });
+    if (changed) {
       try {
         localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(map));
       } catch (e) {}
@@ -1823,41 +1856,38 @@
     }
   }
 
-  function saveReviewsToLocalCatalog(title, reviews) {
-    if (!title) return;
+  function saveReviewsToLocalCatalog(titleOrId, reviews) {
+    if (!titleOrId) return;
     const map = getLocalReviewsMap();
-    map[title] = reviews || [];
+    map[String(titleOrId).trim()] = reviews || [];
     try {
       localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify(map));
     } catch (e) {}
   }
 
-  function removeReviewsFromLocalCatalog(title) {
-    if (!title) return;
+  function removeReviewsFromLocalCatalog(titleOrId) {
+    if (!titleOrId) return;
+    const target = String(titleOrId).trim();
     const map = getLocalReviewsMap();
-    if (map[title]) {
-      delete map[title];
+    if (map[target]) {
+      delete map[target];
       try {
         localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify(map));
       } catch (e) {}
     }
   }
 
-  function migrateItemLocalExtras(oldTitle, newTitle) {
-    if (!oldTitle || !newTitle || oldTitle === newTitle) return;
-    const suffixes = [
-      [getYtStorageKey, getYtStorageKey],
-      [getRawStorageKey, getRawStorageKey],
-      [getBlockedStorageKey, getBlockedStorageKey]
-    ];
-    suffixes.forEach(([getOldKey, getNewKey]) => {
-      const oldKey = getOldKey(oldTitle);
-      const newKey = getNewKey(newTitle);
-      const val = localStorage.getItem(oldKey);
+  function migrateItemLocalExtras(oldKey, newKey) {
+    if (!oldKey || !newKey || oldKey === newKey) return;
+    const suffixes = [getYtStorageKey, getRawStorageKey, getBlockedStorageKey];
+    suffixes.forEach(fn => {
+      const oldStorageKey = fn(oldKey);
+      const newStorageKey = fn(newKey);
+      const val = localStorage.getItem(oldStorageKey);
       if (val !== null) {
         try {
-          localStorage.setItem(newKey, val);
-          localStorage.removeItem(oldKey);
+          localStorage.setItem(newStorageKey, val);
+          localStorage.removeItem(oldStorageKey);
         } catch (e) {}
       }
     });
@@ -1873,28 +1903,54 @@
 
   function mergeServerAndLocalMovies(serverMovies) {
     const map = getLocalCatalogMap();
-    const mergedByTitle = new Map();
+    const mergedByKey = new Map();
+
+    const findLocalMatchForServer = (m) => {
+      const sId = getItemId(m);
+      const sTitle = String(m["영화제목"] || '').trim();
+      if (sId && map[sId]) return map[sId];
+      for (const entry of Object.values(map)) {
+        if (sId && getItemId(entry) === sId) return entry;
+        if (sTitle && String(entry["영화제목"] || '').trim() === sTitle) return entry;
+      }
+      return null;
+    };
 
     (serverMovies || []).forEach(m => {
-      const title = m["영화제목"];
-      if (!title) return;
-      const localItem = map[title];
+      const sId = getItemId(m);
+      const sTitle = String(m["영화제목"] || '').trim();
+      if (!sId && !sTitle) return;
+      const localItem = findLocalMatchForServer(m);
       const combined = Object.assign({}, localItem || {}, m);
+      if (!getItemId(combined) && sId) combined["영화ID"] = sId;
       combined["구분"] = getMovieCategory(combined);
-      mergedByTitle.set(title, combined);
+      const mapKey = sId || sTitle;
+      mergedByKey.set(mapKey, combined);
     });
 
-    Object.values(map).forEach(localItem => {
-      const title = localItem["영화제목"];
-      if (!title) return;
-      if (!mergedByTitle.has(title)) {
+    Object.entries(map).forEach(([k, localItem]) => {
+      const lId = getItemId(localItem);
+      const lTitle = String((localItem && localItem["영화제목"]) || '').trim();
+      if (!lId && !lTitle) return;
+      let alreadyPresent = false;
+      for (const existing of mergedByKey.values()) {
+        if (lId && getItemId(existing) === lId) {
+          alreadyPresent = true;
+          break;
+        }
+        if (lTitle && String(existing["영화제목"] || '').trim() === lTitle) {
+          alreadyPresent = true;
+          break;
+        }
+      }
+      if (!alreadyPresent) {
         const copy = Object.assign({}, localItem);
         copy["구분"] = getMovieCategory(copy);
-        mergedByTitle.set(title, copy);
+        mergedByKey.set(lId || k, copy);
       }
     });
 
-    return Array.from(mergedByTitle.values());
+    return Array.from(mergedByKey.values());
   }
 
   function toggleQuickDrawer(forceState) {
@@ -1935,21 +1991,6 @@
 
   function getApiPin() {
     return sessionStorage.getItem('parksall_api_pin') || '';
-  }
-
-  function resetApiPin() {
-    const current = getApiPin();
-    const entered = prompt("🔑 보안 PIN을 입력하세요 (미사용 시 빈칸 확인):", current);
-    if (entered !== null) {
-      if (entered.trim()) {
-        sessionStorage.setItem('parksall_api_pin', entered.trim());
-        showToast("🔑 보안 PIN이 설정되었습니다.");
-      } else {
-        sessionStorage.removeItem('parksall_api_pin');
-        showToast("🔑 보안 PIN이 해제되었습니다.");
-      }
-      loadInitialData();
-    }
   }
 
   function getTodayKST() {
@@ -2030,6 +2071,7 @@
           if (data.todos && data.todos.length > 0) {
             tasks = data.todos.map((t, idx) => ({
               id: t["할일ID"] || 'task_' + idx,
+              movieId: String(t["영화ID"] || t["movieId"] || '').trim(),
               text: t["할일내용"] || '',
               status: t["완료여부"] ? 'done' : (t["키핑여부"] ? 'keep' : 'active'),
               priority: t["우선순위"] || (idx + 1),
@@ -2086,19 +2128,21 @@
     }
   }
 
-  function executeSearch() {
+  function executeSearch(targetId = '') {
     const query = document.getElementById('mainSearchInput').value.trim();
-    if (!query) {
+    if (!query && !targetId) {
       switchView('todo');
       return;
     }
 
-    const localMatch = allMovies.find(m => (m["영화제목"] || '').trim() === query);
+    const localMatch = findMovieData(query, targetId);
     const localReviewsMap = getLocalReviewsMap();
+    const lookupId = targetId || (localMatch ? getItemId(localMatch) : '');
 
     showLoading(true, "정보를 불러오는 중입니다...");
     const pin = encodeURIComponent(getApiPin());
-    fetch(`${GAS_URL}?action=searchMovie&title=${encodeURIComponent(query)}&token=${pin}`)
+    const idParam = lookupId ? `&movieId=${encodeURIComponent(lookupId)}` : '';
+    fetch(`${GAS_URL}?action=searchMovie&title=${encodeURIComponent(query)}${idParam}&token=${pin}`)
       .then(res => res.json())
       .then(res => {
         showLoading(false);
@@ -2109,12 +2153,16 @@
         if (res.status === "found" && res.movie) {
           const mergedMovie = Object.assign({}, localMatch || {}, res.movie);
           mergedMovie["구분"] = getMovieCategory(mergedMovie);
+          const mId = getItemId(mergedMovie);
+          const mTitle = String(mergedMovie["영화제목"] || '').trim();
           const mergedReviews = (res.reviews && res.reviews.length > 0)
             ? res.reviews
-            : (localReviewsMap[mergedMovie["영화제목"]] || []);
+            : (localReviewsMap[mId] || localReviewsMap[mTitle] || []);
           showMovieDetail(mergedMovie, mergedReviews);
         } else if (localMatch) {
-          showMovieDetail(localMatch, localReviewsMap[localMatch["영화제목"]] || []);
+          const lId = getItemId(localMatch);
+          const lTitle = String(localMatch["영화제목"] || '').trim();
+          showMovieDetail(localMatch, localReviewsMap[lId] || localReviewsMap[lTitle] || []);
         } else if (res.status === "not_found" || !res.movie) {
           openNewMovieView(query, 'movie');
         } else {
@@ -2124,7 +2172,9 @@
       .catch(err => {
         showLoading(false);
         if (localMatch) {
-          showMovieDetail(localMatch, localReviewsMap[localMatch["영화제목"]] || []);
+          const lId = getItemId(localMatch);
+          const lTitle = String(localMatch["영화제목"] || '').trim();
+          showMovieDetail(localMatch, localReviewsMap[lId] || localReviewsMap[lTitle] || []);
           return;
         }
         showToast("⚠️ 네트워크 오류로 검색하지 못했습니다: " + err.message);
@@ -2192,27 +2242,27 @@
   }
 
   /* ================== 막힌(접속 불가) URL 상태 관리 ================== */
-  function getBlockedStorageKey(title) {
-    return `parksall_blocked_${title}`;
+  function getBlockedStorageKey(keyOrTitle) {
+    return `parksall_blocked_${keyOrTitle}`;
   }
 
-  function loadBlockedUrlsFromLocal(title) {
+  function loadBlockedUrlsFromLocal(itemOrTitle) {
     blockedReviewUrls = new Set();
-    if (!title) return;
+    if (!itemOrTitle) return;
+    const key = getItemKey(itemOrTitle);
+    const raw = localStorage.getItem(getBlockedStorageKey(key)) || (typeof itemOrTitle === 'object' ? localStorage.getItem(getBlockedStorageKey(itemOrTitle["영화제목"])) : null);
+    if (!raw) return;
     try {
-      const raw = localStorage.getItem(getBlockedStorageKey(title));
-      if (raw) {
-        const arr = JSON.parse(raw);
-        if (Array.isArray(arr)) {
-          arr.forEach(u => blockedReviewUrls.add(String(u).trim()));
-        }
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) {
+        arr.forEach(u => blockedReviewUrls.add(String(u).trim()));
       }
     } catch (e) {}
   }
 
   function saveBlockedUrlsToLocal() {
     if (!currentMovie) return;
-    const key = getBlockedStorageKey(currentMovie["영화제목"]);
+    const key = getBlockedStorageKey(getItemKey(currentMovie));
     const arr = [...blockedReviewUrls];
     if (arr.length === 0) {
       localStorage.removeItem(key);
@@ -2486,22 +2536,22 @@
     copyStringToClipboard(ytUrls.join('\n'), `📺 유튜브 7분+ URL ${ytUrls.length}개가 복사되었습니다!`);
   }
 
-  function getYtStorageKey(title) {
-    return `parksall_yt_${title}`;
+  function getYtStorageKey(keyOrTitle) {
+    return `parksall_yt_${keyOrTitle}`;
   }
 
-  function loadYoutubePasteFromLocal(title) {
+  function loadYoutubePasteFromLocal(itemOrTitle) {
     const area = document.getElementById('movieYoutubePasteArea');
-    if (!area || !title) return;
-    const saved = localStorage.getItem(getYtStorageKey(title)) || '';
+    if (!area || !itemOrTitle) return;
+    const key = getItemKey(itemOrTitle);
+    const saved = localStorage.getItem(getYtStorageKey(key)) || (typeof itemOrTitle === 'object' ? localStorage.getItem(getYtStorageKey(itemOrTitle["영화제목"])) : '') || '';
     area.value = saved;
     updateYoutubePasteCounter();
   }
 
   function saveYoutubePasteToLocal() {
     if (!currentMovie) return;
-    const title = currentMovie["영화제목"];
-    const key = getYtStorageKey(title);
+    const key = getYtStorageKey(getItemKey(currentMovie));
     const area = document.getElementById('movieYoutubePasteArea');
     const val = area.value;
 
@@ -2542,14 +2592,15 @@
     }
   }
 
-  function getRawStorageKey(title) {
-    return `parksall_raw_${title}`;
+  function getRawStorageKey(keyOrTitle) {
+    return `parksall_raw_${keyOrTitle}`;
   }
 
-  function loadRawPasteFromLocal(title) {
+  function loadRawPasteFromLocal(itemOrTitle) {
     const area = document.getElementById('movieRawPasteArea');
-    if (!area || !title) return;
-    const saved = localStorage.getItem(getRawStorageKey(title)) || '';
+    if (!area || !itemOrTitle) return;
+    const key = getItemKey(itemOrTitle);
+    const saved = localStorage.getItem(getRawStorageKey(key)) || (typeof itemOrTitle === 'object' ? localStorage.getItem(getRawStorageKey(itemOrTitle["영화제목"])) : '') || '';
     area.value = saved;
     updateRawPasteCounter();
   }
@@ -2571,8 +2622,7 @@
 
   function saveRawPasteToLocal() {
     if (!currentMovie) return;
-    const title = currentMovie["영화제목"];
-    const key = getRawStorageKey(title);
+    const key = getRawStorageKey(getItemKey(currentMovie));
     const val = document.getElementById('movieRawPasteArea').value;
 
     if (!val.trim()) {
@@ -2709,14 +2759,20 @@
     badgeContainer.innerHTML = getPlatformBadgesHTML(movie);
 
     updateMovieTargetButtonUI();
-    loadBlockedUrlsFromLocal(movie["영화제목"]);
-    loadYoutubePasteFromLocal(movie["영화제목"]);
-    loadRawPasteFromLocal(movie["영화제목"]);
+    loadBlockedUrlsFromLocal(movie);
+    loadYoutubePasteFromLocal(movie);
+    loadRawPasteFromLocal(movie);
     renderMovieReviewsList();
   }
 
-  function isMovieInActiveTasks(title) {
-    return tasks.some(t => t.text === title && t.status === 'active');
+  function isMovieInActiveTasks(title, movieId = '') {
+    const cleanId = String(movieId || '').trim();
+    const cleanTitle = String(title || '').trim();
+    return tasks.some(t => {
+      if (t.status !== 'active') return false;
+      if (cleanId && t.movieId && String(t.movieId).trim() === cleanId) return true;
+      return String(t.text || '').trim() === cleanTitle;
+    });
   }
 
   function updateMovieTargetButtonUI() {
@@ -2728,7 +2784,7 @@
     }
     btn.style.display = 'inline-flex';
 
-    if (isMovieInActiveTasks(currentMovie["영화제목"])) {
+    if (isMovieInActiveTasks(currentMovie["영화제목"], getItemId(currentMovie))) {
       btn.classList.add('active-target');
       btn.title = "현재 순서에 포함됨 (클릭 시 순서에서 제거)";
     } else {
@@ -2740,14 +2796,19 @@
   function handleToggleMoviePriority() {
     if (!currentMovie || getMovieCategory(currentMovie) !== 'movie') return;
     const title = currentMovie["영화제목"];
+    const mId = getItemId(currentMovie);
 
-    if (isMovieInActiveTasks(title)) {
-      tasks = tasks.filter(t => !(t.text === title && t.status === 'active'));
+    if (isMovieInActiveTasks(title, mId)) {
+      tasks = tasks.filter(t => {
+        if (t.status !== 'active') return true;
+        if (mId && t.movieId && String(t.movieId).trim() === mId) return false;
+        return String(t.text || '').trim() !== String(title || '').trim();
+      });
       renderTodoBoard();
       syncTodoServer();
       updateMovieTargetButtonUI();
     } else {
-      addTaskItem(title);
+      addTaskItem(title, mId);
       updateMovieTargetButtonUI();
     }
   }
@@ -2755,6 +2816,7 @@
   function openEditMovieView() {
     if (!currentMovie) return;
     editModeOriginalTitle = currentMovie["영화제목"];
+    editModeOriginalId = getItemId(currentMovie) || generateItemId();
     const cat = getMovieCategory(currentMovie);
 
     switchView('new');
@@ -2801,22 +2863,39 @@
       dynContainer.appendChild(createDynamicRow('', '', ''));
     }
 
-    isNewMovieTargetActive = (cat === 'movie') && isMovieInActiveTasks(currentMovie["영화제목"]);
+    isNewMovieTargetActive = (cat === 'movie') && isMovieInActiveTasks(currentMovie["영화제목"], editModeOriginalId);
     updateTargetToggleUI();
   }
 
   function handleDeleteMovie() {
     if (!currentMovie) return;
     const title = currentMovie["영화제목"];
+    const mId = getItemId(currentMovie);
     const cat = getMovieCategory(currentMovie);
 
     const confirmDelete = confirm(`⚠️ [삭제 확인]\n\n'${title}' 항목을 정말 삭제하시겠습니까?\n등록된 리뷰 링크도 함께 삭제됩니다.`);
     if (!confirmDelete) return;
 
+    removeItemFromLocalCatalog(mId || title);
     removeItemFromLocalCatalog(title);
+    if (mId) removeReviewsFromLocalCatalog(mId);
     removeReviewsFromLocalCatalog(title);
-    allMovies = allMovies.filter(m => m["영화제목"] !== title);
-    tasks = tasks.filter(t => t.text !== title);
+
+    allMovies = allMovies.filter(m => {
+      if (mId && getItemId(m) === mId) return false;
+      return String(m["영화제목"] || '').trim() !== String(title || '').trim();
+    });
+
+    tasks = tasks.filter(t => {
+      if (mId && t.movieId && String(t.movieId).trim() === mId) return false;
+      return String(t.text || '').trim() !== String(title || '').trim();
+    });
+
+    if (mId) {
+      localStorage.removeItem(getYtStorageKey(mId));
+      localStorage.removeItem(getRawStorageKey(mId));
+      localStorage.removeItem(getBlockedStorageKey(mId));
+    }
     localStorage.removeItem(getYtStorageKey(title));
     localStorage.removeItem(getRawStorageKey(title));
     localStorage.removeItem(getBlockedStorageKey(title));
@@ -2828,6 +2907,7 @@
       body: JSON.stringify({
         action: "deleteMovie",
         token: getApiPin(),
+        movieId: mId,
         title: title
       })
     })
@@ -2850,6 +2930,7 @@
 
   function openNewMovieView(prefillTitle, defaultCategory = 'movie') {
     editModeOriginalTitle = null;
+    editModeOriginalId = null;
     const cat = normalizeCategory(defaultCategory);
     switchView('new');
     setFormCategory(cat);
@@ -2973,6 +3054,8 @@
     const title = (titleInput ? titleInput.value : '').trim();
     if (!title) { alert("제목을 입력해주세요."); return; }
 
+    const isEditing = !!(editModeOriginalId || editModeOriginalTitle);
+    const itemId = editModeOriginalId || generateItemId();
     const prevTitle = editModeOriginalTitle ? String(editModeOriginalTitle).trim() : '';
     const isTitleChanged = !!(prevTitle && prevTitle !== title);
 
@@ -3019,6 +3102,8 @@
           return;
         }
         multiReviews.push({
+          영화ID: itemId,
+          영화제목: title,
           매체명: m,
           기사제목: t,
           리뷰주소: checked.valid ? checked.url : rawU,
@@ -3028,6 +3113,8 @@
         });
       } else if (m || t) {
         multiReviews.push({
+          영화ID: itemId,
+          영화제목: title,
           매체명: m,
           기사제목: t,
           리뷰주소: '',
@@ -3042,9 +3129,10 @@
       showToast(`ℹ️ 구글 검색결과 URL ${skippedGoogleCount}개는 자동 제외되었습니다.`);
     }
 
-    const existingPrevItem = isTitleChanged ? allMovies.find(m => (m["영화제목"] || '').trim() === prevTitle) : null;
+    const existingPrevItem = findMovieData(prevTitle, itemId);
 
     const localItemObj = Object.assign({}, existingPrevItem || {}, {
+      영화ID: itemId,
       영화제목: title,
       원제: originalTitle,
       개봉일: releaseDate,
@@ -3058,12 +3146,30 @@
     if (isTitleChanged) {
       removeItemFromLocalCatalog(prevTitle);
       removeReviewsFromLocalCatalog(prevTitle);
-      migrateItemLocalExtras(prevTitle, title);
-      allMovies = allMovies.filter(m => (m["영화제목"] || '').trim() !== prevTitle);
+      migrateItemLocalExtras(prevTitle, itemId);
+    }
+
+    // 연결된 투두 항목도 영화ID 기준으로 제목 동기화
+    let todoChanged = false;
+    tasks = tasks.map(t => {
+      const matchById = itemId && t.movieId && String(t.movieId).trim() === itemId;
+      const matchByTitle = prevTitle && String(t.text || '').trim() === prevTitle;
+      if (matchById || matchByTitle) {
+        todoChanged = true;
+        return Object.assign({}, t, {
+          movieId: itemId,
+          text: title
+        });
+      }
+      return t;
+    });
+    if (todoChanged) {
+      renderTodoBoard();
+      syncTodoServer();
     }
 
     saveItemToLocalCatalog(localItemObj);
-    const existingIdx = allMovies.findIndex(m => (m["영화제목"] || '').trim() === title);
+    const existingIdx = allMovies.findIndex(m => (itemId && getItemId(m) === itemId) || String(m["영화제목"] || '').trim() === title || (prevTitle && String(m["영화제목"] || '').trim() === prevTitle));
     if (existingIdx > -1) {
       allMovies[existingIdx] = Object.assign({}, allMovies[existingIdx], localItemObj);
     } else {
@@ -3072,17 +3178,21 @@
 
     const validReviews = multiReviews.filter(r => r.url || r.title || r.media);
     if (validReviews.length > 0) {
+      saveReviewsToLocalCatalog(itemId, validReviews);
       saveReviewsToLocalCatalog(title, validReviews);
     } else if (isTitleChanged) {
+      removeReviewsFromLocalCatalog(itemId);
       removeReviewsFromLocalCatalog(title);
     }
 
     document.getElementById('mainSearchInput').value = title;
     editModeOriginalTitle = title;
+    editModeOriginalId = itemId;
 
     const payload = {
-      action: prevTitle ? "updateMovieFull" : "saveMovieWithReview",
+      action: isEditing ? "updateMovieFull" : "saveMovieWithReview",
       token: getApiPin(),
+      movieId: itemId,
       originalTitle: prevTitle || title,
       title: title,
       origTitle: originalTitle,
@@ -3106,8 +3216,8 @@
         showMovieDetail(localItemObj, validReviews);
         return;
       }
-      if (addToPriority && !isMovieInActiveTasks(title)) {
-        addTaskItem(title);
+      if (addToPriority && !isMovieInActiveTasks(title, itemId)) {
+        addTaskItem(title, itemId);
       }
       showMovieDetail(localItemObj, validReviews);
       showToast(`✅ ${getCategoryLabel(category)} '${title}' 저장이 완료되었습니다.`);
@@ -3138,7 +3248,12 @@
       return;
     }
 
+    const mId = getItemId(currentMovie);
+    const mTitle = currentMovie["영화제목"];
+
     const newRevObj = {
+      영화ID: mId,
+      영화제목: mTitle,
       매체명: media,
       기사제목: title,
       리뷰주소: checked.url,
@@ -3146,7 +3261,8 @@
     };
 
     currentReviews = [newRevObj, ...(currentReviews || [])];
-    saveReviewsToLocalCatalog(currentMovie["영화제목"], currentReviews);
+    if (mId) saveReviewsToLocalCatalog(mId, currentReviews);
+    saveReviewsToLocalCatalog(mTitle, currentReviews);
     renderMovieReviewsList();
 
     document.getElementById('addReviewMedia').value = '';
@@ -3159,7 +3275,8 @@
       body: JSON.stringify({
         action: "addReviewOnly",
         token: getApiPin(),
-        title: currentMovie["영화제목"],
+        movieId: mId,
+        title: mTitle,
         media: media,
         articleTitle: title,
         reviewUrl: checked.url
@@ -3180,12 +3297,21 @@
     });
   }
 
-  function findMovieData(title) {
-    return allMovies.find(m => m["영화제목"] === title);
+  function findMovieData(title, movieId = '') {
+    const cleanId = String(movieId || '').trim();
+    const cleanTitle = String(title || '').trim();
+    if (cleanId) {
+      const byId = allMovies.find(m => getItemId(m) === cleanId);
+      if (byId) return byId;
+    }
+    if (cleanTitle) {
+      return allMovies.find(m => String(m["영화제목"] || '').trim() === cleanTitle);
+    }
+    return null;
   }
 
-  function isKnownMovie(title) {
-    return !!findMovieData(title);
+  function isKnownMovie(title, movieId = '') {
+    return !!findMovieData(title, movieId);
   }
 
   function renderTodoBoard() {
@@ -3203,7 +3329,9 @@
       listContainer.innerHTML = '<div style="text-align:center; color:#94a3b8; padding:20px 0; font-size:13px;">진행 중인 작업이 없습니다.</div>';
     } else {
       activeTasks.forEach((t, idx) => {
-        const isMovie = isKnownMovie(t.text);
+        const matchedMovie = findMovieData(t.text, t.movieId);
+        const displayTitle = matchedMovie ? matchedMovie["영화제목"] : t.text;
+        const isMovie = !!matchedMovie;
         const row = document.createElement('div');
         row.className = 'todo-row';
 
@@ -3211,11 +3339,11 @@
         leftDiv.className = `todo-row-left ${isMovie ? 'todo-row-clickable' : ''}`;
         leftDiv.title = isMovie ? '상세 보기' : '일반 과업';
         if (isMovie) {
-          leftDiv.addEventListener('click', () => goToMovieDetailIfMatches(t.text));
+          leftDiv.addEventListener('click', () => goToMovieDetailIfMatches(displayTitle, getItemId(matchedMovie)));
         }
         leftDiv.innerHTML = `
           <span class="todo-num-badge">${idx + 1}</span>
-          <span class="todo-text">${escapeHtml(t.text)}</span>
+          <span class="todo-text">${escapeHtml(displayTitle)}</span>
         `;
 
         const btnGroup = document.createElement('div');
@@ -3235,7 +3363,9 @@
     if (keepTasks.length > 0) {
       keepSection.style.display = 'block';
       keepTasks.forEach(t => {
-        const isMovie = isKnownMovie(t.text);
+        const matchedMovie = findMovieData(t.text, t.movieId);
+        const displayTitle = matchedMovie ? matchedMovie["영화제목"] : t.text;
+        const isMovie = !!matchedMovie;
         const row = document.createElement('div');
         row.className = 'todo-row';
         row.style.border = '1px dashed #f59e0b';
@@ -3243,11 +3373,11 @@
         const leftDiv = document.createElement('div');
         leftDiv.className = `todo-row-left ${isMovie ? 'todo-row-clickable' : ''}`;
         if (isMovie) {
-          leftDiv.addEventListener('click', () => goToMovieDetailIfMatches(t.text));
+          leftDiv.addEventListener('click', () => goToMovieDetailIfMatches(displayTitle, getItemId(matchedMovie)));
         }
         leftDiv.innerHTML = `
           <span class="todo-num-badge" style="background:#fef3c7; border-color:#fde68a; color:#b45309;">K</span>
-          <span class="todo-text">${escapeHtml(t.text)}</span>
+          <span class="todo-text">${escapeHtml(displayTitle)}</span>
         `;
 
         const btnGroup = document.createElement('div');
@@ -3292,8 +3422,9 @@
     const displayList = sortedDone.slice(0, archivePageSize);
 
     displayList.forEach(t => {
-      const movieData = findMovieData(t.text);
+      const movieData = findMovieData(t.text, t.movieId);
       const isMovie = !!movieData;
+      const displayTitle = movieData ? movieData["영화제목"] : t.text;
 
       let badgesHtml = '';
       if (isMovie) {
@@ -3306,11 +3437,11 @@
       const leftDiv = document.createElement('div');
       leftDiv.className = `archive-row-left ${isMovie ? 'todo-row-clickable' : ''}`;
       if (isMovie) {
-        leftDiv.addEventListener('click', () => goToMovieDetailIfMatches(t.text));
+        leftDiv.addEventListener('click', () => goToMovieDetailIfMatches(displayTitle, getItemId(movieData)));
       }
       leftDiv.innerHTML = `
         <span style="color:var(--green); font-size:12px; margin-right:4px;">✔</span>
-        <span class="archive-text">${escapeHtml(t.text)}</span>
+        <span class="archive-text">${escapeHtml(displayTitle)}</span>
         ${badgesHtml}
       `;
 
@@ -3334,10 +3465,10 @@
     renderArchiveView();
   }
 
-  function goToMovieDetailIfMatches(taskText) {
-    if (isKnownMovie(taskText)) {
+  function goToMovieDetailIfMatches(taskText, movieId = '') {
+    if (isKnownMovie(taskText, movieId)) {
       document.getElementById('mainSearchInput').value = taskText;
-      executeSearch();
+      executeSearch(movieId);
     }
   }
 
@@ -3355,9 +3486,11 @@
 
     const items = val.split(',').map(s => s.trim()).filter(s => s !== '');
     items.forEach(text => {
+      const matched = findMovieData(text);
       tasks.push({
         id: generateUniqueTaskId(),
-        text: text,
+        movieId: matched ? getItemId(matched) : '',
+        text: matched ? matched["영화제목"] : text,
         status: 'active',
         priority: tasks.length + 1,
         note: ''
@@ -3369,9 +3502,10 @@
     syncTodoServer();
   }
 
-  function addTaskItem(text) {
+  function addTaskItem(text, movieId = '') {
     tasks.push({
       id: generateUniqueTaskId(),
+      movieId: String(movieId || '').trim(),
       text: text,
       status: 'active',
       priority: tasks.length + 1,
@@ -3520,7 +3654,7 @@
     const linkSpan = document.createElement('span');
     linkSpan.className = 'timeline-movie-link';
     linkSpan.textContent = `${iconPrefix} ${m["영화제목"]}`;
-    linkSpan.addEventListener('click', () => openMovieFromTimeline(m["영화제목"]));
+    linkSpan.addEventListener('click', () => openMovieFromTimeline(m["영화제목"], getItemId(m)));
 
     const dateSpan = document.createElement('span');
     dateSpan.className = 'timeline-date-badge';
@@ -3595,9 +3729,9 @@
     }
   }
 
-  function openMovieFromTimeline(title) {
+  function openMovieFromTimeline(title, movieId = '') {
     document.getElementById('mainSearchInput').value = title;
-    executeSearch();
+    executeSearch(movieId);
   }
 
   function escapeHtml(str) {
