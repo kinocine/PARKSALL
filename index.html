@@ -45,6 +45,13 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
+      gap: 8px;
+    }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
     .site-title {
       font-size: 20px;
@@ -53,9 +60,34 @@
       cursor: pointer;
       user-select: none;
     }
+    .mini-cat-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.15s;
+    }
+    .mini-cat-btn:hover {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #1e3a8a;
+    }
+    .mini-cat-btn.active {
+      background: #e0e7ff;
+      border-color: #6366f1;
+      color: #3730a3;
+    }
     .nav-shortcuts {
       display: flex;
       gap: 6px;
+      flex-shrink: 0;
     }
     .icon-btn {
       border: 1px solid var(--border);
@@ -124,7 +156,7 @@
       align-items: center;
     }
 
-    /* 영화 상세 */
+    /* 콘텐츠 상세 */
     .movie-detail-header {
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
@@ -143,6 +175,28 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+    }
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .cat-pill.book {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+    .cat-pill.stage {
+      background: #fce7f3;
+      color: #9d174d;
+      border-color: #fbcfe8;
     }
     .movie-name {
       font-size: 20px;
@@ -178,15 +232,16 @@
     .btn-action-icon:hover { background: #f1f5f9; color: var(--text); }
     .btn-action-del:hover { background: #fee2e2; color: var(--red); border-color: #fecaca; }
 
-    /* 알파벳 및 제미나이 배지 */
+    /* 알파벳·제미나이·노트북 배지 */
     .badge-icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
+      min-width: 24px;
       height: 24px;
+      padding: 0 5px;
       border-radius: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       text-decoration: none;
@@ -194,6 +249,7 @@
       border: 1px solid transparent;
       transition: transform 0.1s;
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
     .badge-icon:hover { transform: scale(1.08); }
     .badge-g { background: #fee2e2; border-color: #fecaca; color: #dc2626; }
@@ -208,7 +264,13 @@
       background: linear-gradient(135deg, #eff6ff 0%, #f3e8ff 100%);
       border-color: #c7d2fe;
       color: #4f46e5;
-      font-size: 13px;
+      font-size: 12.5px;
+    }
+    .badge-notebook {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+      color: #0f766e;
+      font-size: 11px;
     }
     .badge-ext {
       background: #f8fafc;
@@ -585,6 +647,36 @@
     }
     .form-group input:focus { border-color: var(--primary); }
 
+    .category-radio-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .category-radio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+    .category-radio-label input[type="radio"] {
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .category-radio-label.selected {
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
     .icon-input-group {
       display: flex;
       align-items: center;
@@ -596,17 +688,19 @@
     }
     .icon-input-group:focus-within { border-color: var(--primary); }
     .input-icon-label {
-      width: 44px;
+      min-width: 54px;
       height: 36px;
+      padding: 0 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: #f8fafc;
       border-right: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       flex-shrink: 0;
       user-select: none;
+      white-space: nowrap;
     }
     .icon-input-group input {
       flex: 1;
@@ -881,6 +975,7 @@
       padding: 10px 8px;
       border-bottom: 1px solid #f1f5f9;
       font-size: 13px;
+      gap: 8px;
     }
     .timeline-row:hover { background: #f8fafc; border-radius: 6px; }
     .timeline-movie-link {
@@ -888,12 +983,16 @@
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .timeline-movie-link:hover { color: var(--primary); text-decoration: underline; }
     .timeline-date-badge {
       color: var(--red);
       font-size: 12px;
       font-weight: 700;
+      flex-shrink: 0;
     }
     .timeline-today-divider {
       background: #eff6ff;
@@ -1030,21 +1129,25 @@
   <!-- 상단 네비게이션 바 -->
   <header>
     <div class="header-top">
-      <div class="site-title" onclick="switchView('todo')">Park's All</div>
+      <div class="brand-cluster">
+        <div class="site-title" onclick="switchView('todo')">Park's All</div>
+        <button type="button" class="mini-cat-btn" id="topBtnBook" onclick="switchView('book')" title="책 목록 (최신순)">📚 [책]</button>
+        <button type="button" class="mini-cat-btn" id="topBtnStage" onclick="switchView('stage')" title="공연 목록 (최신순)">🎭 [공연]</button>
+      </div>
       <div class="nav-shortcuts">
-        <button class="icon-btn" id="navBtnRelease" onclick="switchView('timeline')" title="개봉일 타임라인">📅</button>
+        <button class="icon-btn" id="navBtnRelease" onclick="switchView('timeline')" title="영화 개봉일 타임라인">📅</button>
         <button class="icon-btn active" id="navBtnTodo" onclick="switchView('todo')" title="작업 순서 (스피너)">🎯</button>
         <button class="icon-btn" id="navBtnArchive" onclick="switchView('archive')" title="작업완료 창고">📦</button>
         <button class="icon-btn" onclick="resetApiPin()" title="보안 PIN 설정" style="font-size:13px; padding:6px 8px;">🔑</button>
       </div>
     </div>
     <div class="search-wrapper">
-      <input type="text" id="mainSearchInput" placeholder="영화 제목 검색..." onkeydown="if(event.key==='Enter') executeSearch()">
+      <input type="text" id="mainSearchInput" placeholder="영화 · 책 · 공연 제목 검색..." onkeydown="if(event.key==='Enter') executeSearch()">
       <button class="btn-search" onclick="executeSearch()" title="검색">🔍</button>
     </div>
   </header>
 
-  <!-- 메인 1: 순서 (스피너 & To-Do) -->
+  <!-- 메인 1: 순서 (스피너 & To-Do) - 영화 중심 -->
   <div id="viewTodo">
     <div class="card">
       <div class="card-title">
@@ -1066,7 +1169,7 @@
     </div>
   </div>
 
-  <!-- 메인 2: 작업완료 창고 뷰 (최신순) -->
+  <!-- 메인 2: 작업완료 창고 뷰 (최신순) - 영화 중심 -->
   <div id="viewArchive" style="display: none;">
     <div class="card">
       <div class="card-title">
@@ -1078,16 +1181,16 @@
     </div>
   </div>
 
-  <!-- 메인 3: 전체 개봉일 타임라인 뷰 -->
+  <!-- 메인 3: 전체 개봉일 타임라인 뷰 - 영화 전용 -->
   <div id="viewTimeline" style="display: none;">
     <div class="card">
       <div class="card-title">
-        <span>📅 개봉일 타임라인 (클릭 시 영화 상세)</span>
+        <span>📅 영화 개봉일 타임라인 (클릭 시 상세)</span>
         <button class="icon-btn" onclick="switchView('todo')" style="font-size:12px; padding:3px 8px;">닫기</button>
       </div>
 
       <button id="btnTimelinePrev" class="btn-load-more" onclick="loadPrevTimeline()" style="margin-bottom:8px; display:none;">▲ 이전 개봉작 더보기 (-10)</button>
-      
+
       <div id="timelinePastContainer"></div>
       <div id="timelineTodayDivider" class="timeline-today-divider">📍 오늘 기준 (Today, KST)</div>
       <div id="timelineFutureContainer"></div>
@@ -1096,24 +1199,55 @@
     </div>
   </div>
 
-  <!-- 메인 4: 영화 상세 뷰 -->
+  <!-- 메인 3-B: 책 목록 뷰 (최신순 10개 + 더보기) -->
+  <div id="viewBook" style="display: none;">
+    <div class="card">
+      <div class="card-title">
+        <span>📚 [책] 목록 (<span id="bookTotalCount">0</span>)</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="mini-cat-btn" onclick="openNewMovieView('', 'book')">+ 새 책 등록</button>
+          <button class="icon-btn" onclick="switchView('todo')" style="font-size:12px; padding:3px 8px;">닫기</button>
+        </div>
+      </div>
+      <div id="bookListContainer"></div>
+      <button id="btnBookLoadMore" class="btn-load-more" onclick="loadMoreCategory('book')" style="display:none;">더보기 (+10)</button>
+    </div>
+  </div>
+
+  <!-- 메인 3-C: 공연 목록 뷰 (최신순 10개 + 더보기) -->
+  <div id="viewStage" style="display: none;">
+    <div class="card">
+      <div class="card-title">
+        <span>🎭 [공연] 목록 (<span id="stageTotalCount">0</span>)</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="mini-cat-btn" onclick="openNewMovieView('', 'stage')">+ 새 공연 등록</button>
+          <button class="icon-btn" onclick="switchView('todo')" style="font-size:12px; padding:3px 8px;">닫기</button>
+        </div>
+      </div>
+      <div id="stageListContainer"></div>
+      <button id="btnStageLoadMore" class="btn-load-more" onclick="loadMoreCategory('stage')" style="display:none;">더보기 (+10)</button>
+    </div>
+  </div>
+
+  <!-- 메인 4: 상세 뷰 (영화 / 책 / 공연 공용) -->
   <div id="viewMovieDetail" style="display: none;">
     <div class="card">
       <div class="movie-detail-header">
         <div class="movie-detail-title-row">
           <div class="movie-title-left">
+            <span class="cat-pill" id="detailCategoryBadge">🎬 영화</span>
             <span class="movie-name" id="detailMovieTitle"></span>
             <div class="movie-admin-actions">
-              <button class="btn-action-icon" onclick="openEditMovieView()" title="영화 정보 수정">✏️</button>
-              <button class="btn-action-icon btn-action-del" onclick="handleDeleteMovie()" title="영화 삭제">×</button>
+              <button class="btn-action-icon" onclick="openEditMovieView()" title="정보 수정">✏️</button>
+              <button class="btn-action-icon btn-action-del" onclick="handleDeleteMovie()" title="삭제">×</button>
             </div>
-            <div id="platformBadgesArea" style="display:inline-flex; gap:4px; flex-wrap:wrap; margin-left:4px;"></div>
           </div>
         </div>
+        <div id="platformBadgesArea" style="display:flex; gap:4px; flex-wrap:wrap; margin:6px 0 8px 0;"></div>
         <div class="movie-original-name" id="detailMovieOriginalTitle"></div>
         <div class="movie-meta-row">
-          <span>개봉일: <strong id="detailReleaseDateText">미정</strong></span>
-          <button class="meta-action-btn" onclick="switchView('timeline')" title="개봉일 목록">📅</button>
+          <span id="detailDateLabel">날짜: <strong id="detailReleaseDateText">미정</strong></span>
+          <button class="meta-action-btn" id="detailCalendarJumpBtn" onclick="switchView('timeline')" title="목록 보기">📅</button>
           <button class="meta-action-btn" id="btnMovieTargetToggle" onclick="handleToggleMoviePriority()" title="순서 추가/삭제">🎯</button>
           <button class="meta-action-btn" onclick="copyAllMovieUrls()" title="순수 URL만 줄바꿈 복사">📋 URL만 복사</button>
         </div>
@@ -1121,7 +1255,7 @@
 
       <!-- 매체별 리뷰 링크 -->
       <div class="card-title" style="font-size: 14px; margin-bottom: 8px;">
-        <span>📝 매체별 리뷰 링크 (<span id="reviewCountLabel">0</span>)</span>
+        <span>📝 매체별 리뷰/자료 링크 (<span id="reviewCountLabel">0</span>)</span>
       </div>
       <div id="movieReviewsArea"></div>
       <button id="btnReviewsLoadMore" class="btn-load-more" onclick="loadMoreReviews()" style="display:none;">▼ 리뷰 더보기 (+10)</button>
@@ -1203,16 +1337,34 @@
     </div>
   </div>
 
-  <!-- 메인 5: 새 영화 등록 / 수정 폼 -->
+  <!-- 메인 5: 새 영화 / 책 / 공연 등록 및 수정 폼 -->
   <div id="viewNewMovie" style="display: none;">
     <div class="card">
       <div class="card-title">
-        <span id="formViewTitle">🎬 새 영화 정보 입력</span>
+        <span id="formViewTitle">🎬 새 정보 입력</span>
         <button class="icon-btn" onclick="switchView('todo')" style="font-size:12px; padding:3px 8px;">닫기</button>
       </div>
 
       <div class="form-group">
-        <label>영화 제목</label>
+        <label>구분 선택 (기본: 영화)</label>
+        <div class="category-radio-group" id="categoryRadioGroup">
+          <label class="category-radio-label selected" id="catLabelMovie">
+            <input type="radio" name="itemCategory" value="movie" checked onchange="onCategoryRadioChange()">
+            🎬 영화
+          </label>
+          <label class="category-radio-label" id="catLabelBook">
+            <input type="radio" name="itemCategory" value="book" onchange="onCategoryRadioChange()">
+            📚 [책]
+          </label>
+          <label class="category-radio-label" id="catLabelStage">
+            <input type="radio" name="itemCategory" value="stage" onchange="onCategoryRadioChange()">
+            🎭 [공연]
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label id="labelItemTitle">영화 제목</label>
         <input type="text" id="newTitle" required>
       </div>
       <div class="form-group">
@@ -1220,17 +1372,17 @@
         <input type="text" id="newOriginalTitle" placeholder="영문/원어 제목 입력 (선택)">
       </div>
       <div class="form-group">
-        <label>개봉일</label>
+        <label id="labelItemDate">개봉일</label>
         <input type="date" id="newReleaseDate">
       </div>
 
-      <div class="target-toggle-wrap" onclick="toggleNewMovieTarget()">
+      <div class="target-toggle-wrap" id="moviePriorityToggleWrap" onclick="toggleNewMovieTarget()">
         <span class="target-toggle-icon" id="targetToggleIcon">🎯</span>
         <span style="font-size: 13px; font-weight: 600;" id="targetToggleText">순서(스피너)에 포함 안 함</span>
       </div>
 
       <div style="margin: 14px 0 8px 0; font-size: 13px; font-weight: 700; color: var(--text);">
-        🔗 기본 사이트 링크 [G][R][W][N][K][E][B][P][✨] + [A][C][D][H][I][Z]
+        🔗 기본 사이트 링크 [G][R][W][N][K][E][B][P][A][C][D][H][I][Z] [✨][✨][✨][노트북]
       </div>
 
       <div class="icon-input-group">
@@ -1266,10 +1418,6 @@
         <input type="url" id="newPressUrl" placeholder="프레스키트 (Press Kit) URL">
       </div>
       <div class="icon-input-group">
-        <span class="input-icon-label" style="color:#4f46e5;" title="제미나이">✨</span>
-        <input type="url" id="newGeminiUrl" placeholder="제미나이 (Gemini) 링크 URL">
-      </div>
-      <div class="icon-input-group">
         <span class="input-icon-label" style="color:#475569;" title="A">A</span>
         <input type="url" id="newUrlA" placeholder="[A] URL">
       </div>
@@ -1293,6 +1441,22 @@
         <span class="input-icon-label" style="color:#475569;" title="Z">Z</span>
         <input type="url" id="newUrlZ" placeholder="[Z] URL">
       </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#4f46e5;" title="제미나이 1">✨ 1</span>
+        <input type="url" id="newGeminiUrl" placeholder="제미나이 (Gemini) 링크 1 URL">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#4f46e5;" title="제미나이 2">✨ 2</span>
+        <input type="url" id="newGeminiUrl2" placeholder="제미나이 (Gemini) 링크 2 URL">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#4f46e5;" title="제미나이 3">✨ 3</span>
+        <input type="url" id="newGeminiUrl3" placeholder="제미나이 (Gemini) 링크 3 URL">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#0f766e;" title="노트북LM">📓 노트북</span>
+        <input type="url" id="newNotebookUrl" placeholder="노트북LM (NotebookLM) URL">
+      </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin: 16px 0 8px 0;">
         <span style="font-size: 13px; font-weight: 700; color: var(--text);">📝 매체 리뷰 동시 추가 / 순서 편집</span>
@@ -1300,7 +1464,7 @@
       </div>
       <div id="dynamicReviewsContainer"></div>
 
-      <button class="btn-submit-main" id="btnSubmitMovieForm" onclick="handleSubmitNewMovie()">영화 등록 완료</button>
+      <button class="btn-submit-main" id="btnSubmitMovieForm" onclick="handleSubmitNewMovie()">등록 완료</button>
     </div>
   </div>
 
@@ -1330,6 +1494,8 @@
 
 <script>
   const GAS_URL = "https://script.google.com/macros/s/AKfycbzzeY6T2kLpwzA-sOlwojt1_KPR2N3ekjqS0zPSlZ8UJ7XzsQ7GYTOohKf3-2_L3urR/exec";
+  const LOCAL_ITEMS_KEY = "parksall_local_catalog_v1";
+  const LOCAL_REVIEWS_KEY = "parksall_local_reviews_v1";
 
   const YT_BOOKMARKLET_CODE = "javascript:(function(){const items=document.querySelectorAll('ytd-video-renderer');const urls=[];items.forEach(item=>{const timeEl=item.querySelector('ytd-thumbnail-overlay-time-status-renderer span, badge-shape .badge-shape-wiz__text');const linkEl=item.querySelector('a#video-title');if(timeEl&&linkEl){const parts=timeEl.innerText.trim().split(':').map(Number);let sec=0;if(parts.length===3)sec=parts[0]*3600+parts[1]*60+parts[2];else if(parts.length===2)sec=parts[0]*60+parts[1];if(sec>=420){const url=new URL(linkEl.href,location.origin);urls.push('https://www.youtube.com/watch?v='+url.searchParams.get('v'));}}});const unique=[...new Set(urls)];if(!unique.length){alert('7분 이상 동영상을 찾지 못했습니다. 스크롤을 조금 내려 영상을 불러온 뒤 다시 눌러주세요.');return;}navigator.clipboard.writeText(unique.join('\\n')).then(()=>alert('🎬 7분 이상 유튜브 URL '+unique.length+'개가 복사되었습니다!\\n\\n'+unique.join('\\n')));})();";
 
@@ -1348,11 +1514,166 @@
   let archivePageSize = 10;
   let timelinePastCount = 5;
   let timelineFutureCount = 10;
+  let bookDisplayLimit = 10;
+  let stageDisplayLimit = 10;
 
   window.onload = function() {
     document.getElementById('bookmarkletCodeArea').value = YT_BOOKMARKLET_CODE;
+    hydrateLocalCatalogFallback();
     loadInitialData();
   };
+
+  /* ================== 카테고리(영화/책/공연) 헬퍼 ================== */
+  function normalizeCategory(raw) {
+    const val = String(raw || '').trim().toLowerCase();
+    if (val === 'book' || val === '책' || val === '[책]') return 'book';
+    if (val === 'stage' || val === '공연' || val === '[공연]') return 'stage';
+    return 'movie';
+  }
+
+  function getMovieCategory(item) {
+    if (!item) return 'movie';
+    if (item["구분"]) return normalizeCategory(item["구분"]);
+    if (item["분류"]) return normalizeCategory(item["분류"]);
+    if (item["category"]) return normalizeCategory(item["category"]);
+    return 'movie';
+  }
+
+  function getCategoryLabel(cat) {
+    const c = normalizeCategory(cat);
+    if (c === 'book') return '📚 [책]';
+    if (c === 'stage') return '🎭 [공연]';
+    return '🎬 영화';
+  }
+
+  function getCategoryBadgeClass(cat) {
+    const c = normalizeCategory(cat);
+    if (c === 'book') return 'cat-pill book';
+    if (c === 'stage') return 'cat-pill stage';
+    return 'cat-pill';
+  }
+
+  function getSelectedFormCategory() {
+    const checked = document.querySelector('input[name="itemCategory"]:checked');
+    return checked ? normalizeCategory(checked.value) : 'movie';
+  }
+
+  function setFormCategory(cat) {
+    const c = normalizeCategory(cat);
+    const radio = document.querySelector(`input[name="itemCategory"][value="${c}"]`);
+    if (radio) radio.checked = true;
+    onCategoryRadioChange();
+  }
+
+  function onCategoryRadioChange() {
+    const c = getSelectedFormCategory();
+    document.getElementById('catLabelMovie').classList.toggle('selected', c === 'movie');
+    document.getElementById('catLabelBook').classList.toggle('selected', c === 'book');
+    document.getElementById('catLabelStage').classList.toggle('selected', c === 'stage');
+
+    const titleLabel = document.getElementById('labelItemTitle');
+    const dateLabel = document.getElementById('labelItemDate');
+    const priorityWrap = document.getElementById('moviePriorityToggleWrap');
+
+    if (c === 'book') {
+      titleLabel.textContent = '책 제목';
+      dateLabel.textContent = '날짜 (출간일/기준일)';
+      priorityWrap.style.display = 'none';
+      isNewMovieTargetActive = false;
+      updateTargetToggleUI();
+    } else if (c === 'stage') {
+      titleLabel.textContent = '공연 제목';
+      dateLabel.textContent = '날짜 (개막일/공연일)';
+      priorityWrap.style.display = 'none';
+      isNewMovieTargetActive = false;
+      updateTargetToggleUI();
+    } else {
+      titleLabel.textContent = '영화 제목';
+      dateLabel.textContent = '개봉일';
+      priorityWrap.style.display = 'flex';
+    }
+  }
+
+  function getLocalCatalogMap() {
+    try {
+      const raw = localStorage.getItem(LOCAL_ITEMS_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveItemToLocalCatalog(item) {
+    if (!item || !item["영화제목"]) return;
+    const map = getLocalCatalogMap();
+    map[item["영화제목"]] = item;
+    try {
+      localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  function removeItemFromLocalCatalog(title) {
+    if (!title) return;
+    const map = getLocalCatalogMap();
+    if (map[title]) {
+      delete map[title];
+      try {
+        localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+  }
+
+  function getLocalReviewsMap() {
+    try {
+      const raw = localStorage.getItem(LOCAL_REVIEWS_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveReviewsToLocalCatalog(title, reviews) {
+    if (!title) return;
+    const map = getLocalReviewsMap();
+    map[title] = reviews || [];
+    try {
+      localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  function hydrateLocalCatalogFallback() {
+    const map = getLocalCatalogMap();
+    const localList = Object.values(map);
+    if (localList.length > 0 && allMovies.length === 0) {
+      allMovies = localList;
+    }
+  }
+
+  function mergeServerAndLocalMovies(serverMovies) {
+    const map = getLocalCatalogMap();
+    const mergedByTitle = new Map();
+
+    (serverMovies || []).forEach(m => {
+      const title = m["영화제목"];
+      if (!title) return;
+      const localItem = map[title];
+      const combined = Object.assign({}, localItem || {}, m);
+      combined["구분"] = getMovieCategory(combined);
+      mergedByTitle.set(title, combined);
+    });
+
+    Object.values(map).forEach(localItem => {
+      const title = localItem["영화제목"];
+      if (!title) return;
+      if (!mergedByTitle.has(title)) {
+        const copy = Object.assign({}, localItem);
+        copy["구분"] = getMovieCategory(copy);
+        mergedByTitle.set(title, copy);
+      }
+    });
+
+    return Array.from(mergedByTitle.values());
+  }
 
   function toggleQuickDrawer(forceState) {
     const drawer = document.getElementById('quickDrawerArea');
@@ -1434,12 +1755,16 @@
     document.getElementById('viewTodo').style.display = viewName === 'todo' ? 'block' : 'none';
     document.getElementById('viewArchive').style.display = viewName === 'archive' ? 'block' : 'none';
     document.getElementById('viewTimeline').style.display = viewName === 'timeline' ? 'block' : 'none';
+    document.getElementById('viewBook').style.display = viewName === 'book' ? 'block' : 'none';
+    document.getElementById('viewStage').style.display = viewName === 'stage' ? 'block' : 'none';
     document.getElementById('viewMovieDetail').style.display = viewName === 'detail' ? 'block' : 'none';
     document.getElementById('viewNewMovie').style.display = viewName === 'new' ? 'block' : 'none';
 
     document.getElementById('navBtnTodo').classList.toggle('active', viewName === 'todo');
     document.getElementById('navBtnArchive').classList.toggle('active', viewName === 'archive');
     document.getElementById('navBtnRelease').classList.toggle('active', viewName === 'timeline');
+    document.getElementById('topBtnBook').classList.toggle('active', viewName === 'book');
+    document.getElementById('topBtnStage').classList.toggle('active', viewName === 'stage');
 
     if (viewName === 'archive') {
       archivePageSize = 10;
@@ -1449,6 +1774,14 @@
       timelinePastCount = 5;
       timelineFutureCount = 10;
       renderFullTimeline();
+    }
+    if (viewName === 'book') {
+      bookDisplayLimit = 10;
+      renderCategoryListView('book');
+    }
+    if (viewName === 'stage') {
+      stageDisplayLimit = 10;
+      renderCategoryListView('stage');
     }
     if (viewName === 'todo') {
       document.getElementById('mainSearchInput').value = '';
@@ -1471,7 +1804,7 @@
           return;
         }
         if (data.status === "success") {
-          allMovies = data.movies || [];
+          allMovies = mergeServerAndLocalMovies(data.movies || []);
           if (data.todos && data.todos.length > 0) {
             tasks = data.todos.map((t, idx) => ({
               id: t["할일ID"] || 'task_' + idx,
@@ -1483,13 +1816,21 @@
             }));
           }
           renderTodoBoard();
+          if (document.getElementById('viewBook').style.display === 'block') {
+            renderCategoryListView('book');
+          }
+          if (document.getElementById('viewStage').style.display === 'block') {
+            renderCategoryListView('stage');
+          }
           if (currentMovie) updateMovieTargetButtonUI();
         }
       })
       .catch(err => {
         showLoading(false);
+        hydrateLocalCatalogFallback();
+        renderTodoBoard();
         console.error("데이터 로드 오류:", err);
-        showToast("⚠️ 서버 연결에 실패했습니다. 네트워크 상태를 확인해 주세요.");
+        showToast("⚠️ 서버 연결에 실패했습니다. 로컬 데이터를 표시합니다.");
       });
   }
 
@@ -1530,7 +1871,10 @@
       return;
     }
 
-    showLoading(true, "영화 정보를 불러오는 중입니다...");
+    const localMatch = allMovies.find(m => (m["영화제목"] || '').trim() === query);
+    const localReviewsMap = getLocalReviewsMap();
+
+    showLoading(true, "정보를 불러오는 중입니다...");
     const pin = encodeURIComponent(getApiPin());
     fetch(`${GAS_URL}?action=searchMovie&title=${encodeURIComponent(query)}&token=${pin}`)
       .then(res => res.json())
@@ -1541,15 +1885,26 @@
           return;
         }
         if (res.status === "found" && res.movie) {
-          showMovieDetail(res.movie, res.reviews || []);
+          const mergedMovie = Object.assign({}, localMatch || {}, res.movie);
+          mergedMovie["구분"] = getMovieCategory(mergedMovie);
+          const mergedReviews = (res.reviews && res.reviews.length > 0)
+            ? res.reviews
+            : (localReviewsMap[mergedMovie["영화제목"]] || []);
+          showMovieDetail(mergedMovie, mergedReviews);
+        } else if (localMatch) {
+          showMovieDetail(localMatch, localReviewsMap[localMatch["영화제목"]] || []);
         } else if (res.status === "not_found" || !res.movie) {
-          openNewMovieView(query);
+          openNewMovieView(query, 'movie');
         } else {
           showToast("⚠️ 검색 중 오류가 발생했습니다.");
         }
       })
       .catch(err => {
         showLoading(false);
+        if (localMatch) {
+          showMovieDetail(localMatch, localReviewsMap[localMatch["영화제목"]] || []);
+          return;
+        }
         showToast("⚠️ 네트워크 오류로 검색하지 못했습니다: " + err.message);
       });
   }
@@ -1578,6 +1933,7 @@
     return '';
   }
 
+  /* 표출 순서: [G][R][W][N][K][E][B][P][A][C][D][H][I][Z] [✨][✨][✨][노트북] */
   function getPlatformBadgesHTML(movie, size = 'default') {
     if (!movie) return '';
     const badges = [
@@ -1589,13 +1945,16 @@
       { key: "URL6", icon: "E", title: "에이가 (Eiga.com)", class: "badge-e", defaultUrl: movie["URL6"], alwaysShow: false },
       { key: "URL7", icon: "B", title: "바이두 (Baidu)", class: "badge-b", defaultUrl: movie["URL7"], alwaysShow: false },
       { key: "URL8", icon: "P", title: "프레스키트 (Press Kit)", class: "badge-p", defaultUrl: movie["URL8"], alwaysShow: false },
-      { key: "URL9", icon: "✨", title: "제미나이 (Gemini)", class: "badge-gemini", defaultUrl: movie["URL9"], alwaysShow: false },
       { key: "URL10", icon: "A", title: "A 링크", class: "badge-ext", defaultUrl: movie["URL10"], alwaysShow: false },
       { key: "URL11", icon: "C", title: "C 링크", class: "badge-ext", defaultUrl: movie["URL11"], alwaysShow: false },
       { key: "URL12", icon: "D", title: "D 링크", class: "badge-ext", defaultUrl: movie["URL12"], alwaysShow: false },
       { key: "URL13", icon: "H", title: "H 링크", class: "badge-ext", defaultUrl: movie["URL13"], alwaysShow: false },
       { key: "URL14", icon: "I", title: "I 링크", class: "badge-ext", defaultUrl: movie["URL14"], alwaysShow: false },
-      { key: "URL15", icon: "Z", title: "Z 링크", class: "badge-ext", defaultUrl: movie["URL15"], alwaysShow: false }
+      { key: "URL15", icon: "Z", title: "Z 링크", class: "badge-ext", defaultUrl: movie["URL15"], alwaysShow: false },
+      { key: "URL9", icon: "✨", title: "제미나이 (Gemini) 1", class: "badge-gemini", defaultUrl: movie["URL9"], alwaysShow: false },
+      { key: "URL16", icon: "✨", title: "제미나이 (Gemini) 2", class: "badge-gemini", defaultUrl: movie["URL16"], alwaysShow: false },
+      { key: "URL17", icon: "✨", title: "제미나이 (Gemini) 3", class: "badge-gemini", defaultUrl: movie["URL17"], alwaysShow: false },
+      { key: "URL18", icon: "📓 노트북", title: "노트북LM (NotebookLM)", class: "badge-notebook", defaultUrl: movie["URL18"], alwaysShow: false }
     ];
 
     let html = '';
@@ -1603,7 +1962,7 @@
       const rawTarget = b.alwaysShow ? (movie[b.key] || b.defaultUrl) : movie[b.key];
       const safeLink = sanitizeUrl(rawTarget);
       if (safeLink) {
-        const style = size === 'small' ? 'width:20px; height:20px; font-size:10px;' : '';
+        const style = size === 'small' ? 'height:20px; font-size:10px; padding:0 4px;' : '';
         html += `<a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="badge-icon ${b.class}" style="${style}" title="${escapeHtml(b.title)}" onclick="event.stopPropagation()">${b.icon}</a>`;
       }
     });
@@ -1802,8 +2161,11 @@
     if (!currentMovie) return;
     const origTitle = (currentMovie["원제"] || "").trim();
     const korTitle = (currentMovie["영화제목"] || "").trim();
+    const cat = getMovieCategory(currentMovie);
+    const suffix = cat === 'book' ? 'book review' : (cat === 'stage' ? 'musical play review' : 'review');
+    const koSuffix = cat === 'book' ? '서평 리뷰' : (cat === 'stage' ? '공연 리뷰' : '리뷰');
 
-    const queryText = origTitle ? `${origTitle} review` : `${korTitle} 리뷰`;
+    const queryText = origTitle ? `${origTitle} ${suffix}` : `${korTitle} ${koSuffix}`;
     const encodedQuery = encodeURIComponent(queryText).replace(/%20/g, '+');
     const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodedQuery}`;
 
@@ -1824,7 +2186,7 @@
     if (!currentMovie) return { webUrls: [], ytUrls: [], allUrls: [] };
     const rawList = [];
 
-    for (let i = 1; i <= 15; i++) {
+    for (let i = 1; i <= 18; i++) {
       const u = (currentMovie[`URL${i}`] || '').trim();
       if (!u) continue;
       const checked = normalizeAndFilterMediaUrl(u);
@@ -1866,7 +2228,7 @@
 
   function copyTextMaterialsOnly() {
     if (!currentMovie) return;
-    const title = (currentMovie["영화제목"] || "영화자료").trim();
+    const title = (currentMovie["영화제목"] || "자료").trim();
     const origTitle = (currentMovie["원제"] || "").trim();
     const { webUrls } = collectUniqueMovieUrls();
     const rawText = (document.getElementById('movieRawPasteArea').value || '').trim();
@@ -1877,8 +2239,8 @@
     }
 
     const lines = [];
-    lines.push(`영화 《${title}${origTitle ? ` (${origTitle})` : ''}》에 대한 아래 [1. 매체 URL]과 [2. 추가 붙여넣기 본문]을 합쳐서 종합본을 만들어 줘.`);
-    lines.push("각 매체·자료의 핵심 논점과 비평 내용을 원문 분량의 약 50% 수준으로 충실히 번역·정리하되, '1. 매체명 (영어원제)' 순으로 구조화하고 MD 문서로 출력해 줘.");
+    lines.push(`《${title}${origTitle ? ` (${origTitle})` : ''}》에 대한 아래 [1. 매체 URL]과 [2. 추가 붙여넣기 본문]을 합쳐서 종합본을 만들어 줘.`);
+    lines.push("각 매체·자료의 핵심 논점과 비평 내용을 원문 분량의 약 50% 수준으로 충실히 번역·정리하되, '1. 매체명 (원제)' 순으로 구조화하고 MD 문서로 출력해 줘.");
     lines.push("");
     if (webUrls.length > 0) {
       lines.push(`[1. 매체 URL (${webUrls.length}건)]`);
@@ -2081,11 +2443,17 @@
   }
 
   function showMovieDetail(movie, reviews) {
+    const cat = getMovieCategory(movie);
+    movie["구분"] = cat;
     currentMovie = movie;
     currentReviews = reviews || [];
     reviewDisplayLimit = 10;
     toggleQuickDrawer(false);
     switchView('detail');
+
+    const catBadge = document.getElementById('detailCategoryBadge');
+    catBadge.className = getCategoryBadgeClass(cat);
+    catBadge.textContent = getCategoryLabel(cat);
 
     document.getElementById('detailMovieTitle').innerText = movie["영화제목"];
 
@@ -2099,7 +2467,21 @@
       origEl.style.display = 'none';
     }
 
-    document.getElementById('detailReleaseDateText').innerText = movie["개봉일"] ? movie["개봉일"].substring(0, 10) : "미정";
+    const dateText = movie["개봉일"] ? movie["개봉일"].substring(0, 10) : "미정";
+    const datePrefix = cat === 'movie' ? '개봉일' : '날짜';
+    document.getElementById('detailDateLabel').innerHTML = `${datePrefix}: <strong id="detailReleaseDateText">${escapeHtml(dateText)}</strong>`;
+
+    const calJumpBtn = document.getElementById('detailCalendarJumpBtn');
+    const targetBtn = document.getElementById('btnMovieTargetToggle');
+    if (cat === 'movie') {
+      calJumpBtn.style.display = 'inline-flex';
+      calJumpBtn.onclick = () => switchView('timeline');
+      targetBtn.style.display = 'inline-flex';
+    } else {
+      calJumpBtn.style.display = 'inline-flex';
+      calJumpBtn.onclick = () => switchView(cat);
+      targetBtn.style.display = 'none';
+    }
 
     const badgeContainer = document.getElementById('platformBadgesArea');
     badgeContainer.innerHTML = getPlatformBadgesHTML(movie);
@@ -2118,6 +2500,11 @@
   function updateMovieTargetButtonUI() {
     const btn = document.getElementById('btnMovieTargetToggle');
     if (!currentMovie || !btn) return;
+    if (getMovieCategory(currentMovie) !== 'movie') {
+      btn.style.display = 'none';
+      return;
+    }
+    btn.style.display = 'inline-flex';
 
     if (isMovieInActiveTasks(currentMovie["영화제목"])) {
       btn.classList.add('active-target');
@@ -2129,7 +2516,7 @@
   }
 
   function handleToggleMoviePriority() {
-    if (!currentMovie) return;
+    if (!currentMovie || getMovieCategory(currentMovie) !== 'movie') return;
     const title = currentMovie["영화제목"];
 
     if (isMovieInActiveTasks(title)) {
@@ -2146,9 +2533,11 @@
   function openEditMovieView() {
     if (!currentMovie) return;
     editModeOriginalTitle = currentMovie["영화제목"];
+    const cat = getMovieCategory(currentMovie);
 
     switchView('new');
-    document.getElementById('formViewTitle').innerText = "✏️ 영화 정보 수정";
+    setFormCategory(cat);
+    document.getElementById('formViewTitle').innerText = `✏️ ${getCategoryLabel(cat)} 정보 수정`;
     document.getElementById('btnSubmitMovieForm').innerText = "수정 내용 저장";
 
     document.getElementById('newTitle').value = currentMovie["영화제목"] || '';
@@ -2163,13 +2552,16 @@
     document.getElementById('newEigaUrl').value = currentMovie["URL6"] || '';
     document.getElementById('newBaiduUrl').value = currentMovie["URL7"] || '';
     document.getElementById('newPressUrl').value = currentMovie["URL8"] || '';
-    document.getElementById('newGeminiUrl').value = currentMovie["URL9"] || '';
     document.getElementById('newUrlA').value = currentMovie["URL10"] || '';
     document.getElementById('newUrlC').value = currentMovie["URL11"] || '';
     document.getElementById('newUrlD').value = currentMovie["URL12"] || '';
     document.getElementById('newUrlH').value = currentMovie["URL13"] || '';
     document.getElementById('newUrlI').value = currentMovie["URL14"] || '';
     document.getElementById('newUrlZ').value = currentMovie["URL15"] || '';
+    document.getElementById('newGeminiUrl').value = currentMovie["URL9"] || '';
+    document.getElementById('newGeminiUrl2').value = currentMovie["URL16"] || '';
+    document.getElementById('newGeminiUrl3').value = currentMovie["URL17"] || '';
+    document.getElementById('newNotebookUrl').value = currentMovie["URL18"] || '';
 
     const dynContainer = document.getElementById('dynamicReviewsContainer');
     dynContainer.innerHTML = '';
@@ -2184,18 +2576,27 @@
       dynContainer.appendChild(createDynamicRow('', '', ''));
     }
 
-    isNewMovieTargetActive = isMovieInActiveTasks(currentMovie["영화제목"]);
+    isNewMovieTargetActive = (cat === 'movie') && isMovieInActiveTasks(currentMovie["영화제목"]);
     updateTargetToggleUI();
   }
 
   function handleDeleteMovie() {
     if (!currentMovie) return;
     const title = currentMovie["영화제목"];
-    
-    const confirmDelete = confirm(`⚠️ [삭제 확인]\n\n'${title}' 영화 정보를 정말 삭제하시겠습니까?\n등록된 리뷰 링크도 함께 삭제됩니다.`);
+    const cat = getMovieCategory(currentMovie);
+
+    const confirmDelete = confirm(`⚠️ [삭제 확인]\n\n'${title}' 항목을 정말 삭제하시겠습니까?\n등록된 리뷰 링크도 함께 삭제됩니다.`);
     if (!confirmDelete) return;
 
-    showLoading(true, "영화 정보를 삭제하고 있습니다...");
+    removeItemFromLocalCatalog(title);
+    allMovies = allMovies.filter(m => m["영화제목"] !== title);
+    tasks = tasks.filter(t => t.text !== title);
+    localStorage.removeItem(getYtStorageKey(title));
+    localStorage.removeItem(getRawStorageKey(title));
+    localStorage.removeItem(getBlockedStorageKey(title));
+    renderTodoBoard();
+
+    showLoading(true, "정보를 삭제하고 있습니다...");
     fetch(GAS_URL, {
       method: "POST",
       body: JSON.stringify({
@@ -2208,30 +2609,27 @@
     .then(res => {
       showLoading(false);
       if (res.status === "unauthorized") {
-        showToast("⚠️ 보안 PIN이 일치하지 않아 삭제가 거부되었습니다.");
+        showToast("⚠️ 보안 PIN이 일치하지 않아 서버 삭제가 거부되었습니다.");
         return;
       }
-      localStorage.removeItem(getYtStorageKey(title));
-      localStorage.removeItem(getRawStorageKey(title));
-      localStorage.removeItem(getBlockedStorageKey(title));
-      alert(`'${title}' 영화가 삭제되었습니다.`);
-      allMovies = allMovies.filter(m => m["영화제목"] !== title);
-      tasks = tasks.filter(t => t.text !== title);
-      renderTodoBoard();
-      switchView('todo');
+      alert(`'${title}' 항목이 삭제되었습니다.`);
+      switchView(cat === 'movie' ? 'todo' : cat);
     })
     .catch(err => {
       showLoading(false);
-      alert("삭제 실패: " + err);
+      alert("서버 삭제 중 오류가 발생했습니다: " + err);
+      switchView(cat === 'movie' ? 'todo' : cat);
     });
   }
 
-  function openNewMovieView(prefillTitle) {
+  function openNewMovieView(prefillTitle, defaultCategory = 'movie') {
     editModeOriginalTitle = null;
+    const cat = normalizeCategory(defaultCategory);
     switchView('new');
+    setFormCategory(cat);
 
-    document.getElementById('formViewTitle').innerText = "🎬 새 영화 정보 입력";
-    document.getElementById('btnSubmitMovieForm').innerText = "영화 등록 완료";
+    document.getElementById('formViewTitle').innerText = `🎬 새 ${getCategoryLabel(cat)} 정보 입력`;
+    document.getElementById('btnSubmitMovieForm').innerText = "등록 완료";
 
     document.getElementById('newTitle').value = prefillTitle || '';
     document.getElementById('newOriginalTitle').value = '';
@@ -2244,13 +2642,16 @@
     document.getElementById('newEigaUrl').value = '';
     document.getElementById('newBaiduUrl').value = '';
     document.getElementById('newPressUrl').value = '';
-    document.getElementById('newGeminiUrl').value = '';
     document.getElementById('newUrlA').value = '';
     document.getElementById('newUrlC').value = '';
     document.getElementById('newUrlD').value = '';
     document.getElementById('newUrlH').value = '';
     document.getElementById('newUrlI').value = '';
     document.getElementById('newUrlZ').value = '';
+    document.getElementById('newGeminiUrl').value = '';
+    document.getElementById('newGeminiUrl2').value = '';
+    document.getElementById('newGeminiUrl3').value = '';
+    document.getElementById('newNotebookUrl').value = '';
 
     const dynContainer = document.getElementById('dynamicReviewsContainer');
     dynContainer.innerHTML = '';
@@ -2322,6 +2723,7 @@
   }
 
   function toggleNewMovieTarget() {
+    if (getSelectedFormCategory() !== 'movie') return;
     isNewMovieTargetActive = !isNewMovieTargetActive;
     updateTargetToggleUI();
   }
@@ -2342,27 +2744,34 @@
 
   function handleSubmitNewMovie() {
     const title = document.getElementById('newTitle').value.trim();
-    if (!title) { alert("영화 제목을 입력해주세요."); return; }
+    if (!title) { alert("제목을 입력해주세요."); return; }
+
+    const category = getSelectedFormCategory();
+    const addToPriority = (category === 'movie') ? isNewMovieTargetActive : false;
 
     const originalTitle = document.getElementById('newOriginalTitle').value.trim();
     const releaseDate = document.getElementById('newReleaseDate').value;
-    const urls = [
-      document.getElementById('newGoogleUrl').value.trim(),
-      document.getElementById('newGoogleReviewUrl').value.trim(),
-      document.getElementById('newWikiUrl').value.trim(),
-      document.getElementById('newNamuUrl').value.trim(),
-      document.getElementById('newKinoUrl').value.trim(),
-      document.getElementById('newEigaUrl').value.trim(),
-      document.getElementById('newBaiduUrl').value.trim(),
-      document.getElementById('newPressUrl').value.trim(),
-      document.getElementById('newGeminiUrl').value.trim(),
-      document.getElementById('newUrlA').value.trim(),
-      document.getElementById('newUrlC').value.trim(),
-      document.getElementById('newUrlD').value.trim(),
-      document.getElementById('newUrlH').value.trim(),
-      document.getElementById('newUrlI').value.trim(),
-      document.getElementById('newUrlZ').value.trim()
-    ];
+
+    const u1 = document.getElementById('newGoogleUrl').value.trim();
+    const u2 = document.getElementById('newGoogleReviewUrl').value.trim();
+    const u3 = document.getElementById('newWikiUrl').value.trim();
+    const u4 = document.getElementById('newNamuUrl').value.trim();
+    const u5 = document.getElementById('newKinoUrl').value.trim();
+    const u6 = document.getElementById('newEigaUrl').value.trim();
+    const u7 = document.getElementById('newBaiduUrl').value.trim();
+    const u8 = document.getElementById('newPressUrl').value.trim();
+    const u9 = document.getElementById('newGeminiUrl').value.trim();
+    const u10 = document.getElementById('newUrlA').value.trim();
+    const u11 = document.getElementById('newUrlC').value.trim();
+    const u12 = document.getElementById('newUrlD').value.trim();
+    const u13 = document.getElementById('newUrlH').value.trim();
+    const u14 = document.getElementById('newUrlI').value.trim();
+    const u15 = document.getElementById('newUrlZ').value.trim();
+    const u16 = document.getElementById('newGeminiUrl2').value.trim();
+    const u17 = document.getElementById('newGeminiUrl3').value.trim();
+    const u18 = document.getElementById('newNotebookUrl').value.trim();
+
+    const urls = [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18];
 
     const rows = document.querySelectorAll('.review-dynamic-row');
     const multiReviews = [];
@@ -2379,14 +2788,55 @@
           skippedGoogleCount++;
           return;
         }
-        multiReviews.push({ media: m, title: t, url: checked.valid ? checked.url : rawU });
+        multiReviews.push({
+          매체명: m,
+          기사제목: t,
+          리뷰주소: checked.valid ? checked.url : rawU,
+          media: m,
+          title: t,
+          url: checked.valid ? checked.url : rawU
+        });
       } else if (m || t) {
-        multiReviews.push({ media: m, title: t, url: '' });
+        multiReviews.push({
+          매체명: m,
+          기사제목: t,
+          리뷰주소: '',
+          media: m,
+          title: t,
+          url: ''
+        });
       }
     });
 
     if (skippedGoogleCount > 0) {
       showToast(`ℹ️ 구글 검색결과 URL ${skippedGoogleCount}개는 자동 제외되었습니다.`);
+    }
+
+    const localItemObj = {
+      영화제목: title,
+      원제: originalTitle,
+      개봉일: releaseDate,
+      구분: category,
+      URL1: u1, URL2: u2, URL3: u3, URL4: u4, URL5: u5,
+      URL6: u6, URL7: u7, URL8: u8, URL9: u9, URL10: u10,
+      URL11: u11, URL12: u12, URL13: u13, URL14: u14, URL15: u15,
+      URL16: u16, URL17: u17, URL18: u18
+    };
+
+    if (editModeOriginalTitle && editModeOriginalTitle !== title) {
+      removeItemFromLocalCatalog(editModeOriginalTitle);
+      allMovies = allMovies.filter(m => m["영화제목"] !== editModeOriginalTitle);
+    }
+    saveItemToLocalCatalog(localItemObj);
+    const existingIdx = allMovies.findIndex(m => m["영화제목"] === title);
+    if (existingIdx > -1) {
+      allMovies[existingIdx] = Object.assign({}, allMovies[existingIdx], localItemObj);
+    } else {
+      allMovies.push(localItemObj);
+    }
+    const validReviews = multiReviews.filter(r => r.url || r.title || r.media);
+    if (validReviews.length > 0) {
+      saveReviewsToLocalCatalog(title, validReviews);
     }
 
     const payload = {
@@ -2396,9 +2846,10 @@
       title: title,
       origTitle: originalTitle,
       releaseDate: releaseDate,
+      category: category,
       urls: urls,
       reviews: multiReviews,
-      addToPriority: isNewMovieTargetActive
+      addToPriority: addToPriority
     };
 
     showLoading(true, "정보를 업데이트 하고 있습니다...");
@@ -2408,23 +2859,23 @@
     })
     .then(res => res.json())
     .then(res => {
+      showLoading(false);
       if (res.status === "unauthorized") {
-        showLoading(false);
-        showToast("⚠️ 보안 PIN이 일치하지 않아 저장되지 않았습니다.");
+        showToast("⚠️ 보안 PIN이 일치하지 않아 서버 저장은 보류되었습니다 (로컬 보관됨).");
+        showMovieDetail(localItemObj, validReviews);
         return;
       }
-      if (isNewMovieTargetActive && !isMovieInActiveTasks(title)) {
+      if (addToPriority && !isMovieInActiveTasks(title)) {
         addTaskItem(title);
       }
-      document.getElementById('mainSearchInput').value = title;
-      setTimeout(() => {
-        showLoading(false);
-        executeSearch();
-      }, 400);
+      showMovieDetail(localItemObj, validReviews);
+      showToast(`✅ ${getCategoryLabel(category)} '${title}' 저장이 완료되었습니다.`);
     })
     .catch(err => {
       showLoading(false);
-      alert("처리 실패: " + err);
+      console.error("저장 오류:", err);
+      showToast("⚠️ 서버 통신 오류로 로컬에만 우선 저장되었습니다.");
+      showMovieDetail(localItemObj, validReviews);
     });
   }
 
@@ -2446,6 +2897,21 @@
       return;
     }
 
+    const newRevObj = {
+      매체명: media,
+      기사제목: title,
+      리뷰주소: checked.url,
+      작성일: getTodayKST()
+    };
+
+    currentReviews = [newRevObj, ...(currentReviews || [])];
+    saveReviewsToLocalCatalog(currentMovie["영화제목"], currentReviews);
+    renderMovieReviewsList();
+
+    document.getElementById('addReviewMedia').value = '';
+    document.getElementById('addReviewTitle').value = '';
+    document.getElementById('addReviewUrl').value = '';
+
     showLoading(true, "정보를 업데이트 하고 있습니다...");
     fetch(GAS_URL, {
       method: "POST",
@@ -2460,22 +2926,16 @@
     })
     .then(res => res.json())
     .then(res => {
+      showLoading(false);
       if (res.status === "unauthorized") {
-        showLoading(false);
         showToast("⚠️ 보안 PIN이 일치하지 않습니다.");
         return;
       }
-      document.getElementById('addReviewMedia').value = '';
-      document.getElementById('addReviewTitle').value = '';
-      document.getElementById('addReviewUrl').value = '';
-      setTimeout(() => {
-        showLoading(false);
-        executeSearch();
-      }, 400);
+      showToast("✅ 리뷰 링크가 추가되었습니다.");
     })
     .catch(err => {
       showLoading(false);
-      alert("리뷰 추가 실패: " + err);
+      showToast("⚠️ 서버 반영 실패(로컬에는 반영됨): " + err.message);
     });
   }
 
@@ -2508,7 +2968,7 @@
 
         const leftDiv = document.createElement('div');
         leftDiv.className = `todo-row-left ${isMovie ? 'todo-row-clickable' : ''}`;
-        leftDiv.title = isMovie ? '영화 상세 보기' : '일반 과업';
+        leftDiv.title = isMovie ? '상세 보기' : '일반 과업';
         if (isMovie) {
           leftDiv.addEventListener('click', () => goToMovieDetailIfMatches(t.text));
         }
@@ -2755,6 +3215,7 @@
     });
   }
 
+  /* ================== 영화 개봉일 타임라인 (영화 전용) ================== */
   function renderFullTimeline() {
     const pastContainer = document.getElementById('timelinePastContainer');
     const futureContainer = document.getElementById('timelineFutureContainer');
@@ -2764,14 +3225,16 @@
     pastContainer.innerHTML = '';
     futureContainer.innerHTML = '';
 
-    if (!allMovies || allMovies.length === 0) {
+    const moviesOnly = (allMovies || []).filter(m => getMovieCategory(m) === 'movie');
+
+    if (moviesOnly.length === 0) {
       pastContainer.innerHTML = '<div style="text-align:center; padding:20px; color:#94a3b8;">개봉일 정보가 없습니다.</div>';
       prevBtn.style.display = 'none';
       nextBtn.style.display = 'none';
       return;
     }
 
-    const sorted = [...allMovies].sort((a, b) => {
+    const sorted = [...moviesOnly].sort((a, b) => {
       const da = a["개봉일"] ? a["개봉일"].substring(0, 10) : '';
       const db = b["개봉일"] ? b["개봉일"].substring(0, 10) : '';
       if (!da && !db) return 0;
@@ -2798,24 +3261,24 @@
     const visibleFuture = futureList.slice(0, timelineFutureCount);
 
     visiblePast.forEach(m => {
-      pastContainer.appendChild(createTimelineRowElement(m));
+      pastContainer.appendChild(createTimelineRowElement(m, '🎬'));
     });
 
     visibleFuture.forEach(m => {
-      futureContainer.appendChild(createTimelineRowElement(m));
+      futureContainer.appendChild(createTimelineRowElement(m, '🎬'));
     });
 
     prevBtn.style.display = pastList.length > timelinePastCount ? 'block' : 'none';
     nextBtn.style.display = futureList.length > timelineFutureCount ? 'block' : 'none';
   }
 
-  function createTimelineRowElement(m) {
+  function createTimelineRowElement(m, iconPrefix = '🎬') {
     const row = document.createElement('div');
     row.className = 'timeline-row';
 
     const linkSpan = document.createElement('span');
     linkSpan.className = 'timeline-movie-link';
-    linkSpan.textContent = `🎬 ${m["영화제목"]}`;
+    linkSpan.textContent = `${iconPrefix} ${m["영화제목"]}`;
     linkSpan.addEventListener('click', () => openMovieFromTimeline(m["영화제목"]));
 
     const dateSpan = document.createElement('span');
@@ -2835,6 +3298,61 @@
   function loadNextTimeline() {
     timelineFutureCount += 10;
     renderFullTimeline();
+  }
+
+  /* ================== [책] / [공연] 최신순 10개 + 더보기 뷰 ================== */
+  function renderCategoryListView(category) {
+    const c = normalizeCategory(category);
+    const isBook = c === 'book';
+    const container = document.getElementById(isBook ? 'bookListContainer' : 'stageListContainer');
+    const countSpan = document.getElementById(isBook ? 'bookTotalCount' : 'stageTotalCount');
+    const loadMoreBtn = document.getElementById(isBook ? 'btnBookLoadMore' : 'btnStageLoadMore');
+    const limit = isBook ? bookDisplayLimit : stageDisplayLimit;
+    const prefixIcon = isBook ? '📚' : '🎭';
+
+    container.innerHTML = '';
+
+    const filtered = (allMovies || []).filter(m => getMovieCategory(m) === c);
+    countSpan.innerText = filtered.length;
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:24px 0; font-size:13px;">등록된 ${getCategoryLabel(c)} 항목이 없습니다.</div>`;
+      loadMoreBtn.style.display = 'none';
+      return;
+    }
+
+    // 입력한 날짜(개봉일/출간일/개막일) 기준 최신순(내림차순) 정렬
+    const sortedLatest = [...filtered].sort((a, b) => {
+      const da = a["개봉일"] ? a["개봉일"].substring(0, 10) : '';
+      const db = b["개봉일"] ? b["개봉일"].substring(0, 10) : '';
+      if (!da && !db) return 0;
+      if (!da) return 1;
+      if (!db) return -1;
+      return db.localeCompare(da);
+    });
+
+    const visibleItems = sortedLatest.slice(0, limit);
+    visibleItems.forEach(item => {
+      container.appendChild(createTimelineRowElement(item, prefixIcon));
+    });
+
+    if (sortedLatest.length > limit) {
+      const remain = sortedLatest.length - limit;
+      loadMoreBtn.textContent = `더보기 (남은 ${remain}건 중 +10)`;
+      loadMoreBtn.style.display = 'block';
+    } else {
+      loadMoreBtn.style.display = 'none';
+    }
+  }
+
+  function loadMoreCategory(category) {
+    if (normalizeCategory(category) === 'book') {
+      bookDisplayLimit += 10;
+      renderCategoryListView('book');
+    } else {
+      stageDisplayLimit += 10;
+      renderCategoryListView('stage');
+    }
   }
 
   function openMovieFromTimeline(title) {
