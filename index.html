@@ -1832,6 +1832,37 @@
     } catch (e) {}
   }
 
+  function removeReviewsFromLocalCatalog(title) {
+    if (!title) return;
+    const map = getLocalReviewsMap();
+    if (map[title]) {
+      delete map[title];
+      try {
+        localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+  }
+
+  function migrateItemLocalExtras(oldTitle, newTitle) {
+    if (!oldTitle || !newTitle || oldTitle === newTitle) return;
+    const suffixes = [
+      [getYtStorageKey, getYtStorageKey],
+      [getRawStorageKey, getRawStorageKey],
+      [getBlockedStorageKey, getBlockedStorageKey]
+    ];
+    suffixes.forEach(([getOldKey, getNewKey]) => {
+      const oldKey = getOldKey(oldTitle);
+      const newKey = getNewKey(newTitle);
+      const val = localStorage.getItem(oldKey);
+      if (val !== null) {
+        try {
+          localStorage.setItem(newKey, val);
+          localStorage.removeItem(oldKey);
+        } catch (e) {}
+      }
+    });
+  }
+
   function hydrateLocalCatalogFallback() {
     const map = getLocalCatalogMap();
     const localList = Object.values(map);
@@ -2731,7 +2762,10 @@
     document.getElementById('formViewTitle').innerText = `✏️ ${getCategoryLabel(cat)} 정보 수정`;
     document.getElementById('btnSubmitMovieForm').innerText = "수정 내용 저장";
 
-    document.getElementById('newTitle').value = currentMovie["영화제목"] || '';
+    const titleInput = document.getElementById('newTitle');
+    titleInput.value = currentMovie["영화제목"] || '';
+    titleInput.focus();
+
     document.getElementById('newOriginalTitle').value = currentMovie["원제"] || '';
     document.getElementById('newReleaseDate').value = currentMovie["개봉일"] ? currentMovie["개봉일"].substring(0, 10) : '';
 
@@ -2780,6 +2814,7 @@
     if (!confirmDelete) return;
 
     removeItemFromLocalCatalog(title);
+    removeReviewsFromLocalCatalog(title);
     allMovies = allMovies.filter(m => m["영화제목"] !== title);
     tasks = tasks.filter(t => t.text !== title);
     localStorage.removeItem(getYtStorageKey(title));
@@ -2934,8 +2969,12 @@
   }
 
   function handleSubmitNewMovie() {
-    const title = document.getElementById('newTitle').value.trim();
+    const titleInput = document.getElementById('newTitle');
+    const title = (titleInput ? titleInput.value : '').trim();
     if (!title) { alert("제목을 입력해주세요."); return; }
+
+    const prevTitle = editModeOriginalTitle ? String(editModeOriginalTitle).trim() : '';
+    const isTitleChanged = !!(prevTitle && prevTitle !== title);
 
     const category = getSelectedFormCategory();
     const addToPriority = (category === 'movie') ? isNewMovieTargetActive : false;
@@ -3003,7 +3042,9 @@
       showToast(`ℹ️ 구글 검색결과 URL ${skippedGoogleCount}개는 자동 제외되었습니다.`);
     }
 
-    const localItemObj = {
+    const existingPrevItem = isTitleChanged ? allMovies.find(m => (m["영화제목"] || '').trim() === prevTitle) : null;
+
+    const localItemObj = Object.assign({}, existingPrevItem || {}, {
       영화제목: title,
       원제: originalTitle,
       개봉일: releaseDate,
@@ -3012,28 +3053,37 @@
       URL6: u6, URL7: u7, URL8: u8, URL9: u9, URL10: u10,
       URL11: u11, URL12: u12, URL13: u13, URL14: u14, URL15: u15,
       URL16: u16, URL17: u17, URL18: u18
-    };
+    });
 
-    if (editModeOriginalTitle && editModeOriginalTitle !== title) {
-      removeItemFromLocalCatalog(editModeOriginalTitle);
-      allMovies = allMovies.filter(m => m["영화제목"] !== editModeOriginalTitle);
+    if (isTitleChanged) {
+      removeItemFromLocalCatalog(prevTitle);
+      removeReviewsFromLocalCatalog(prevTitle);
+      migrateItemLocalExtras(prevTitle, title);
+      allMovies = allMovies.filter(m => (m["영화제목"] || '').trim() !== prevTitle);
     }
+
     saveItemToLocalCatalog(localItemObj);
-    const existingIdx = allMovies.findIndex(m => m["영화제목"] === title);
+    const existingIdx = allMovies.findIndex(m => (m["영화제목"] || '').trim() === title);
     if (existingIdx > -1) {
       allMovies[existingIdx] = Object.assign({}, allMovies[existingIdx], localItemObj);
     } else {
       allMovies.push(localItemObj);
     }
+
     const validReviews = multiReviews.filter(r => r.url || r.title || r.media);
     if (validReviews.length > 0) {
       saveReviewsToLocalCatalog(title, validReviews);
+    } else if (isTitleChanged) {
+      removeReviewsFromLocalCatalog(title);
     }
 
+    document.getElementById('mainSearchInput').value = title;
+    editModeOriginalTitle = title;
+
     const payload = {
-      action: editModeOriginalTitle ? "updateMovieFull" : "saveMovieWithReview",
+      action: prevTitle ? "updateMovieFull" : "saveMovieWithReview",
       token: getApiPin(),
-      originalTitle: editModeOriginalTitle || title,
+      originalTitle: prevTitle || title,
       title: title,
       origTitle: originalTitle,
       releaseDate: releaseDate,
@@ -3512,7 +3562,6 @@
       return;
     }
 
-    // 입력한 날짜(개봉일/출간일/개막일) 기준 최신순(내림차순) 정렬
     const sortedLatest = [...filtered].sort((a, b) => {
       const da = a["개봉일"] ? a["개봉일"].substring(0, 10) : '';
       const db = b["개봉일"] ? b["개봉일"].substring(0, 10) : '';
