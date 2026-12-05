@@ -25,7 +25,7 @@
       background: var(--bg);
       color: var(--text);
       padding: 12px;
-      padding-bottom: 72px;
+      padding-bottom: 84px;
     }
     .container {
       max-width: 680px;
@@ -1006,6 +1006,46 @@
       color: var(--primary);
     }
 
+    /* 하단 전체 백업 / 복구 바 */
+    .backup-footer-bar {
+      margin-top: 16px;
+      padding: 10px 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--subtext);
+    }
+    .backup-btn-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn-backup-action {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .btn-backup-action:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
     .bottom-loading-bar {
       position: fixed;
       bottom: 16px;
@@ -1285,7 +1325,7 @@
         <span>|</span>
         <button type="button" class="quick-action-btn" onclick="openYoutubeReviewSearch()" title="원제 + review 유튜브 새 창 열기">유튜브</button>
         <span>|</span>
-        <button type="button" class="quick-action-btn" onclick="copyAudioOverviewPrompt()" title="노트북LM 오디오 오버뷰 프롬프트 복사">노트북</button>
+        <button type="button" class="quick-action-btn" onclick="copyAudioOverviewPrompt()" title="노트북LM 오디오 오버뷰/보고서 프롬프트 복사">노트북</button>
         <span>|</span>
         <button type="button" class="quick-action-btn" onclick="window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer')" title="제미나이 새 창 열기">제미나이</button>
         <span>]</span>
@@ -1468,6 +1508,16 @@
     </div>
   </div>
 
+  <!-- 최하단 JSON 백업 / 복구 바 -->
+  <footer class="backup-footer-bar">
+    <span>Park's All 로컬·작업 데이터 보관</span>
+    <div class="backup-btn-group">
+      <button type="button" class="btn-backup-action" onclick="exportAllDataAsJson()" title="전체 데이터를 JSON 파일로 다운로드">💾 전체 백업 (JSON 다운)</button>
+      <button type="button" class="btn-backup-action" onclick="triggerJsonRestorePicker()" title="백업된 JSON 파일 선택하여 복구">📂 백업 복구 (JSON 선택)</button>
+      <input type="file" id="jsonRestoreFileInput" accept=".json,application/json" style="display:none;" onchange="handleJsonRestoreFile(event)">
+    </div>
+  </footer>
+
 </div>
 
 <!-- 북마클릿 코드 복사 모달 -->
@@ -1499,7 +1549,22 @@
 
   const YT_BOOKMARKLET_CODE = "javascript:(function(){const items=document.querySelectorAll('ytd-video-renderer');const urls=[];items.forEach(item=>{const timeEl=item.querySelector('ytd-thumbnail-overlay-time-status-renderer span, badge-shape .badge-shape-wiz__text');const linkEl=item.querySelector('a#video-title');if(timeEl&&linkEl){const parts=timeEl.innerText.trim().split(':').map(Number);let sec=0;if(parts.length===3)sec=parts[0]*3600+parts[1]*60+parts[2];else if(parts.length===2)sec=parts[0]*60+parts[1];if(sec>=420){const url=new URL(linkEl.href,location.origin);urls.push('https://www.youtube.com/watch?v='+url.searchParams.get('v'));}}});const unique=[...new Set(urls)];if(!unique.length){alert('7분 이상 동영상을 찾지 못했습니다. 스크롤을 조금 내려 영상을 불러온 뒤 다시 눌러주세요.');return;}navigator.clipboard.writeText(unique.join('\\n')).then(()=>alert('🎬 7분 이상 유튜브 URL '+unique.length+'개가 복사되었습니다!\\n\\n'+unique.join('\\n')));})();";
 
-  const NOTEBOOKLM_AUDIO_PROMPT = "잡담이나 감탄사는 최소화하고, 소스에 포함된 모든 매체별 비평 포인트, 구체적인 장면 묘사, 감독의 연출 의도, 찬반 논쟁 지점을 빠짐없이 상세하게 다뤄주세요. 중복되는 줄거리 요약은 한 번만 짚고 심층 분석 위주로 진행해 주세요.";
+  const NOTEBOOKLM_AUDIO_PROMPT = `* 오디오 길이는 **'길게(한국에서는 기본만 있음)'**로 설정, 성격에 따라 **'비평(Critique)'**이나 **'토론(Debate)'** 옵션. 올린 소스들로 정한 기준에 맞춰서 오디오랑 보고서 바로 만들어줘"
+
+### 1. 오디오 오버뷰용 (가벼운 팟캐스트 톤 억제 + 비평 대담화)
+> 두 진행자는 가벼운 유튜버나 수다쟁이가 아니라, 차분하고 날카로운 **전문 영화 평론가** 톤으로 진행해 주세요.
+> 1. 오프닝 인사, 일상 잡담, "와 정말 대단하네요" 같은 과장된 감탄사나 빈 추임새는 철저히 배제하고 바로 본론으로 들어가세요.
+> 2. 줄거리 요약은 도입부에서 한 번만 간결하게 짚고 넘어가며, 이후에는 절대 반복하지 마세요.
+> 3. 소스에 담긴 감독의 연출 의도와 인터뷰 핵심, 미학적·기술적 디테일(연출, 음악, 연기, 특정 시퀀스 묘사)을 구체적으로 분석하세요.
+> 4. 매체별·평론가별 호평과 혹평 지점을 뭉뚱그리지 말고, **구체적인 매체명과 장면**을 언급하며 한쪽이 장점을 짚으면 다른 한쪽이 비평적 한계나 반론을 짚는 심층 비평 대담으로 이끌어 주세요.
+
+### 2. 보고서(Report)용 (리뷰 집필에 바로 쓰는 고밀도 아카이브)
+
+> 이 보고서는 전문 영화 리뷰 및 비평 기사를 작성하기 위한 **고밀도 리서치 자료집**입니다. 개괄적이고 뭉뚱그린 요약은 피하고, 소스의 디테일을 최대한 촘촘하게 살려 작성해 주세요.
+> 1. **작품 개요 및 제작 배경**: 핵심 설정과 기획·제작 비화는 중복 없이 도입부에 한 번만 압축 정리해 주세요.
+> 2. **감독의 연출 의도 및 미학**: 감독 인터뷰에서 나온 핵심 철학, 레퍼런스, 시각·음향적 연출 포인트를 구체적으로 정리하세요.
+> 3. **매체별·비평가별 찬반 비평 대조**: 소스에 포함된 모든 주요 매체와 리뷰어의 평가를 누락 없이 반영하되, "일부 평론가는~" 식의 모호한 표현 대신 **구체적인 매체/리뷰어 이름과 그들이 지적한 특정 장면, 캐릭터, 서사적 장단점**을 짝지어 정리하세요.
+> 4. **핵심 논쟁 지점 및 글감 포인트**: 호불호가 갈리는 쟁점, 사회적/장르적 알레고리, 스크립트나 리뷰에서 건질 만한 인상적인 비유·트리비아·디테일을 별도 섹션으로 모아주세요.`;
 
   let allMovies = [];
   let tasks = [];
@@ -1522,6 +1587,132 @@
     hydrateLocalCatalogFallback();
     loadInitialData();
   };
+
+  /* ================== 전체 JSON 백업 / 복구 ================== */
+  function exportAllDataAsJson() {
+    const localExtra = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && (k.startsWith('parksall_blocked_') || k.startsWith('parksall_raw_') || k.startsWith('parksall_yt_'))) {
+        localExtra[k] = localStorage.getItem(k);
+      }
+    }
+
+    const backupPayload = {
+      app: "Park's All",
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      allMovies: allMovies,
+      tasks: tasks,
+      localCatalogMap: getLocalCatalogMap(),
+      localReviewsMap: getLocalReviewsMap(),
+      localExtra: localExtra
+    };
+
+    const jsonStr = JSON.stringify(backupPayload, null, 2);
+    const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const stamp = getTodayKST().replace(/-/g, '');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `parks_all_backup_${stamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("💾 전체 백업 JSON 파일이 다운로드되었습니다.");
+  }
+
+  function triggerJsonRestorePicker() {
+    const input = document.getElementById('jsonRestoreFileInput');
+    if (input) {
+      input.value = '';
+      input.click();
+    }
+  }
+
+  function handleJsonRestoreFile(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(String(e.target.result || ''));
+        if (!parsed || typeof parsed !== 'object') {
+          alert("올바른 JSON 백업 파일이 아닙니다.");
+          return;
+        }
+
+        const hasMovies = Array.isArray(parsed.allMovies);
+        const hasTasks = Array.isArray(parsed.tasks);
+        if (!hasMovies && !hasTasks && !parsed.localCatalogMap) {
+          alert("Park's All 백업 데이터가 포함되어 있지 않습니다.");
+          return;
+        }
+
+        if (!confirm("선택한 JSON 백업 파일로 현재 화면 및 로컬 보관 데이터를 복구하시겠습니까?")) {
+          return;
+        }
+
+        if (parsed.localCatalogMap && typeof parsed.localCatalogMap === 'object') {
+          try {
+            localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(parsed.localCatalogMap));
+          } catch (err) {}
+        }
+
+        if (parsed.localReviewsMap && typeof parsed.localReviewsMap === 'object') {
+          try {
+            localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify(parsed.localReviewsMap));
+          } catch (err) {}
+        }
+
+        if (parsed.localExtra && typeof parsed.localExtra === 'object') {
+          Object.entries(parsed.localExtra).forEach(([k, v]) => {
+            if (typeof v === 'string') {
+              try {
+                localStorage.setItem(k, v);
+              } catch (err) {}
+            }
+          });
+        }
+
+        if (hasMovies) {
+          allMovies = mergeServerAndLocalMovies(parsed.allMovies);
+        } else if (parsed.localCatalogMap) {
+          allMovies = Object.values(parsed.localCatalogMap);
+        }
+
+        if (hasTasks) {
+          tasks = parsed.tasks;
+        }
+
+        renderTodoBoard();
+        if (document.getElementById('viewArchive').style.display === 'block') {
+          renderArchiveView();
+        }
+        if (document.getElementById('viewTimeline').style.display === 'block') {
+          renderFullTimeline();
+        }
+        if (document.getElementById('viewBook').style.display === 'block') {
+          renderCategoryListView('book');
+        }
+        if (document.getElementById('viewStage').style.display === 'block') {
+          renderCategoryListView('stage');
+        }
+        if (currentMovie) {
+          const updatedCurrent = findMovieData(currentMovie["영화제목"]) || currentMovie;
+          const revMap = getLocalReviewsMap();
+          showMovieDetail(updatedCurrent, revMap[updatedCurrent["영화제목"]] || currentReviews);
+        }
+
+        showToast("📂 백업 JSON 데이터가 성공적으로 복구되었습니다.");
+      } catch (err) {
+        alert("JSON 파일을 읽는 중 오류가 발생했습니다: " + err.message);
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
 
   /* ================== 카테고리(영화/책/공연) 헬퍼 ================== */
   function normalizeCategory(raw) {
@@ -1851,7 +2042,7 @@
   }
 
   function copyAudioOverviewPrompt() {
-    copyStringToClipboard(NOTEBOOKLM_AUDIO_PROMPT, "🎙️ 노트북LM 오디오 프롬프트가 복사되었습니다!");
+    copyStringToClipboard(NOTEBOOKLM_AUDIO_PROMPT, "🎙️ 노트북LM 오디오/보고서 프롬프트가 복사되었습니다!");
   }
 
   function copyStringToClipboard(text, toastMsg) {
