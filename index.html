@@ -198,6 +198,11 @@
       color: #9d174d;
       border-color: #fbcfe8;
     }
+    .cat-pill.moviepop {
+      background: #e0f2fe;
+      color: #075985;
+      border-color: #bae6fd;
+    }
     .movie-name {
       font-size: 20px;
       font-weight: 800;
@@ -1174,6 +1179,7 @@
         <div class="site-title" onclick="switchView('todo')">Park's All</div>
         <button type="button" class="mini-cat-btn" id="topBtnBook" onclick="switchView('book')" title="책 목록">📚</button>
         <button type="button" class="mini-cat-btn" id="topBtnStage" onclick="switchView('stage')" title="공연 목록">🎭</button>
+        <button type="button" class="mini-cat-btn" id="topBtnMoviepop" onclick="switchView('moviepop')" title="무비팝(다운/보관 영화) 목록">💿</button>
       </div>
       <div class="nav-shortcuts">
         <button class="icon-btn" id="navBtnRelease" onclick="switchView('timeline')" title="개봉일 타임라인">📅</button>
@@ -1182,7 +1188,7 @@
       </div>
     </div>
     <div class="search-wrapper">
-      <input type="text" id="mainSearchInput" placeholder="영화 · 책 · 공연 제목 검색..." onkeydown="if(event.key==='Enter') executeSearch()">
+      <input type="text" id="mainSearchInput" placeholder="영화 · 책 · 공연 · 무비팝 검색..." onkeydown="if(event.key==='Enter') executeSearch()">
       <button class="btn-search" onclick="executeSearch()" title="검색">🔍</button>
     </div>
   </header>
@@ -1221,7 +1227,7 @@
     </div>
   </div>
 
-  <!-- 메인 3: 전체 개봉일 타임라인 뷰 - 영화 전용 -->
+  <!-- 메인 3: 전체 개봉일 타임라인 뷰 - 영화 전용 (무비팝 포함) -->
   <div id="viewTimeline" style="display: none;">
     <div class="card">
       <div class="card-title">
@@ -1269,7 +1275,22 @@
     </div>
   </div>
 
-  <!-- 메인 4: 상세 뷰 (영화 / 책 / 공연 공용) -->
+  <!-- 메인 3-D: 무비팝(다운/보관 영화) 목록 뷰 (최신순 10개 + 더보기) -->
+  <div id="viewMoviepop" style="display: none;">
+    <div class="card">
+      <div class="card-title">
+        <span>💿 [무비팝] 목록 (<span id="moviepopTotalCount">0</span>)</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="mini-cat-btn" onclick="openNewMovieView('', 'moviepop')">+ 새 무비팝 등록</button>
+          <button class="icon-btn" onclick="switchView('todo')" style="font-size:12px; padding:3px 8px;">닫기</button>
+        </div>
+      </div>
+      <div id="moviepopListContainer"></div>
+      <button id="btnMoviepopLoadMore" class="btn-load-more" onclick="loadMoreCategory('moviepop')" style="display:none;">더보기 (+10)</button>
+    </div>
+  </div>
+
+  <!-- 메인 4: 상세 뷰 (영화 / 책 / 공연 / 무비팝 공용) -->
   <div id="viewMovieDetail" style="display: none;">
     <div class="card">
       <div class="movie-detail-header">
@@ -1377,7 +1398,7 @@
     </div>
   </div>
 
-  <!-- 메인 5: 새 영화 / 책 / 공연 등록 및 수정 폼 -->
+  <!-- 메인 5: 새 영화 / 책 / 공연 / 무비팝 등록 및 수정 폼 -->
   <div id="viewNewMovie" style="display: none;">
     <div class="card">
       <div class="card-title">
@@ -1399,6 +1420,10 @@
           <label class="category-radio-label" id="catLabelStage">
             <input type="radio" name="itemCategory" value="stage" onchange="onCategoryRadioChange()">
             🎭 [공연]
+          </label>
+          <label class="category-radio-label" id="catLabelMoviepop">
+            <input type="radio" name="itemCategory" value="moviepop" onchange="onCategoryRadioChange()">
+            💿 [무비팝]
           </label>
         </div>
       </div>
@@ -1582,6 +1607,7 @@
   let timelineFutureCount = 10;
   let bookDisplayLimit = 10;
   let stageDisplayLimit = 10;
+  let moviepopDisplayLimit = 10;
 
   window.onload = function() {
     document.getElementById('bookmarkletCodeArea').value = YT_BOOKMARKLET_CODE;
@@ -1723,6 +1749,9 @@
         if (document.getElementById('viewStage').style.display === 'block') {
           renderCategoryListView('stage');
         }
+        if (document.getElementById('viewMoviepop').style.display === 'block') {
+          renderCategoryListView('moviepop');
+        }
         if (currentMovie) {
           const updatedCurrent = findMovieData(currentMovie["영화제목"], getItemId(currentMovie)) || currentMovie;
           const revMap = getLocalReviewsMap();
@@ -1737,12 +1766,18 @@
     reader.readAsText(file, 'utf-8');
   }
 
-  /* ================== 카테고리(영화/책/공연) 헬퍼 ================== */
+  /* ================== 카테고리(영화/책/공연/무비팝) 헬퍼 ================== */
   function normalizeCategory(raw) {
     const val = String(raw || '').trim().toLowerCase();
     if (val === 'book' || val === '책' || val === '[책]') return 'book';
     if (val === 'stage' || val === '공연' || val === '[공연]') return 'stage';
+    if (val === 'moviepop' || val === '무비팝' || val === '[무비팝]') return 'moviepop';
     return 'movie';
+  }
+
+  function isMovieLikeCategory(cat) {
+    const c = normalizeCategory(cat);
+    return c === 'movie' || c === 'moviepop';
   }
 
   function getMovieCategory(item) {
@@ -1757,6 +1792,7 @@
     const c = normalizeCategory(cat);
     if (c === 'book') return '📚 [책]';
     if (c === 'stage') return '🎭 [공연]';
+    if (c === 'moviepop') return '💿 [무비팝]';
     return '🎬 영화';
   }
 
@@ -1764,6 +1800,7 @@
     const c = normalizeCategory(cat);
     if (c === 'book') return 'cat-pill book';
     if (c === 'stage') return 'cat-pill stage';
+    if (c === 'moviepop') return 'cat-pill moviepop';
     return 'cat-pill';
   }
 
@@ -1784,6 +1821,7 @@
     document.getElementById('catLabelMovie').classList.toggle('selected', c === 'movie');
     document.getElementById('catLabelBook').classList.toggle('selected', c === 'book');
     document.getElementById('catLabelStage').classList.toggle('selected', c === 'stage');
+    document.getElementById('catLabelMoviepop').classList.toggle('selected', c === 'moviepop');
 
     const titleLabel = document.getElementById('labelItemTitle');
     const dateLabel = document.getElementById('labelItemDate');
@@ -1801,6 +1839,10 @@
       priorityWrap.style.display = 'none';
       isNewMovieTargetActive = false;
       updateTargetToggleUI();
+    } else if (c === 'moviepop') {
+      titleLabel.textContent = '영화 제목 (무비팝)';
+      dateLabel.textContent = '개봉일 / 보관일';
+      priorityWrap.style.display = 'flex';
     } else {
       titleLabel.textContent = '영화 제목';
       dateLabel.textContent = '개봉일';
@@ -2020,6 +2062,7 @@
     document.getElementById('viewTimeline').style.display = viewName === 'timeline' ? 'block' : 'none';
     document.getElementById('viewBook').style.display = viewName === 'book' ? 'block' : 'none';
     document.getElementById('viewStage').style.display = viewName === 'stage' ? 'block' : 'none';
+    document.getElementById('viewMoviepop').style.display = viewName === 'moviepop' ? 'block' : 'none';
     document.getElementById('viewMovieDetail').style.display = viewName === 'detail' ? 'block' : 'none';
     document.getElementById('viewNewMovie').style.display = viewName === 'new' ? 'block' : 'none';
 
@@ -2028,6 +2071,7 @@
     document.getElementById('navBtnRelease').classList.toggle('active', viewName === 'timeline');
     document.getElementById('topBtnBook').classList.toggle('active', viewName === 'book');
     document.getElementById('topBtnStage').classList.toggle('active', viewName === 'stage');
+    document.getElementById('topBtnMoviepop').classList.toggle('active', viewName === 'moviepop');
 
     if (viewName === 'archive') {
       archivePageSize = 10;
@@ -2045,6 +2089,10 @@
     if (viewName === 'stage') {
       stageDisplayLimit = 10;
       renderCategoryListView('stage');
+    }
+    if (viewName === 'moviepop') {
+      moviepopDisplayLimit = 10;
+      renderCategoryListView('moviepop');
     }
     if (viewName === 'todo') {
       document.getElementById('mainSearchInput').value = '';
@@ -2085,6 +2133,9 @@
           }
           if (document.getElementById('viewStage').style.display === 'block') {
             renderCategoryListView('stage');
+          }
+          if (document.getElementById('viewMoviepop').style.display === 'block') {
+            renderCategoryListView('moviepop');
           }
           if (currentMovie) updateMovieTargetButtonUI();
         }
@@ -2740,14 +2791,14 @@
     }
 
     const dateText = movie["개봉일"] ? movie["개봉일"].substring(0, 10) : "미정";
-    const datePrefix = cat === 'movie' ? '개봉일' : '날짜';
+    const datePrefix = isMovieLikeCategory(cat) ? '개봉일' : '날짜';
     document.getElementById('detailDateLabel').innerHTML = `${datePrefix}: <strong id="detailReleaseDateText">${escapeHtml(dateText)}</strong>`;
 
     const calJumpBtn = document.getElementById('detailCalendarJumpBtn');
     const targetBtn = document.getElementById('btnMovieTargetToggle');
-    if (cat === 'movie') {
+    if (isMovieLikeCategory(cat)) {
       calJumpBtn.style.display = 'inline-flex';
-      calJumpBtn.onclick = () => switchView('timeline');
+      calJumpBtn.onclick = () => switchView(cat === 'moviepop' ? 'moviepop' : 'timeline');
       targetBtn.style.display = 'inline-flex';
     } else {
       calJumpBtn.style.display = 'inline-flex';
@@ -2778,7 +2829,7 @@
   function updateMovieTargetButtonUI() {
     const btn = document.getElementById('btnMovieTargetToggle');
     if (!currentMovie || !btn) return;
-    if (getMovieCategory(currentMovie) !== 'movie') {
+    if (!isMovieLikeCategory(getMovieCategory(currentMovie))) {
       btn.style.display = 'none';
       return;
     }
@@ -2794,7 +2845,7 @@
   }
 
   function handleToggleMoviePriority() {
-    if (!currentMovie || getMovieCategory(currentMovie) !== 'movie') return;
+    if (!currentMovie || !isMovieLikeCategory(getMovieCategory(currentMovie))) return;
     const title = currentMovie["영화제목"];
     const mId = getItemId(currentMovie);
 
@@ -2863,7 +2914,7 @@
       dynContainer.appendChild(createDynamicRow('', '', ''));
     }
 
-    isNewMovieTargetActive = (cat === 'movie') && isMovieInActiveTasks(currentMovie["영화제목"], editModeOriginalId);
+    isNewMovieTargetActive = isMovieLikeCategory(cat) && isMovieInActiveTasks(currentMovie["영화제목"], editModeOriginalId);
     updateTargetToggleUI();
   }
 
@@ -3030,7 +3081,7 @@
   }
 
   function toggleNewMovieTarget() {
-    if (getSelectedFormCategory() !== 'movie') return;
+    if (!isMovieLikeCategory(getSelectedFormCategory())) return;
     isNewMovieTargetActive = !isNewMovieTargetActive;
     updateTargetToggleUI();
   }
@@ -3060,7 +3111,7 @@
     const isTitleChanged = !!(prevTitle && prevTitle !== title);
 
     const category = getSelectedFormCategory();
-    const addToPriority = (category === 'movie') ? isNewMovieTargetActive : false;
+    const addToPriority = isMovieLikeCategory(category) ? isNewMovieTargetActive : false;
 
     const originalTitle = document.getElementById('newOriginalTitle').value.trim();
     const releaseDate = document.getElementById('newReleaseDate').value;
@@ -3590,7 +3641,7 @@
     });
   }
 
-  /* ================== 영화 개봉일 타임라인 (영화 전용) ================== */
+  /* ================== 영화 개봉일 타임라인 (영화 + 무비팝 포함) ================== */
   function renderFullTimeline() {
     const pastContainer = document.getElementById('timelinePastContainer');
     const futureContainer = document.getElementById('timelineFutureContainer');
@@ -3600,7 +3651,7 @@
     pastContainer.innerHTML = '';
     futureContainer.innerHTML = '';
 
-    const moviesOnly = (allMovies || []).filter(m => getMovieCategory(m) === 'movie');
+    const moviesOnly = (allMovies || []).filter(m => isMovieLikeCategory(getMovieCategory(m)));
 
     if (moviesOnly.length === 0) {
       pastContainer.innerHTML = '<div style="text-align:center; padding:20px; color:#94a3b8;">개봉일 정보가 없습니다.</div>';
@@ -3636,11 +3687,13 @@
     const visibleFuture = futureList.slice(0, timelineFutureCount);
 
     visiblePast.forEach(m => {
-      pastContainer.appendChild(createTimelineRowElement(m, '🎬'));
+      const icon = getMovieCategory(m) === 'moviepop' ? '💿' : '🎬';
+      pastContainer.appendChild(createTimelineRowElement(m, icon));
     });
 
     visibleFuture.forEach(m => {
-      futureContainer.appendChild(createTimelineRowElement(m, '🎬'));
+      const icon = getMovieCategory(m) === 'moviepop' ? '💿' : '🎬';
+      futureContainer.appendChild(createTimelineRowElement(m, icon));
     });
 
     prevBtn.style.display = pastList.length > timelinePastCount ? 'block' : 'none';
@@ -3675,15 +3728,32 @@
     renderFullTimeline();
   }
 
-  /* ================== [책] / [공연] 최신순 10개 + 더보기 뷰 ================== */
+  /* ================== [책] / [공연] / [무비팝] 최신순 10개 + 더보기 뷰 ================== */
   function renderCategoryListView(category) {
     const c = normalizeCategory(category);
-    const isBook = c === 'book';
-    const container = document.getElementById(isBook ? 'bookListContainer' : 'stageListContainer');
-    const countSpan = document.getElementById(isBook ? 'bookTotalCount' : 'stageTotalCount');
-    const loadMoreBtn = document.getElementById(isBook ? 'btnBookLoadMore' : 'btnStageLoadMore');
-    const limit = isBook ? bookDisplayLimit : stageDisplayLimit;
-    const prefixIcon = isBook ? '📚' : '🎭';
+    let containerId = 'bookListContainer';
+    let countId = 'bookTotalCount';
+    let loadMoreId = 'btnBookLoadMore';
+    let limit = bookDisplayLimit;
+    let prefixIcon = '📚';
+
+    if (c === 'stage') {
+      containerId = 'stageListContainer';
+      countId = 'stageTotalCount';
+      loadMoreId = 'btnStageLoadMore';
+      limit = stageDisplayLimit;
+      prefixIcon = '🎭';
+    } else if (c === 'moviepop') {
+      containerId = 'moviepopListContainer';
+      countId = 'moviepopTotalCount';
+      loadMoreId = 'btnMoviepopLoadMore';
+      limit = moviepopDisplayLimit;
+      prefixIcon = '💿';
+    }
+
+    const container = document.getElementById(containerId);
+    const countSpan = document.getElementById(countId);
+    const loadMoreBtn = document.getElementById(loadMoreId);
 
     container.innerHTML = '';
 
@@ -3720,12 +3790,16 @@
   }
 
   function loadMoreCategory(category) {
-    if (normalizeCategory(category) === 'book') {
+    const c = normalizeCategory(category);
+    if (c === 'book') {
       bookDisplayLimit += 10;
       renderCategoryListView('book');
-    } else {
+    } else if (c === 'stage') {
       stageDisplayLimit += 10;
       renderCategoryListView('stage');
+    } else if (c === 'moviepop') {
+      moviepopDisplayLimit += 10;
+      renderCategoryListView('moviepop');
     }
   }
 
