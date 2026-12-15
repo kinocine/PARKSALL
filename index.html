@@ -259,6 +259,8 @@
     .badge-icon:hover { transform: scale(1.08); }
     .badge-g { background: #fee2e2; border-color: #fecaca; color: #dc2626; }
     .badge-r { background: #ffedd5; border-color: #fed7aa; color: #ea580c; }
+    .badge-r2 { background: #fef3c7; border-color: #fde68a; color: #d97706; }
+    .badge-lb { background: #ecfdf5; border-color: #a7f3d0; color: #059669; }
     .badge-w { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
     .badge-n { background: #dcfce7; border-color: #bbf7d0; color: #16a34a; }
     .badge-k { background: #e0e7ff; border-color: #c7d2fe; color: #4338ca; }
@@ -1052,6 +1054,105 @@
       color: var(--primary);
     }
 
+    /* 최하단 핫키 바 */
+    .hotkey-footer-bar {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .hotkey-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hotkey-btn-list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn-hotkey-link {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+      cursor: pointer;
+    }
+    .btn-hotkey-link:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+    .btn-hotkey-edit-toggle {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-left: auto;
+    }
+    .btn-hotkey-edit-toggle:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .hotkey-editor-drawer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: none;
+    }
+    .hotkey-edit-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+    .hotkey-edit-row input.hk-label {
+      width: 34%;
+      min-width: 90px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      outline: none;
+    }
+    .hotkey-edit-row input.hk-url {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      outline: none;
+    }
+    .hotkey-edit-row input:focus {
+      border-color: var(--primary);
+    }
+    .hotkey-editor-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
     .bottom-loading-bar {
       position: fixed;
       bottom: 16px;
@@ -1447,7 +1548,7 @@
       </div>
 
       <div style="margin: 14px 0 8px 0; font-size: 13px; font-weight: 700; color: var(--text);">
-        🔗 기본 사이트 링크 [G][R][W][N][K][E][B][P][A][C][D][H][I][Z] [✨][✨][✨][노트북]
+        🔗 기본 사이트 링크 [G][R][R][LB][W][N][K][E][B][P][A][C][D][H][I][Z] [✨][✨][✨][노트북]
       </div>
 
       <div class="icon-input-group">
@@ -1455,8 +1556,16 @@
         <input type="url" id="newGoogleUrl" placeholder="구글 (Google) 정보 URL">
       </div>
       <div class="icon-input-group">
-        <span class="input-icon-label" style="color:#ea580c;" title="리뷰">R</span>
-        <input type="url" id="newGoogleReviewUrl" placeholder="리뷰 (Google Review) URL">
+        <span class="input-icon-label" style="color:#ea580c;" title="리뷰 1">R</span>
+        <input type="url" id="newGoogleReviewUrl" placeholder="리뷰 1 (Google Review) URL">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#d97706;" title="리뷰 2">R</span>
+        <input type="url" id="newReviewUrl2" placeholder="리뷰 2 (Rotten Tomatoes / 추가 리뷰) URL">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label" style="color:#059669;" title="레터박스">LB</span>
+        <input type="url" id="newLetterboxdUrl" placeholder="레터박스 (Letterboxd) URL">
       </div>
       <div class="icon-input-group">
         <span class="input-icon-label" style="color:#334155;" title="위키">W</span>
@@ -1543,6 +1652,28 @@
     </div>
   </footer>
 
+  <!-- 최하단 핫키 바 -->
+  <section class="hotkey-footer-bar">
+    <div class="hotkey-bar-top">
+      <div id="hotkeyButtonList" class="hotkey-btn-list"></div>
+      <button type="button" class="btn-hotkey-edit-toggle" id="btnToggleHotkeyEditor" onclick="toggleHotkeyEditor()">⚙️ 편집</button>
+    </div>
+
+    <div id="hotkeyEditorDrawer" class="hotkey-editor-drawer">
+      <div style="font-size:11.5px; font-weight:700; color:var(--subtext); margin-bottom:8px;">
+        ⚡ 하단 핫키 추가 / 수정 (브라우저 자동 저장)
+      </div>
+      <div id="hotkeyEditorRows"></div>
+      <div class="hotkey-editor-actions">
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-mini-tool" onclick="addHotkeyEditRow()">+ 핫키 추가</button>
+          <button type="button" class="btn-mini-tool" onclick="resetHotkeysToDefault()">기본값 복원</button>
+        </div>
+        <button type="button" class="btn-backup-action" style="background:var(--primary); color:#fff; border-color:var(--primary);" onclick="saveHotkeysFromEditor()">저장</button>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <!-- 북마클릿 코드 복사 모달 -->
@@ -1571,6 +1702,13 @@
   const GAS_URL = "https://script.google.com/macros/s/AKfycbwVj6SI7eiczTYXYjc0BKY4PZ6oKaOc1XrbSdwzSrz-DgDjOZ6QnB4kw_ryp6xz7UGq/exec";
   const LOCAL_ITEMS_KEY = "parksall_local_catalog_v1";
   const LOCAL_REVIEWS_KEY = "parksall_local_reviews_v1";
+  const LOCAL_HOTKEYS_KEY = "parksall_hotkeys_v1";
+
+  const DEFAULT_HOTKEYS = [
+    { label: "키노시네", url: "https://www.kinocine.com/" },
+    { label: "서브스택", url: "https://kinocine.substack.com/" },
+    { label: "제미나이노트북", url: "https://notebooklm.google.com/" }
+  ];
 
   const YT_BOOKMARKLET_CODE = "javascript:(function(){const items=document.querySelectorAll('ytd-video-renderer');const urls=[];items.forEach(item=>{const timeEl=item.querySelector('ytd-thumbnail-overlay-time-status-renderer span, badge-shape .badge-shape-wiz__text');const linkEl=item.querySelector('a#video-title');if(timeEl&&linkEl){const parts=timeEl.innerText.trim().split(':').map(Number);let sec=0;if(parts.length===3)sec=parts[0]*3600+parts[1]*60+parts[2];else if(parts.length===2)sec=parts[0]*60+parts[1];if(sec>=420){const url=new URL(linkEl.href,location.origin);urls.push('https://www.youtube.com/watch?v='+url.searchParams.get('v'));}}});const unique=[...new Set(urls)];if(!unique.length){alert('7분 이상 동영상을 찾지 못했습니다. 스크롤을 조금 내려 영상을 불러온 뒤 다시 눌러주세요.');return;}navigator.clipboard.writeText(unique.join('\\n')).then(()=>alert('🎬 7분 이상 유튜브 URL '+unique.length+'개가 복사되었습니다!\\n\\n'+unique.join('\\n')));})();";
 
@@ -1601,6 +1739,7 @@
   let editModeOriginalTitle = null;
   let editModeOriginalId = null;
   let isQuickDrawerOpen = false;
+  let isHotkeyEditorOpen = false;
 
   let archivePageSize = 10;
   let timelinePastCount = 5;
@@ -1611,9 +1750,147 @@
 
   window.onload = function() {
     document.getElementById('bookmarkletCodeArea').value = YT_BOOKMARKLET_CODE;
+    renderHotkeyBar();
     hydrateLocalCatalogFallback();
     loadInitialData();
   };
+
+  /* ================== 하단 핫키 관리 ================== */
+  function getHotkeys() {
+    try {
+      const raw = localStorage.getItem(LOCAL_HOTKEYS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    return DEFAULT_HOTKEYS.map(item => Object.assign({}, item));
+  }
+
+  function saveHotkeys(list) {
+    try {
+      localStorage.setItem(LOCAL_HOTKEYS_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function renderHotkeyBar() {
+    const container = document.getElementById('hotkeyButtonList');
+    if (!container) return;
+    const list = getHotkeys();
+    container.innerHTML = '';
+
+    list.forEach(item => {
+      const label = String(item.label || '').trim();
+      const safeUrl = sanitizeUrl(item.url);
+      if (!label || !safeUrl) return;
+
+      const a = document.createElement('a');
+      a.className = 'btn-hotkey-link';
+      a.href = safeUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = `[${label}]`;
+      a.title = item.url;
+      container.appendChild(a);
+    });
+  }
+
+  function toggleHotkeyEditor(forceState) {
+    const drawer = document.getElementById('hotkeyEditorDrawer');
+    const btn = document.getElementById('btnToggleHotkeyEditor');
+    if (!drawer || !btn) return;
+    isHotkeyEditorOpen = typeof forceState === 'boolean' ? forceState : !isHotkeyEditorOpen;
+    drawer.style.display = isHotkeyEditorOpen ? 'block' : 'none';
+    btn.textContent = isHotkeyEditorOpen ? '⚙️ 닫기' : '⚙️ 편집';
+    if (isHotkeyEditorOpen) {
+      renderHotkeyEditorRows();
+    }
+  }
+
+  function createHotkeyEditRow(label = '', url = '') {
+    const row = document.createElement('div');
+    row.className = 'hotkey-edit-row';
+    row.innerHTML = `
+      <input type="text" class="hk-label" placeholder="버튼 이름" value="${escapeHtml(label)}">
+      <input type="url" class="hk-url" placeholder="https://..." value="${escapeHtml(url)}">
+      <button type="button" class="btn-circle-action btn-circle-move" onclick="moveHotkeyRowUp(this)" title="위로">▲</button>
+      <button type="button" class="btn-circle-action btn-circle-move" onclick="moveHotkeyRowDown(this)" title="아래로">▼</button>
+      <button type="button" class="btn-circle-action btn-circle-del" onclick="removeHotkeyEditRow(this)" title="삭제">×</button>
+    `;
+    return row;
+  }
+
+  function renderHotkeyEditorRows() {
+    const rowsContainer = document.getElementById('hotkeyEditorRows');
+    if (!rowsContainer) return;
+    rowsContainer.innerHTML = '';
+    const list = getHotkeys();
+    list.forEach(item => {
+      rowsContainer.appendChild(createHotkeyEditRow(item.label, item.url));
+    });
+  }
+
+  function addHotkeyEditRow() {
+    const rowsContainer = document.getElementById('hotkeyEditorRows');
+    if (!rowsContainer) return;
+    rowsContainer.appendChild(createHotkeyEditRow('', ''));
+  }
+
+  function moveHotkeyRowUp(btn) {
+    const row = btn.closest('.hotkey-edit-row');
+    const prev = row.previousElementSibling;
+    if (prev) row.parentNode.insertBefore(row, prev);
+  }
+
+  function moveHotkeyRowDown(btn) {
+    const row = btn.closest('.hotkey-edit-row');
+    const next = row.nextElementSibling;
+    if (next) row.parentNode.insertBefore(next, row);
+  }
+
+  function removeHotkeyEditRow(btn) {
+    const rowsContainer = document.getElementById('hotkeyEditorRows');
+    const row = btn.closest('.hotkey-edit-row');
+    if (rowsContainer.querySelectorAll('.hotkey-edit-row').length <= 1) {
+      row.querySelector('.hk-label').value = '';
+      row.querySelector('.hk-url').value = '';
+    } else {
+      row.remove();
+    }
+  }
+
+  function saveHotkeysFromEditor() {
+    const rows = document.querySelectorAll('#hotkeyEditorRows .hotkey-edit-row');
+    const nextList = [];
+    rows.forEach(r => {
+      const label = r.querySelector('.hk-label').value.trim();
+      let url = r.querySelector('.hk-url').value.trim();
+      if (url && !/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+      }
+      if (label && /^https?:\/\//i.test(url)) {
+        nextList.push({ label, url });
+      }
+    });
+
+    if (nextList.length === 0) {
+      alert("최소 1개 이상의 유효한 버튼 이름과 URL을 입력해 주세요.");
+      return;
+    }
+
+    saveHotkeys(nextList);
+    renderHotkeyBar();
+    toggleHotkeyEditor(false);
+    showToast("⚡ 하단 핫키가 저장되었습니다.");
+  }
+
+  function resetHotkeysToDefault() {
+    if (!confirm("하단 핫키를 기본값([키노시네][서브스택][제미나이노트북])으로 복원하시겠습니까?")) return;
+    saveHotkeys(DEFAULT_HOTKEYS);
+    renderHotkeyBar();
+    renderHotkeyEditorRows();
+    showToast("⚡ 기본 핫키로 복원되었습니다.");
+  }
 
   /* ================== ID & 키 헬퍼 ================== */
   function getItemId(item) {
@@ -1653,6 +1930,7 @@
       exportedAt: new Date().toISOString(),
       allMovies: allMovies,
       tasks: tasks,
+      hotkeys: getHotkeys(),
       localCatalogMap: getLocalCatalogMap(),
       localReviewsMap: getLocalReviewsMap(),
       localExtra: localExtra
@@ -1702,6 +1980,11 @@
 
         if (!confirm("선택한 JSON 백업 파일로 현재 화면 및 로컬 보관 데이터를 복구하시겠습니까?")) {
           return;
+        }
+
+        if (Array.isArray(parsed.hotkeys) && parsed.hotkeys.length > 0) {
+          saveHotkeys(parsed.hotkeys);
+          renderHotkeyBar();
         }
 
         if (parsed.localCatalogMap && typeof parsed.localCatalogMap === 'object') {
@@ -2256,12 +2539,14 @@
     return '';
   }
 
-  /* 표출 순서: [G][R][W][N][K][E][B][P][A][C][D][H][I][Z] [✨][✨][✨][노트북] */
+  /* 표출 순서: [G][R][R][LB][W][N][K][E][B][P][A][C][D][H][I][Z] [✨][✨][✨][노트북] */
   function getPlatformBadgesHTML(movie, size = 'default') {
     if (!movie) return '';
     const badges = [
       { key: "URL1", icon: "G", title: "구글 (Google)", class: "badge-g", defaultUrl: `https://www.google.com/search?q=${encodeURIComponent(movie["영화제목"])}`, alwaysShow: true },
-      { key: "URL2", icon: "R", title: "리뷰 (Google Review)", class: "badge-r", defaultUrl: `https://www.google.com/search?q=${encodeURIComponent(movie["영화제목"] + " 리뷰")}`, alwaysShow: true },
+      { key: "URL2", icon: "R", title: "리뷰 1 (Google Review)", class: "badge-r", defaultUrl: `https://www.google.com/search?q=${encodeURIComponent(movie["영화제목"] + " 리뷰")}`, alwaysShow: true },
+      { key: "URL19", icon: "R", title: "리뷰 2 (Rotten Tomatoes / 추가 리뷰)", class: "badge-r2", defaultUrl: movie["URL19"], alwaysShow: false },
+      { key: "URL20", icon: "LB", title: "레터박스 (Letterboxd)", class: "badge-lb", defaultUrl: movie["URL20"], alwaysShow: false },
       { key: "URL3", icon: "W", title: "위키 (Wikipedia)", class: "badge-w", defaultUrl: movie["URL3"], alwaysShow: false },
       { key: "URL4", icon: "N", title: "나무위키 (Namuwiki)", class: "badge-n", defaultUrl: movie["URL4"], alwaysShow: false },
       { key: "URL5", icon: "K", title: "키노시네 (Kinocine)", class: "badge-k", defaultUrl: movie["URL5"], alwaysShow: false },
@@ -2509,7 +2794,7 @@
     if (!currentMovie) return { webUrls: [], ytUrls: [], allUrls: [] };
     const rawList = [];
 
-    for (let i = 1; i <= 18; i++) {
+    for (let i = 1; i <= 20; i++) {
       const u = (currentMovie[`URL${i}`] || '').trim();
       if (!u) continue;
       const checked = normalizeAndFilterMediaUrl(u);
@@ -2680,1145 +2965,4 @@
       localStorage.removeItem(key);
       document.getElementById('rawPasteStatusText').innerText = "로컬 자동저장";
       updateRawPasteCounter();
-      return;
-    }
-
-    let saved = false;
-    for (let attempt = 0; attempt < 5; attempt++) {
-      try {
-        localStorage.setItem(key, val);
-        saved = true;
-        break;
-      } catch (e) {
-        if (!pruneOldStorageEntries(key)) break;
-      }
-    }
-
-    document.getElementById('rawPasteStatusText').innerText = saved
-      ? "로컬 임시저장 완료"
-      : "용량 초과로 임시저장 생략";
-    updateRawPasteCounter();
-  }
-
-  function updateRawPasteCounter() {
-    const area = document.getElementById('movieRawPasteArea');
-    const countEl = document.getElementById('rawPasteCharCount');
-    if (area && countEl) {
-      countEl.innerText = `${area.value.length.toLocaleString()}자`;
-    }
-  }
-
-  function cleanRawPasteText() {
-    const area = document.getElementById('movieRawPasteArea');
-    if (!area || !area.value.trim()) {
-      showToast("정리할 텍스트가 없습니다.");
-      return;
-    }
-
-    const noisePatterns = [
-      /^Follow .* on Google$/i,
-      /^Related Stories$/i,
-      /^Comments \d+$/i,
-      /^\d+\s*MIN READ$/i,
-      /^Just so you know, we may receive a commission/i,
-      /^Advertisement$/i,
-      /^Share this article$/i
-    ];
-
-    const cleanedLines = area.value
-      .split(/\r?\n/)
-      .map(line => line.trim())
-      .filter(line => {
-        if (!line) return true;
-        return !noisePatterns.some(rx => rx.test(line));
-      });
-
-    area.value = cleanedLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
-    saveRawPasteToLocal();
-    showToast("🧹 불필요한 빈 줄과 광고 문구를 정리했습니다.");
-  }
-
-  function clearRawPasteText() {
-    const area = document.getElementById('movieRawPasteArea');
-    if (!area || !area.value) return;
-    if (confirm("붙여넣은 추가 본문을 모두 비우시겠습니까?")) {
-      area.value = '';
-      saveRawPasteToLocal();
-      showToast("텍스트창을 비웠습니다.");
-    }
-  }
-
-  function fallbackCopyText(text, count, customMsg) {
-    const textArea = document.createElement("textarea");
-    textArea.value = text;
-    textArea.style.position = "fixed";
-    textArea.style.left = "-9999px";
-    document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
-    try {
-      document.execCommand('copy');
-      showToast(customMsg || `📋 URL ${count}개가 클립보드에 복사되었습니다.`);
-    } catch (err) {
-      alert("복사에 실패했습니다: " + err);
-    }
-    document.body.removeChild(textArea);
-  }
-
-  function showMovieDetail(movie, reviews) {
-    const cat = getMovieCategory(movie);
-    movie["구분"] = cat;
-    currentMovie = movie;
-    currentReviews = reviews || [];
-    reviewDisplayLimit = 10;
-    toggleQuickDrawer(false);
-    switchView('detail');
-
-    const catBadge = document.getElementById('detailCategoryBadge');
-    catBadge.className = getCategoryBadgeClass(cat);
-    catBadge.textContent = getCategoryLabel(cat);
-
-    document.getElementById('detailMovieTitle').innerText = movie["영화제목"];
-
-    const origEl = document.getElementById('detailMovieOriginalTitle');
-    const origText = (movie["원제"] || '').trim();
-    if (origText) {
-      origEl.innerText = origText;
-      origEl.style.display = 'block';
-    } else {
-      origEl.innerText = '';
-      origEl.style.display = 'none';
-    }
-
-    const dateText = movie["개봉일"] ? movie["개봉일"].substring(0, 10) : "미정";
-    const datePrefix = isMovieLikeCategory(cat) ? '개봉일' : '날짜';
-    document.getElementById('detailDateLabel').innerHTML = `${datePrefix}: <strong id="detailReleaseDateText">${escapeHtml(dateText)}</strong>`;
-
-    const calJumpBtn = document.getElementById('detailCalendarJumpBtn');
-    const targetBtn = document.getElementById('btnMovieTargetToggle');
-    if (isMovieLikeCategory(cat)) {
-      calJumpBtn.style.display = 'inline-flex';
-      calJumpBtn.onclick = () => switchView(cat === 'moviepop' ? 'moviepop' : 'timeline');
-      targetBtn.style.display = 'inline-flex';
-    } else {
-      calJumpBtn.style.display = 'inline-flex';
-      calJumpBtn.onclick = () => switchView(cat);
-      targetBtn.style.display = 'none';
-    }
-
-    const badgeContainer = document.getElementById('platformBadgesArea');
-    badgeContainer.innerHTML = getPlatformBadgesHTML(movie);
-
-    updateMovieTargetButtonUI();
-    loadBlockedUrlsFromLocal(movie);
-    loadYoutubePasteFromLocal(movie);
-    loadRawPasteFromLocal(movie);
-    renderMovieReviewsList();
-  }
-
-  function isMovieInActiveTasks(title, movieId = '') {
-    const cleanId = String(movieId || '').trim();
-    const cleanTitle = String(title || '').trim();
-    return tasks.some(t => {
-      if (t.status !== 'active') return false;
-      if (cleanId && t.movieId && String(t.movieId).trim() === cleanId) return true;
-      return String(t.text || '').trim() === cleanTitle;
-    });
-  }
-
-  function updateMovieTargetButtonUI() {
-    const btn = document.getElementById('btnMovieTargetToggle');
-    if (!currentMovie || !btn) return;
-    if (!isMovieLikeCategory(getMovieCategory(currentMovie))) {
-      btn.style.display = 'none';
-      return;
-    }
-    btn.style.display = 'inline-flex';
-
-    if (isMovieInActiveTasks(currentMovie["영화제목"], getItemId(currentMovie))) {
-      btn.classList.add('active-target');
-      btn.title = "현재 순서에 포함됨 (클릭 시 순서에서 제거)";
-    } else {
-      btn.classList.remove('active-target');
-      btn.title = "순서(스피너)에 추가";
-    }
-  }
-
-  function handleToggleMoviePriority() {
-    if (!currentMovie || !isMovieLikeCategory(getMovieCategory(currentMovie))) return;
-    const title = currentMovie["영화제목"];
-    const mId = getItemId(currentMovie);
-
-    if (isMovieInActiveTasks(title, mId)) {
-      tasks = tasks.filter(t => {
-        if (t.status !== 'active') return true;
-        if (mId && t.movieId && String(t.movieId).trim() === mId) return false;
-        return String(t.text || '').trim() !== String(title || '').trim();
-      });
-      renderTodoBoard();
-      syncTodoServer();
-      updateMovieTargetButtonUI();
-    } else {
-      addTaskItem(title, mId);
-      updateMovieTargetButtonUI();
-    }
-  }
-
-  function openEditMovieView() {
-    if (!currentMovie) return;
-    editModeOriginalTitle = currentMovie["영화제목"];
-    editModeOriginalId = getItemId(currentMovie) || generateItemId();
-    const cat = getMovieCategory(currentMovie);
-
-    switchView('new');
-    setFormCategory(cat);
-    document.getElementById('formViewTitle').innerText = `✏️ ${getCategoryLabel(cat)} 정보 수정`;
-    document.getElementById('btnSubmitMovieForm').innerText = "수정 내용 저장";
-
-    const titleInput = document.getElementById('newTitle');
-    titleInput.value = currentMovie["영화제목"] || '';
-    titleInput.focus();
-
-    document.getElementById('newOriginalTitle').value = currentMovie["원제"] || '';
-    document.getElementById('newReleaseDate').value = currentMovie["개봉일"] ? currentMovie["개봉일"].substring(0, 10) : '';
-
-    document.getElementById('newGoogleUrl').value = currentMovie["URL1"] || '';
-    document.getElementById('newGoogleReviewUrl').value = currentMovie["URL2"] || '';
-    document.getElementById('newWikiUrl').value = currentMovie["URL3"] || '';
-    document.getElementById('newNamuUrl').value = currentMovie["URL4"] || '';
-    document.getElementById('newKinoUrl').value = currentMovie["URL5"] || '';
-    document.getElementById('newEigaUrl').value = currentMovie["URL6"] || '';
-    document.getElementById('newBaiduUrl').value = currentMovie["URL7"] || '';
-    document.getElementById('newPressUrl').value = currentMovie["URL8"] || '';
-    document.getElementById('newUrlA').value = currentMovie["URL10"] || '';
-    document.getElementById('newUrlC').value = currentMovie["URL11"] || '';
-    document.getElementById('newUrlD').value = currentMovie["URL12"] || '';
-    document.getElementById('newUrlH').value = currentMovie["URL13"] || '';
-    document.getElementById('newUrlI').value = currentMovie["URL14"] || '';
-    document.getElementById('newUrlZ').value = currentMovie["URL15"] || '';
-    document.getElementById('newGeminiUrl').value = currentMovie["URL9"] || '';
-    document.getElementById('newGeminiUrl2').value = currentMovie["URL16"] || '';
-    document.getElementById('newGeminiUrl3').value = currentMovie["URL17"] || '';
-    document.getElementById('newNotebookUrl').value = currentMovie["URL18"] || '';
-
-    const dynContainer = document.getElementById('dynamicReviewsContainer');
-    dynContainer.innerHTML = '';
-    if (currentReviews && currentReviews.length > 0) {
-      currentReviews.forEach((r) => {
-        const m = extractReviewMedia(r);
-        const t = extractReviewTitle(r);
-        const u = extractReviewUrl(r);
-        dynContainer.appendChild(createDynamicRow(m, t, u));
-      });
-    } else {
-      dynContainer.appendChild(createDynamicRow('', '', ''));
-    }
-
-    isNewMovieTargetActive = isMovieLikeCategory(cat) && isMovieInActiveTasks(currentMovie["영화제목"], editModeOriginalId);
-    updateTargetToggleUI();
-  }
-
-  function handleDeleteMovie() {
-    if (!currentMovie) return;
-    const title = currentMovie["영화제목"];
-    const mId = getItemId(currentMovie);
-    const cat = getMovieCategory(currentMovie);
-
-    const confirmDelete = confirm(`⚠️ [삭제 확인]\n\n'${title}' 항목을 정말 삭제하시겠습니까?\n등록된 리뷰 링크도 함께 삭제됩니다.`);
-    if (!confirmDelete) return;
-
-    removeItemFromLocalCatalog(mId || title);
-    removeItemFromLocalCatalog(title);
-    if (mId) removeReviewsFromLocalCatalog(mId);
-    removeReviewsFromLocalCatalog(title);
-
-    allMovies = allMovies.filter(m => {
-      if (mId && getItemId(m) === mId) return false;
-      return String(m["영화제목"] || '').trim() !== String(title || '').trim();
-    });
-
-    tasks = tasks.filter(t => {
-      if (mId && t.movieId && String(t.movieId).trim() === mId) return false;
-      return String(t.text || '').trim() !== String(title || '').trim();
-    });
-
-    if (mId) {
-      localStorage.removeItem(getYtStorageKey(mId));
-      localStorage.removeItem(getRawStorageKey(mId));
-      localStorage.removeItem(getBlockedStorageKey(mId));
-    }
-    localStorage.removeItem(getYtStorageKey(title));
-    localStorage.removeItem(getRawStorageKey(title));
-    localStorage.removeItem(getBlockedStorageKey(title));
-    renderTodoBoard();
-
-    showLoading(true, "정보를 삭제하고 있습니다...");
-    fetch(GAS_URL, {
-      method: "POST",
-      body: JSON.stringify({
-        action: "deleteMovie",
-        token: getApiPin(),
-        movieId: mId,
-        title: title
-      })
-    })
-    .then(res => res.json())
-    .then(res => {
-      showLoading(false);
-      if (res.status === "unauthorized") {
-        showToast("⚠️ 보안 PIN이 일치하지 않아 서버 삭제가 거부되었습니다.");
-        return;
-      }
-      alert(`'${title}' 항목이 삭제되었습니다.`);
-      switchView(cat === 'movie' ? 'todo' : cat);
-    })
-    .catch(err => {
-      showLoading(false);
-      alert("서버 삭제 중 오류가 발생했습니다: " + err);
-      switchView(cat === 'movie' ? 'todo' : cat);
-    });
-  }
-
-  function openNewMovieView(prefillTitle, defaultCategory = 'movie') {
-    editModeOriginalTitle = null;
-    editModeOriginalId = null;
-    const cat = normalizeCategory(defaultCategory);
-    switchView('new');
-    setFormCategory(cat);
-
-    document.getElementById('formViewTitle').innerText = `🎬 새 ${getCategoryLabel(cat)} 정보 입력`;
-    document.getElementById('btnSubmitMovieForm').innerText = "등록 완료";
-
-    document.getElementById('newTitle').value = prefillTitle || '';
-    document.getElementById('newOriginalTitle').value = '';
-    document.getElementById('newReleaseDate').value = '';
-    document.getElementById('newGoogleUrl').value = '';
-    document.getElementById('newGoogleReviewUrl').value = '';
-    document.getElementById('newWikiUrl').value = '';
-    document.getElementById('newNamuUrl').value = '';
-    document.getElementById('newKinoUrl').value = '';
-    document.getElementById('newEigaUrl').value = '';
-    document.getElementById('newBaiduUrl').value = '';
-    document.getElementById('newPressUrl').value = '';
-    document.getElementById('newUrlA').value = '';
-    document.getElementById('newUrlC').value = '';
-    document.getElementById('newUrlD').value = '';
-    document.getElementById('newUrlH').value = '';
-    document.getElementById('newUrlI').value = '';
-    document.getElementById('newUrlZ').value = '';
-    document.getElementById('newGeminiUrl').value = '';
-    document.getElementById('newGeminiUrl2').value = '';
-    document.getElementById('newGeminiUrl3').value = '';
-    document.getElementById('newNotebookUrl').value = '';
-
-    const dynContainer = document.getElementById('dynamicReviewsContainer');
-    dynContainer.innerHTML = '';
-    dynContainer.appendChild(createDynamicRow('', '', ''));
-
-    isNewMovieTargetActive = false;
-    updateTargetToggleUI();
-  }
-
-  function createDynamicRow(mediaVal, titleVal, urlVal) {
-    const row = document.createElement('div');
-    row.className = 'review-dynamic-row';
-    row.innerHTML = `
-      <input type="text" placeholder="매체명" class="dyn-media" value="${escapeHtml(mediaVal)}">
-      <input type="text" placeholder="기사제목" class="dyn-title" value="${escapeHtml(titleVal)}">
-      <input type="url" placeholder="URL" class="dyn-url" value="${escapeHtml(urlVal)}">
-      <div class="dyn-row-btns">
-        <button type="button" class="btn-circle-action btn-circle-move" onclick="moveRowUp(this)" title="위로 이동">▲</button>
-        <button type="button" class="btn-circle-action btn-circle-move" onclick="moveRowDown(this)" title="아래로 이동">▼</button>
-        <button type="button" class="btn-circle-action btn-circle-add" onclick="insertRowAfter(this)" title="아래에 행 추가">+</button>
-        <button type="button" class="btn-circle-action btn-circle-del" onclick="confirmDeleteRow(this)" title="삭제">×</button>
-      </div>
-    `;
-    return row;
-  }
-
-  function addDynamicReviewRow() {
-    document.getElementById('dynamicReviewsContainer').appendChild(createDynamicRow('', '', ''));
-  }
-
-  function insertRowAfter(btn) {
-    const currentRow = btn.closest('.review-dynamic-row');
-    const newRow = createDynamicRow('', '', '');
-    currentRow.parentNode.insertBefore(newRow, currentRow.nextSibling);
-  }
-
-  function moveRowUp(btn) {
-    const currentRow = btn.closest('.review-dynamic-row');
-    const prevRow = currentRow.previousElementSibling;
-    if (prevRow) {
-      currentRow.parentNode.insertBefore(currentRow, prevRow);
-    }
-  }
-
-  function moveRowDown(btn) {
-    const currentRow = btn.closest('.review-dynamic-row');
-    const nextRow = currentRow.nextElementSibling;
-    if (nextRow) {
-      currentRow.parentNode.insertBefore(nextRow, currentRow);
-    }
-  }
-
-  function confirmDeleteRow(btn) {
-    const row = btn.closest('.review-dynamic-row');
-    const media = row.querySelector('.dyn-media').value.trim();
-    const title = row.querySelector('.dyn-title').value.trim();
-    const displayLabel = title || media || '이';
-
-    if (confirm(`[${displayLabel}] 리뷰 항목을 삭제하시겠습니까?`)) {
-      const container = document.getElementById('dynamicReviewsContainer');
-      if (container.querySelectorAll('.review-dynamic-row').length <= 1) {
-        row.querySelector('.dyn-media').value = '';
-        row.querySelector('.dyn-title').value = '';
-        row.querySelector('.dyn-url').value = '';
-      } else {
-        row.remove();
-      }
-    }
-  }
-
-  function toggleNewMovieTarget() {
-    if (!isMovieLikeCategory(getSelectedFormCategory())) return;
-    isNewMovieTargetActive = !isNewMovieTargetActive;
-    updateTargetToggleUI();
-  }
-
-  function updateTargetToggleUI() {
-    const icon = document.getElementById('targetToggleIcon');
-    const text = document.getElementById('targetToggleText');
-    if (isNewMovieTargetActive) {
-      icon.classList.add('active');
-      text.innerText = "순서(스피너)에 포함됨";
-      text.style.color = "var(--primary)";
-    } else {
-      icon.classList.remove('active');
-      text.innerText = "순서(스피너)에 포함 안 함";
-      text.style.color = "var(--text)";
-    }
-  }
-
-  function handleSubmitNewMovie() {
-    const titleInput = document.getElementById('newTitle');
-    const title = (titleInput ? titleInput.value : '').trim();
-    if (!title) { alert("제목을 입력해주세요."); return; }
-
-    const isEditing = !!(editModeOriginalId || editModeOriginalTitle);
-    const itemId = editModeOriginalId || generateItemId();
-    const prevTitle = editModeOriginalTitle ? String(editModeOriginalTitle).trim() : '';
-    const isTitleChanged = !!(prevTitle && prevTitle !== title);
-
-    const category = getSelectedFormCategory();
-    const addToPriority = isMovieLikeCategory(category) ? isNewMovieTargetActive : false;
-
-    const originalTitle = document.getElementById('newOriginalTitle').value.trim();
-    const releaseDate = document.getElementById('newReleaseDate').value;
-
-    const u1 = document.getElementById('newGoogleUrl').value.trim();
-    const u2 = document.getElementById('newGoogleReviewUrl').value.trim();
-    const u3 = document.getElementById('newWikiUrl').value.trim();
-    const u4 = document.getElementById('newNamuUrl').value.trim();
-    const u5 = document.getElementById('newKinoUrl').value.trim();
-    const u6 = document.getElementById('newEigaUrl').value.trim();
-    const u7 = document.getElementById('newBaiduUrl').value.trim();
-    const u8 = document.getElementById('newPressUrl').value.trim();
-    const u9 = document.getElementById('newGeminiUrl').value.trim();
-    const u10 = document.getElementById('newUrlA').value.trim();
-    const u11 = document.getElementById('newUrlC').value.trim();
-    const u12 = document.getElementById('newUrlD').value.trim();
-    const u13 = document.getElementById('newUrlH').value.trim();
-    const u14 = document.getElementById('newUrlI').value.trim();
-    const u15 = document.getElementById('newUrlZ').value.trim();
-    const u16 = document.getElementById('newGeminiUrl2').value.trim();
-    const u17 = document.getElementById('newGeminiUrl3').value.trim();
-    const u18 = document.getElementById('newNotebookUrl').value.trim();
-
-    const urls = [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18];
-
-    const rows = document.querySelectorAll('.review-dynamic-row');
-    const multiReviews = [];
-    let skippedGoogleCount = 0;
-
-    rows.forEach(r => {
-      const rawU = r.querySelector('.dyn-url').value.trim();
-      const m = r.querySelector('.dyn-media').value.trim();
-      const t = r.querySelector('.dyn-title').value.trim();
-
-      if (rawU) {
-        const checked = normalizeAndFilterMediaUrl(rawU);
-        if (!checked.valid && checked.reason === 'google_search') {
-          skippedGoogleCount++;
-          return;
-        }
-        multiReviews.push({
-          영화ID: itemId,
-          영화제목: title,
-          매체명: m,
-          기사제목: t,
-          리뷰주소: checked.valid ? checked.url : rawU,
-          media: m,
-          title: t,
-          url: checked.valid ? checked.url : rawU
-        });
-      } else if (m || t) {
-        multiReviews.push({
-          영화ID: itemId,
-          영화제목: title,
-          매체명: m,
-          기사제목: t,
-          리뷰주소: '',
-          media: m,
-          title: t,
-          url: ''
-        });
-      }
-    });
-
-    if (skippedGoogleCount > 0) {
-      showToast(`ℹ️ 구글 검색결과 URL ${skippedGoogleCount}개는 자동 제외되었습니다.`);
-    }
-
-    const existingPrevItem = findMovieData(prevTitle, itemId);
-
-    const localItemObj = Object.assign({}, existingPrevItem || {}, {
-      영화ID: itemId,
-      영화제목: title,
-      원제: originalTitle,
-      개봉일: releaseDate,
-      구분: category,
-      URL1: u1, URL2: u2, URL3: u3, URL4: u4, URL5: u5,
-      URL6: u6, URL7: u7, URL8: u8, URL9: u9, URL10: u10,
-      URL11: u11, URL12: u12, URL13: u13, URL14: u14, URL15: u15,
-      URL16: u16, URL17: u17, URL18: u18
-    });
-
-    if (isTitleChanged) {
-      removeItemFromLocalCatalog(prevTitle);
-      removeReviewsFromLocalCatalog(prevTitle);
-      migrateItemLocalExtras(prevTitle, itemId);
-    }
-
-    // 연결된 투두 항목도 영화ID 기준으로 제목 동기화
-    let todoChanged = false;
-    tasks = tasks.map(t => {
-      const matchById = itemId && t.movieId && String(t.movieId).trim() === itemId;
-      const matchByTitle = prevTitle && String(t.text || '').trim() === prevTitle;
-      if (matchById || matchByTitle) {
-        todoChanged = true;
-        return Object.assign({}, t, {
-          movieId: itemId,
-          text: title
-        });
-      }
-      return t;
-    });
-    if (todoChanged) {
-      renderTodoBoard();
-      syncTodoServer();
-    }
-
-    saveItemToLocalCatalog(localItemObj);
-    const existingIdx = allMovies.findIndex(m => (itemId && getItemId(m) === itemId) || String(m["영화제목"] || '').trim() === title || (prevTitle && String(m["영화제목"] || '').trim() === prevTitle));
-    if (existingIdx > -1) {
-      allMovies[existingIdx] = Object.assign({}, allMovies[existingIdx], localItemObj);
-    } else {
-      allMovies.push(localItemObj);
-    }
-
-    const validReviews = multiReviews.filter(r => r.url || r.title || r.media);
-    if (validReviews.length > 0) {
-      saveReviewsToLocalCatalog(itemId, validReviews);
-      saveReviewsToLocalCatalog(title, validReviews);
-    } else if (isTitleChanged) {
-      removeReviewsFromLocalCatalog(itemId);
-      removeReviewsFromLocalCatalog(title);
-    }
-
-    document.getElementById('mainSearchInput').value = title;
-    editModeOriginalTitle = title;
-    editModeOriginalId = itemId;
-
-    const payload = {
-      action: isEditing ? "updateMovieFull" : "saveMovieWithReview",
-      token: getApiPin(),
-      movieId: itemId,
-      originalTitle: prevTitle || title,
-      title: title,
-      origTitle: originalTitle,
-      releaseDate: releaseDate,
-      category: category,
-      urls: urls,
-      reviews: multiReviews,
-      addToPriority: addToPriority
-    };
-
-    showLoading(true, "정보를 업데이트 하고 있습니다...");
-    fetch(GAS_URL, {
-      method: "POST",
-      body: JSON.stringify(payload)
-    })
-    .then(res => res.json())
-    .then(res => {
-      showLoading(false);
-      if (res.status === "unauthorized") {
-        showToast("⚠️ 보안 PIN이 일치하지 않아 서버 저장은 보류되었습니다 (로컬 보관됨).");
-        showMovieDetail(localItemObj, validReviews);
-        return;
-      }
-      if (addToPriority && !isMovieInActiveTasks(title, itemId)) {
-        addTaskItem(title, itemId);
-      }
-      showMovieDetail(localItemObj, validReviews);
-      showToast(`✅ ${getCategoryLabel(category)} '${title}' 저장이 완료되었습니다.`);
-    })
-    .catch(err => {
-      showLoading(false);
-      console.error("저장 오류:", err);
-      showToast("⚠️ 서버 통신 오류로 로컬에만 우선 저장되었습니다.");
-      showMovieDetail(localItemObj, validReviews);
-    });
-  }
-
-  function handleAddReviewOnly() {
-    if (!currentMovie) return;
-    const media = document.getElementById('addReviewMedia').value.trim();
-    const title = document.getElementById('addReviewTitle').value.trim();
-    const rawUrl = document.getElementById('addReviewUrl').value.trim();
-
-    if (!rawUrl) { alert("리뷰 URL을 입력해주세요."); return; }
-
-    const checked = normalizeAndFilterMediaUrl(rawUrl);
-    if (!checked.valid) {
-      if (checked.reason === 'google_search') {
-        alert("⚠️ 구글 검색결과(google.com/search) 주소는 기사 본문이 아니므로 등록할 수 없습니다.\n검색 결과 안의 실제 기사 링크를 복사해서 넣어주세요.");
-      } else {
-        alert("올바른 URL(https://...)을 입력해주세요.");
-      }
-      return;
-    }
-
-    const mId = getItemId(currentMovie);
-    const mTitle = currentMovie["영화제목"];
-
-    const newRevObj = {
-      영화ID: mId,
-      영화제목: mTitle,
-      매체명: media,
-      기사제목: title,
-      리뷰주소: checked.url,
-      작성일: getTodayKST()
-    };
-
-    currentReviews = [newRevObj, ...(currentReviews || [])];
-    if (mId) saveReviewsToLocalCatalog(mId, currentReviews);
-    saveReviewsToLocalCatalog(mTitle, currentReviews);
-    renderMovieReviewsList();
-
-    document.getElementById('addReviewMedia').value = '';
-    document.getElementById('addReviewTitle').value = '';
-    document.getElementById('addReviewUrl').value = '';
-
-    showLoading(true, "정보를 업데이트 하고 있습니다...");
-    fetch(GAS_URL, {
-      method: "POST",
-      body: JSON.stringify({
-        action: "addReviewOnly",
-        token: getApiPin(),
-        movieId: mId,
-        title: mTitle,
-        media: media,
-        articleTitle: title,
-        reviewUrl: checked.url
-      })
-    })
-    .then(res => res.json())
-    .then(res => {
-      showLoading(false);
-      if (res.status === "unauthorized") {
-        showToast("⚠️ 보안 PIN이 일치하지 않습니다.");
-        return;
-      }
-      showToast("✅ 리뷰 링크가 추가되었습니다.");
-    })
-    .catch(err => {
-      showLoading(false);
-      showToast("⚠️ 서버 반영 실패(로컬에는 반영됨): " + err.message);
-    });
-  }
-
-  function findMovieData(title, movieId = '') {
-    const cleanId = String(movieId || '').trim();
-    const cleanTitle = String(title || '').trim();
-    if (cleanId) {
-      const byId = allMovies.find(m => getItemId(m) === cleanId);
-      if (byId) return byId;
-    }
-    if (cleanTitle) {
-      return allMovies.find(m => String(m["영화제목"] || '').trim() === cleanTitle);
-    }
-    return null;
-  }
-
-  function isKnownMovie(title, movieId = '') {
-    return !!findMovieData(title, movieId);
-  }
-
-  function renderTodoBoard() {
-    const listContainer = document.getElementById('todoListContainer');
-    const keepContainer = document.getElementById('keepListContainer');
-    const keepSection = document.getElementById('keepSection');
-
-    listContainer.innerHTML = '';
-    keepContainer.innerHTML = '';
-
-    const activeTasks = tasks.filter(t => t.status === 'active');
-    const keepTasks = tasks.filter(t => t.status === 'keep');
-
-    if (activeTasks.length === 0) {
-      listContainer.innerHTML = '<div style="text-align:center; color:#94a3b8; padding:20px 0; font-size:13px;">진행 중인 작업이 없습니다.</div>';
-    } else {
-      activeTasks.forEach((t, idx) => {
-        const matchedMovie = findMovieData(t.text, t.movieId);
-        const displayTitle = matchedMovie ? matchedMovie["영화제목"] : t.text;
-        const isMovie = !!matchedMovie;
-        const row = document.createElement('div');
-        row.className = 'todo-row';
-
-        const leftDiv = document.createElement('div');
-        leftDiv.className = `todo-row-left ${isMovie ? 'todo-row-clickable' : ''}`;
-        leftDiv.title = isMovie ? '상세 보기' : '일반 과업';
-        if (isMovie) {
-          leftDiv.addEventListener('click', () => goToMovieDetailIfMatches(displayTitle, getItemId(matchedMovie)));
-        }
-        leftDiv.innerHTML = `
-          <span class="todo-num-badge">${idx + 1}</span>
-          <span class="todo-text">${escapeHtml(displayTitle)}</span>
-        `;
-
-        const btnGroup = document.createElement('div');
-        btnGroup.className = 'todo-btn-group';
-        btnGroup.innerHTML = `
-          <button class="todo-btn btn-done" onclick="setTaskStatus('${escapeHtml(t.id)}', 'done')" title="완료(창고행)">完</button>
-          <button class="todo-btn btn-del" onclick="deleteTask('${escapeHtml(t.id)}')" title="삭제">D</button>
-          <button class="todo-btn btn-keep" onclick="setTaskStatus('${escapeHtml(t.id)}', 'keep')" title="키핑">K</button>
-        `;
-
-        row.appendChild(leftDiv);
-        row.appendChild(btnGroup);
-        listContainer.appendChild(row);
-      });
-    }
-
-    if (keepTasks.length > 0) {
-      keepSection.style.display = 'block';
-      keepTasks.forEach(t => {
-        const matchedMovie = findMovieData(t.text, t.movieId);
-        const displayTitle = matchedMovie ? matchedMovie["영화제목"] : t.text;
-        const isMovie = !!matchedMovie;
-        const row = document.createElement('div');
-        row.className = 'todo-row';
-        row.style.border = '1px dashed #f59e0b';
-
-        const leftDiv = document.createElement('div');
-        leftDiv.className = `todo-row-left ${isMovie ? 'todo-row-clickable' : ''}`;
-        if (isMovie) {
-          leftDiv.addEventListener('click', () => goToMovieDetailIfMatches(displayTitle, getItemId(matchedMovie)));
-        }
-        leftDiv.innerHTML = `
-          <span class="todo-num-badge" style="background:#fef3c7; border-color:#fde68a; color:#b45309;">K</span>
-          <span class="todo-text">${escapeHtml(displayTitle)}</span>
-        `;
-
-        const btnGroup = document.createElement('div');
-        btnGroup.className = 'todo-btn-group';
-        btnGroup.innerHTML = `
-          <button class="todo-btn btn-done" onclick="setTaskStatus('${escapeHtml(t.id)}', 'done')" title="완료(창고행)">完</button>
-          <button class="todo-btn btn-del" onclick="deleteTask('${escapeHtml(t.id)}')" title="삭제">D</button>
-          <button class="todo-btn" style="background:#64748b;" onclick="setTaskStatus('${escapeHtml(t.id)}', 'active')" title="보관 해제">↑</button>
-        `;
-
-        row.appendChild(leftDiv);
-        row.appendChild(btnGroup);
-        keepContainer.appendChild(row);
-      });
-    } else {
-      keepSection.style.display = 'none';
-    }
-  }
-
-  function renderArchiveView() {
-    const container = document.getElementById('archiveListContainer');
-    const totalCountSpan = document.getElementById('archiveTotalCount');
-    const loadMoreBtn = document.getElementById('btnArchiveLoadMore');
-
-    container.innerHTML = '';
-
-    const doneTasks = tasks.filter(t => t.status === 'done');
-    totalCountSpan.innerText = doneTasks.length;
-
-    if (doneTasks.length === 0) {
-      container.innerHTML = '<div style="text-align:center; color:#94a3b8; padding:30px 0; font-size:13px;">창고에 보관된 작업이 없습니다.</div>';
-      loadMoreBtn.style.display = 'none';
-      return;
-    }
-
-    const sortedDone = [...doneTasks].sort((a, b) => {
-      const timeA = a.completedAt ? new Date(String(a.completedAt).replace(/-/g, '/')).getTime() || Number(a.completedAt) || 0 : 0;
-      const timeB = b.completedAt ? new Date(String(b.completedAt).replace(/-/g, '/')).getTime() || Number(b.completedAt) || 0 : 0;
-      return timeB - timeA;
-    });
-
-    const displayList = sortedDone.slice(0, archivePageSize);
-
-    displayList.forEach(t => {
-      const movieData = findMovieData(t.text, t.movieId);
-      const isMovie = !!movieData;
-      const displayTitle = movieData ? movieData["영화제목"] : t.text;
-
-      let badgesHtml = '';
-      if (isMovie) {
-        badgesHtml = `<span style="display:inline-flex; gap:3px; margin-left:4px;">${getPlatformBadgesHTML(movieData, 'small')}</span>`;
-      }
-
-      const row = document.createElement('div');
-      row.className = 'archive-row';
-
-      const leftDiv = document.createElement('div');
-      leftDiv.className = `archive-row-left ${isMovie ? 'todo-row-clickable' : ''}`;
-      if (isMovie) {
-        leftDiv.addEventListener('click', () => goToMovieDetailIfMatches(displayTitle, getItemId(movieData)));
-      }
-      leftDiv.innerHTML = `
-        <span style="color:var(--green); font-size:12px; margin-right:4px;">✔</span>
-        <span class="archive-text">${escapeHtml(displayTitle)}</span>
-        ${badgesHtml}
-      `;
-
-      const rightDiv = document.createElement('div');
-      rightDiv.style.cssText = 'display:flex; gap:4px; flex-shrink:0; margin-left:8px;';
-      rightDiv.innerHTML = `
-        <button class="btn-restore" onclick="setTaskStatus('${escapeHtml(t.id)}', 'active')">되돌리기</button>
-        <button class="todo-btn btn-del" style="width:24px; height:24px; font-size:10px;" onclick="deleteTask('${escapeHtml(t.id)}')">D</button>
-      `;
-
-      row.appendChild(leftDiv);
-      row.appendChild(rightDiv);
-      container.appendChild(row);
-    });
-
-    loadMoreBtn.style.display = sortedDone.length > archivePageSize ? 'block' : 'none';
-  }
-
-  function loadMoreArchive() {
-    archivePageSize += 10;
-    renderArchiveView();
-  }
-
-  function goToMovieDetailIfMatches(taskText, movieId = '') {
-    if (isKnownMovie(taskText, movieId)) {
-      document.getElementById('mainSearchInput').value = taskText;
-      executeSearch(movieId);
-    }
-  }
-
-  function generateUniqueTaskId() {
-    const rand = (window.crypto && crypto.randomUUID)
-      ? crypto.randomUUID().slice(0, 8)
-      : Math.random().toString(36).substring(2, 8);
-    return `task_${Date.now()}_${rand}`;
-  }
-
-  function handleAddTasks() {
-    const input = document.getElementById('taskInput');
-    const val = input.value.trim();
-    if (!val) return;
-
-    const items = val.split(',').map(s => s.trim()).filter(s => s !== '');
-    items.forEach(text => {
-      const matched = findMovieData(text);
-      tasks.push({
-        id: generateUniqueTaskId(),
-        movieId: matched ? getItemId(matched) : '',
-        text: matched ? matched["영화제목"] : text,
-        status: 'active',
-        priority: tasks.length + 1,
-        note: ''
-      });
-    });
-
-    input.value = '';
-    renderTodoBoard();
-    syncTodoServer();
-  }
-
-  function addTaskItem(text, movieId = '') {
-    tasks.push({
-      id: generateUniqueTaskId(),
-      movieId: String(movieId || '').trim(),
-      text: text,
-      status: 'active',
-      priority: tasks.length + 1,
-      note: ''
-    });
-    renderTodoBoard();
-    syncTodoServer();
-  }
-
-  function shuffleCurrentTasks() {
-    const input = document.getElementById('taskInput');
-    if (input.value.trim()) {
-      handleAddTasks();
-    }
-
-    let activeTasks = tasks.filter(t => t.status === 'active');
-    if (activeTasks.length <= 1) return;
-
-    for (let i = activeTasks.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [activeTasks[i], activeTasks[j]] = [activeTasks[j], activeTasks[i]];
-    }
-
-    let activeIdx = 0;
-    tasks = tasks.map(t => {
-      if (t.status === 'active') {
-        const item = activeTasks[activeIdx++];
-        item.priority = activeIdx;
-        return item;
-      }
-      return t;
-    });
-
-    renderTodoBoard();
-    syncTodoServer();
-  }
-
-  function setTaskStatus(id, newStatus) {
-    const targetIdx = tasks.findIndex(t => t.id === id);
-    if (targetIdx > -1) {
-      const target = tasks[targetIdx];
-      target.status = newStatus;
-
-      if (newStatus === 'done') {
-        target.completedAt = Date.now();
-        tasks.splice(targetIdx, 1);
-        tasks.unshift(target);
-      } else {
-        target.completedAt = "";
-      }
-
-      renderTodoBoard();
-      if (document.getElementById('viewArchive').style.display === 'block') {
-        renderArchiveView();
-      }
-      syncTodoServer();
-      if (currentMovie) updateMovieTargetButtonUI();
-    }
-  }
-
-  function deleteTask(id) {
-    tasks = tasks.filter(t => t.id !== id);
-    renderTodoBoard();
-    if (document.getElementById('viewArchive').style.display === 'block') {
-      renderArchiveView();
-    }
-    syncTodoServer();
-    if (currentMovie) updateMovieTargetButtonUI();
-  }
-
-  function syncTodoServer() {
-    fetch(GAS_URL, {
-      method: "POST",
-      body: JSON.stringify({
-        action: "syncTodos",
-        token: getApiPin(),
-        todos: tasks
-      })
-    }).catch(e => {
-      console.error("동기화 실패:", e);
-      showToast("⚠️ 투두 서버 동기화에 실패했습니다.");
-    });
-  }
-
-  /* ================== 영화 개봉일 타임라인 (영화 + 무비팝 포함) ================== */
-  function renderFullTimeline() {
-    const pastContainer = document.getElementById('timelinePastContainer');
-    const futureContainer = document.getElementById('timelineFutureContainer');
-    const prevBtn = document.getElementById('btnTimelinePrev');
-    const nextBtn = document.getElementById('btnTimelineNext');
-
-    pastContainer.innerHTML = '';
-    futureContainer.innerHTML = '';
-
-    const moviesOnly = (allMovies || []).filter(m => isMovieLikeCategory(getMovieCategory(m)));
-
-    if (moviesOnly.length === 0) {
-      pastContainer.innerHTML = '<div style="text-align:center; padding:20px; color:#94a3b8;">개봉일 정보가 없습니다.</div>';
-      prevBtn.style.display = 'none';
-      nextBtn.style.display = 'none';
-      return;
-    }
-
-    const sorted = [...moviesOnly].sort((a, b) => {
-      const da = a["개봉일"] ? a["개봉일"].substring(0, 10) : '';
-      const db = b["개봉일"] ? b["개봉일"].substring(0, 10) : '';
-      if (!da && !db) return 0;
-      if (!da) return 1;
-      if (!db) return -1;
-      return da.localeCompare(db);
-    });
-
-    const today = getTodayKST();
-
-    const pastList = [];
-    const futureList = [];
-
-    sorted.forEach(m => {
-      const d = m["개봉일"] ? m["개봉일"].substring(0, 10) : '';
-      if (d && d < today) {
-        pastList.push(m);
-      } else {
-        futureList.push(m);
-      }
-    });
-
-    const visiblePast = pastList.slice(Math.max(0, pastList.length - timelinePastCount));
-    const visibleFuture = futureList.slice(0, timelineFutureCount);
-
-    visiblePast.forEach(m => {
-      const icon = getMovieCategory(m) === 'moviepop' ? '💿' : '🎬';
-      pastContainer.appendChild(createTimelineRowElement(m, icon));
-    });
-
-    visibleFuture.forEach(m => {
-      const icon = getMovieCategory(m) === 'moviepop' ? '💿' : '🎬';
-      futureContainer.appendChild(createTimelineRowElement(m, icon));
-    });
-
-    prevBtn.style.display = pastList.length > timelinePastCount ? 'block' : 'none';
-    nextBtn.style.display = futureList.length > timelineFutureCount ? 'block' : 'none';
-  }
-
-  function createTimelineRowElement(m, iconPrefix = '🎬') {
-    const row = document.createElement('div');
-    row.className = 'timeline-row';
-
-    const linkSpan = document.createElement('span');
-    linkSpan.className = 'timeline-movie-link';
-    linkSpan.textContent = `${iconPrefix} ${m["영화제목"]}`;
-    linkSpan.addEventListener('click', () => openMovieFromTimeline(m["영화제목"], getItemId(m)));
-
-    const dateSpan = document.createElement('span');
-    dateSpan.className = 'timeline-date-badge';
-    dateSpan.textContent = m["개봉일"] ? m["개봉일"].substring(0, 10) : '미정';
-
-    row.appendChild(linkSpan);
-    row.appendChild(dateSpan);
-    return row;
-  }
-
-  function loadPrevTimeline() {
-    timelinePastCount += 10;
-    renderFullTimeline();
-  }
-
-  function loadNextTimeline() {
-    timelineFutureCount += 10;
-    renderFullTimeline();
-  }
-
-  /* ================== [책] / [공연] / [무비팝] 최신순 10개 + 더보기 뷰 ================== */
-  function renderCategoryListView(category) {
-    const c = normalizeCategory(category);
-    let containerId = 'bookListContainer';
-    let countId = 'bookTotalCount';
-    let loadMoreId = 'btnBookLoadMore';
-    let limit = bookDisplayLimit;
-    let prefixIcon = '📚';
-
-    if (c === 'stage') {
-      containerId = 'stageListContainer';
-      countId = 'stageTotalCount';
-      loadMoreId = 'btnStageLoadMore';
-      limit = stageDisplayLimit;
-      prefixIcon = '🎭';
-    } else if (c === 'moviepop') {
-      containerId = 'moviepopListContainer';
-      countId = 'moviepopTotalCount';
-      loadMoreId = 'btnMoviepopLoadMore';
-      limit = moviepopDisplayLimit;
-      prefixIcon = '💿';
-    }
-
-    const container = document.getElementById(containerId);
-    const countSpan = document.getElementById(countId);
-    const loadMoreBtn = document.getElementById(loadMoreId);
-
-    container.innerHTML = '';
-
-    const filtered = (allMovies || []).filter(m => getMovieCategory(m) === c);
-    countSpan.innerText = filtered.length;
-
-    if (filtered.length === 0) {
-      container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:24px 0; font-size:13px;">등록된 ${getCategoryLabel(c)} 항목이 없습니다.</div>`;
-      loadMoreBtn.style.display = 'none';
-      return;
-    }
-
-    const sortedLatest = [...filtered].sort((a, b) => {
-      const da = a["개봉일"] ? a["개봉일"].substring(0, 10) : '';
-      const db = b["개봉일"] ? b["개봉일"].substring(0, 10) : '';
-      if (!da && !db) return 0;
-      if (!da) return 1;
-      if (!db) return -1;
-      return db.localeCompare(da);
-    });
-
-    const visibleItems = sortedLatest.slice(0, limit);
-    visibleItems.forEach(item => {
-      container.appendChild(createTimelineRowElement(item, prefixIcon));
-    });
-
-    if (sortedLatest.length > limit) {
-      const remain = sortedLatest.length - limit;
-      loadMoreBtn.textContent = `더보기 (남은 ${remain}건 중 +10)`;
-      loadMoreBtn.style.display = 'block';
-    } else {
-      loadMoreBtn.style.display = 'none';
-    }
-  }
-
-  function loadMoreCategory(category) {
-    const c = normalizeCategory(category);
-    if (c === 'book') {
-      bookDisplayLimit += 10;
-      renderCategoryListView('book');
-    } else if (c === 'stage') {
-      stageDisplayLimit += 10;
-      renderCategoryListView('stage');
-    } else if (c === 'moviepop') {
-      moviepopDisplayLimit += 10;
-      renderCategoryListView('moviepop');
-    }
-  }
-
-  function openMovieFromTimeline(title, movieId = '') {
-    document.getElementById('mainSearchInput').value = title;
-    executeSearch(movieId);
-  }
-
-  function escapeHtml(str) {
-    if (!str) return '';
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;")
-      .replace(/`/g, "&#96;");
-  }
-</script>
-
-</body>
-</html>
+      return
