@@ -327,6 +327,60 @@
       box-shadow: 0 0 0 1px rgba(26, 115, 232, 0.2);
     }
 
+    /* 대형 핵심 채널 아이콘 바 */
+    .big-icon-links-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 12px 0 16px 0;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .big-icon-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      transition: all 0.15s ease;
+    }
+    .big-icon-card:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(26, 115, 232, 0.12);
+    }
+    .big-icon-card img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .big-icon-card span {
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+    @media (max-width: 480px) {
+      .big-icon-links-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .big-icon-card img {
+        width: 42px;
+        height: 42px;
+      }
+    }
+
     /* 리뷰 리스트 */
     .review-item {
       background: #f8fafc;
@@ -1415,6 +1469,9 @@
         </div>
       </div>
 
+      <!-- 핵심 대형 아이콘 링크 (매체별 리뷰/자료 링크 위) -->
+      <div id="bigIconLinksArea" class="big-icon-links-bar"></div>
+
       <!-- 매체별 리뷰 링크 -->
       <div class="card-title" style="font-size: 14px; margin-bottom: 8px;">
         <span>📝 매체별 리뷰/자료 링크 (<span id="reviewCountLabel">0</span>)</span>
@@ -1710,6 +1767,39 @@
     { label: "제미나이노트북", url: "https://notebooklm.google.com/" }
   ];
 
+  const BIG_CHANNEL_ICONS = [
+    {
+      label: "kbs스타연예",
+      img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjOGy4pbD049620psnRgxPi-zPJ9Hml7Mhw6QK6TA-l_KojdWsphPstB6EmBoWuN5k1oApJxPtCza3guKhtKQNe5mYM_66cAKlIFDqPyA2UH9lF6NTg_rNkaCOqRyNPBDxvQAvfz5MjN5adpfOHc4o6VVQz_e-3BQCjmCyQN_OdKzlgYc9uO7eW_JfYi3AU/s200/20260709_103429.png",
+      urlKey: null,
+      fallbackUrl: "https://www.google.com/search?q=site:kstar.kbs.co.kr+"
+    },
+    {
+      label: "네이버",
+      img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMR4eUfaD3wwxuab9cVkMJjg9gYq45FPAOVMzoOHONGvVzGvyJ9rvalIFYoMnccubhyphenhyphenWvcsll1mWJciIoe1e1kXrhNLgqGWKUOLCGv2foSSe40EE3R6aLc1fQ6ywiVrQrjbVKKhbZm2boPyvmeyZ7BJIvZ25Rz48yhp70gH__grO_djHAmQnUqaiAWEpo/s1600/20261222_092905.png",
+      urlKey: null,
+      fallbackUrl: "https://search.naver.com/search.naver?query="
+    },
+    {
+      label: "섭스택",
+      img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7Hw5AW-2RIwNMXm-xdJMrvcYIKMdVhFCK_ViuAt4P8Y57YU89bL8YiKaDoDdq2Lb6NGz09G39AC0A44RDuVxr78PQxoYboojftfkfrM5jnifJ0UJtAkHWMwzBEXf68d9UUImUggOpAYITX28UC7Dh9dHdJ5ox9jiba38kTBitpzg-oTmY8OwGS_p755A/s1600/20261216_085046.png",
+      urlKey: null,
+      fixedUrl: "https://kinocine.substack.com/"
+    },
+    {
+      label: "키노시네",
+      img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgeA8NHdYdVhJBptxj6blD_uZqIhrEVFdS_90aP4_GZuXNTnEnCmBxxV-FSeyc0O20NCryTA2dpfCRl0FMo0xqJtBRGD2ZU7s4rRsPG4njumlBa17Q6owY01_fLs417Md7fQLMbXPV_X8yXjelS3Fpk0v8ecoyCfV1T_ItcpscGfRiDJXFO1h1OK-jdEw8/s320/20261225_083222.png",
+      urlKey: "URL5",
+      fixedUrl: "https://www.kinocine.com/"
+    },
+    {
+      label: "제미나이노트북",
+      img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7Hw5AW-2RIwNMXm-xdJMrvcYIKMdVhFCK_ViuAt4P8Y57YU89bL8YiKaDoDdq2Lb6NGz09G39AC0A44RDuVxr78PQxoYboojftfkfrM5jnifJ0UJtAkHWMwzBEXf68d9UUImUggOpAYITX28UC7Dh9dHdJ5ox9jiba38kTBitpzg-oTmY8OwGS_p755A/s1600/20261216_085046.png",
+      urlKey: "URL18",
+      fixedUrl: "https://notebooklm.google.com/"
+    }
+  ];
+
   const YT_BOOKMARKLET_CODE = "javascript:(function(){const items=document.querySelectorAll('ytd-video-renderer');const urls=[];items.forEach(item=>{const timeEl=item.querySelector('ytd-thumbnail-overlay-time-status-renderer span, badge-shape .badge-shape-wiz__text');const linkEl=item.querySelector('a#video-title');if(timeEl&&linkEl){const parts=timeEl.innerText.trim().split(':').map(Number);let sec=0;if(parts.length===3)sec=parts[0]*3600+parts[1]*60+parts[2];else if(parts.length===2)sec=parts[0]*60+parts[1];if(sec>=420){const url=new URL(linkEl.href,location.origin);urls.push('https://www.youtube.com/watch?v='+url.searchParams.get('v'));}}});const unique=[...new Set(urls)];if(!unique.length){alert('7분 이상 동영상을 찾지 못했습니다. 스크롤을 조금 내려 영상을 불러온 뒤 다시 눌러주세요.');return;}navigator.clipboard.writeText(unique.join('\\n')).then(()=>alert('🎬 7분 이상 유튜브 URL '+unique.length+'개가 복사되었습니다!\\n\\n'+unique.join('\\n')));})();";
 
   const NOTEBOOKLM_AUDIO_PROMPT = `* 오디오 길이는 **'길게(한국에서는 기본만 있음)'**로 설정, 성격에 따라 **'비평(Critique)'**이나 **'토론(Debate)'** 옵션. 올린 소스들로 정한 기준에 맞춰서 오디오랑 보고서 바로 만들어줘"
@@ -1754,6 +1844,31 @@
     hydrateLocalCatalogFallback();
     loadInitialData();
   };
+
+  /* ================== 대형 핵심 채널 아이콘 바 렌더링 ================== */
+  function renderBigIconLinks(movie) {
+    const area = document.getElementById('bigIconLinksArea');
+    if (!area || !movie) return;
+    const title = encodeURIComponent(String(movie["영화제목"] || '').trim());
+
+    area.innerHTML = BIG_CHANNEL_ICONS.map(item => {
+      let targetUrl = '';
+      if (item.urlKey && movie[item.urlKey]) {
+        targetUrl = movie[item.urlKey];
+      } else if (item.fixedUrl) {
+        targetUrl = item.fixedUrl;
+      } else if (item.fallbackUrl) {
+        targetUrl = item.fallbackUrl + title;
+      }
+      const safeUrl = sanitizeUrl(targetUrl) || '#';
+      return `
+        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="big-icon-card" title="${escapeHtml(item.label)}">
+          <img src="${item.img}" alt="${escapeHtml(item.label)}">
+          <span>${escapeHtml(item.label)}</span>
+        </a>
+      `;
+    }).join('');
+  }
 
   /* ================== 하단 핫키 관리 ================== */
   function getHotkeys() {
@@ -3094,6 +3209,7 @@
     const badgeContainer = document.getElementById('platformBadgesArea');
     badgeContainer.innerHTML = getPlatformBadgesHTML(movie);
 
+    renderBigIconLinks(movie);
     updateMovieTargetButtonUI();
     loadBlockedUrlsFromLocal(movie);
     loadYoutubePasteFromLocal(movie);
