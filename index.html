@@ -327,57 +327,69 @@
       box-shadow: 0 0 0 1px rgba(26, 115, 232, 0.2);
     }
 
-    /* 대형 핵심 채널 아이콘 바 */
+    /* 핵심 채널 아이콘 바 (모바일 한 줄 맞춤) */
     .big-icon-links-bar {
-      display: grid;
+      display: none;
       grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin: 12px 0 16px 0;
-      padding: 12px;
+      gap: 6px;
+      margin: 10px 0 14px 0;
+      padding: 8px;
       background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
     }
     .big-icon-card {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 10px 6px;
+      gap: 4px;
+      padding: 7px 3px;
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 10px;
+      border-radius: 8px;
       text-decoration: none;
       color: #0f172a;
+      min-width: 0;
       transition: all 0.15s ease;
     }
     .big-icon-card:hover {
       border-color: var(--primary);
       background: #eff6ff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(26, 115, 232, 0.12);
+      transform: translateY(-1px);
     }
     .big-icon-card img {
-      width: 48px;
-      height: 48px;
+      width: 34px;
+      height: 34px;
       object-fit: contain;
-      border-radius: 8px;
+      border-radius: 6px;
     }
     .big-icon-card span {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       text-align: center;
-      line-height: 1.25;
-      word-break: keep-all;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
     @media (max-width: 480px) {
       .big-icon-links-bar {
-        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        padding: 6px;
+      }
+      .big-icon-card {
+        padding: 5px 2px;
+        gap: 3px;
       }
       .big-icon-card img {
-        width: 42px;
-        height: 42px;
+        width: 26px;
+        height: 26px;
+      }
+      .big-icon-card span {
+        font-size: 9px;
+        letter-spacing: -0.03em;
       }
     }
 
@@ -762,6 +774,19 @@
       flex-shrink: 0;
       user-select: none;
       white-space: nowrap;
+    }
+    .input-icon-label.big-label {
+      min-width: 104px;
+      font-size: 11px;
+      justify-content: flex-start;
+      gap: 5px;
+      padding: 0 8px;
+    }
+    .input-icon-label.big-label img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      border-radius: 3px;
     }
     .icon-input-group input {
       flex: 1;
@@ -1469,7 +1494,7 @@
         </div>
       </div>
 
-      <!-- 핵심 대형 아이콘 링크 (매체별 리뷰/자료 링크 위) -->
+      <!-- 핵심 채널 아이콘 링크 (입력된 것만 노출 · 모바일 한 줄) -->
       <div id="bigIconLinksArea" class="big-icon-links-bar"></div>
 
       <!-- 매체별 리뷰 링크 -->
@@ -1602,6 +1627,46 @@
       <div class="target-toggle-wrap" id="moviePriorityToggleWrap" onclick="toggleNewMovieTarget()">
         <span class="target-toggle-icon" id="targetToggleIcon">🎯</span>
         <span style="font-size: 13px; font-weight: 600;" id="targetToggleText">순서(스피너)에 포함 안 함</span>
+      </div>
+
+      <div style="margin: 14px 0 8px 0; font-size: 13px; font-weight: 700; color: var(--text);">
+        ⭐ 핵심 채널 링크 (입력된 것만 상세화면에 아이콘으로 노출)
+      </div>
+
+      <div class="icon-input-group">
+        <span class="input-icon-label big-label" title="kbs스타연예">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjOGy4pbD049620psnRgxPi-zPJ9Hml7Mhw6QK6TA-l_KojdWsphPstB6EmBoWuN5k1oApJxPtCza3guKhtKQNe5mYM_66cAKlIFDqPyA2UH9lF6NTg_rNkaCOqRyNPBDxvQAvfz5MjN5adpfOHc4o6VVQz_e-3BQCjmCyQN_OdKzlgYc9uO7eW_JfYi3AU/s200/20260709_103429.png" alt="">
+          kbs스타연예
+        </span>
+        <input type="url" id="newBigKbsUrl" placeholder="KBS 스타연예 기사 URL (선택)">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label big-label" title="네이버">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMR4eUfaD3wwxuab9cVkMJjg9gYq45FPAOVMzoOHONGvVzGvyJ9rvalIFYoMnccubhyphenhyphenWvcsll1mWJciIoe1e1kXrhNLgqGWKUOLCGv2foSSe40EE3R6aLc1fQ6ywiVrQrjbVKKhbZm2boPyvmeyZ7BJIvZ25Rz48yhp70gH__grO_djHAmQnUqaiAWEpo/s1600/20261222_092905.png" alt="">
+          네이버
+        </span>
+        <input type="url" id="newBigNaverUrl" placeholder="네이버 URL (선택)">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label big-label" title="섭스택">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7Hw5AW-2RIwNMXm-xdJMrvcYIKMdVhFCK_ViuAt4P8Y57YU89bL8YiKaDoDdq2Lb6NGz09G39AC0A44RDuVxr78PQxoYboojftfkfrM5jnifJ0UJtAkHWMwzBEXf68d9UUImUggOpAYITX28UC7Dh9dHdJ5ox9jiba38kTBitpzg-oTmY8OwGS_p755A/s1600/20261216_085046.png" alt="">
+          섭스택
+        </span>
+        <input type="url" id="newBigSubstackUrl" placeholder="섭스택 URL (선택)">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label big-label" title="키노시네">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgeA8NHdYdVhJBptxj6blD_uZqIhrEVFdS_90aP4_GZuXNTnEnCmBxxV-FSeyc0O20NCryTA2dpfCRl0FMo0xqJtBRGD2ZU7s4rRsPG4njumlBa17Q6owY01_fLs417Md7fQLMbXPV_X8yXjelS3Fpk0v8ecoyCfV1T_ItcpscGfRiDJXFO1h1OK-jdEw8/s320/20261225_083222.png" alt="">
+          키노시네
+        </span>
+        <input type="url" id="newBigKinoUrl" placeholder="키노시네 URL (선택)">
+      </div>
+      <div class="icon-input-group">
+        <span class="input-icon-label big-label" title="제미나이노트북">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7Hw5AW-2RIwNMXm-xdJMrvcYIKMdVhFCK_ViuAt4P8Y57YU89bL8YiKaDoDdq2Lb6NGz09G39AC0A44RDuVxr78PQxoYboojftfkfrM5jnifJ0UJtAkHWMwzBEXf68d9UUImUggOpAYITX28UC7Dh9dHdJ5ox9jiba38kTBitpzg-oTmY8OwGS_p755A/s1600/20261216_085046.png" alt="">
+          제미나이노트북
+        </span>
+        <input type="url" id="newBigNotebookUrl" placeholder="제미나이노트북(NotebookLM) URL (선택)">
       </div>
 
       <div style="margin: 14px 0 8px 0; font-size: 13px; font-weight: 700; color: var(--text);">
@@ -1771,32 +1836,27 @@
     {
       label: "kbs스타연예",
       img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjOGy4pbD049620psnRgxPi-zPJ9Hml7Mhw6QK6TA-l_KojdWsphPstB6EmBoWuN5k1oApJxPtCza3guKhtKQNe5mYM_66cAKlIFDqPyA2UH9lF6NTg_rNkaCOqRyNPBDxvQAvfz5MjN5adpfOHc4o6VVQz_e-3BQCjmCyQN_OdKzlgYc9uO7eW_JfYi3AU/s200/20260709_103429.png",
-      urlKey: null,
-      fallbackUrl: "https://www.google.com/search?q=site:kstar.kbs.co.kr+"
+      urlKey: "BIG_KBS"
     },
     {
       label: "네이버",
       img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMR4eUfaD3wwxuab9cVkMJjg9gYq45FPAOVMzoOHONGvVzGvyJ9rvalIFYoMnccubhyphenhyphenWvcsll1mWJciIoe1e1kXrhNLgqGWKUOLCGv2foSSe40EE3R6aLc1fQ6ywiVrQrjbVKKhbZm2boPyvmeyZ7BJIvZ25Rz48yhp70gH__grO_djHAmQnUqaiAWEpo/s1600/20261222_092905.png",
-      urlKey: null,
-      fallbackUrl: "https://search.naver.com/search.naver?query="
+      urlKey: "BIG_NAVER"
     },
     {
       label: "섭스택",
       img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7Hw5AW-2RIwNMXm-xdJMrvcYIKMdVhFCK_ViuAt4P8Y57YU89bL8YiKaDoDdq2Lb6NGz09G39AC0A44RDuVxr78PQxoYboojftfkfrM5jnifJ0UJtAkHWMwzBEXf68d9UUImUggOpAYITX28UC7Dh9dHdJ5ox9jiba38kTBitpzg-oTmY8OwGS_p755A/s1600/20261216_085046.png",
-      urlKey: null,
-      fixedUrl: "https://kinocine.substack.com/"
+      urlKey: "BIG_SUBSTACK"
     },
     {
       label: "키노시네",
       img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgeA8NHdYdVhJBptxj6blD_uZqIhrEVFdS_90aP4_GZuXNTnEnCmBxxV-FSeyc0O20NCryTA2dpfCRl0FMo0xqJtBRGD2ZU7s4rRsPG4njumlBa17Q6owY01_fLs417Md7fQLMbXPV_X8yXjelS3Fpk0v8ecoyCfV1T_ItcpscGfRiDJXFO1h1OK-jdEw8/s320/20261225_083222.png",
-      urlKey: "URL5",
-      fixedUrl: "https://www.kinocine.com/"
+      urlKey: "BIG_KINO"
     },
     {
       label: "제미나이노트북",
       img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7Hw5AW-2RIwNMXm-xdJMrvcYIKMdVhFCK_ViuAt4P8Y57YU89bL8YiKaDoDdq2Lb6NGz09G39AC0A44RDuVxr78PQxoYboojftfkfrM5jnifJ0UJtAkHWMwzBEXf68d9UUImUggOpAYITX28UC7Dh9dHdJ5ox9jiba38kTBitpzg-oTmY8OwGS_p755A/s1600/20261216_085046.png",
-      urlKey: "URL18",
-      fixedUrl: "https://notebooklm.google.com/"
+      urlKey: "BIG_NOTEBOOK"
     }
   ];
 
@@ -1845,22 +1905,25 @@
     loadInitialData();
   };
 
-  /* ================== 대형 핵심 채널 아이콘 바 렌더링 ================== */
+  /* ================== 핵심 채널 아이콘 바 (입력된 것만 노출) ================== */
   function renderBigIconLinks(movie) {
     const area = document.getElementById('bigIconLinksArea');
     if (!area || !movie) return;
-    const title = encodeURIComponent(String(movie["영화제목"] || '').trim());
 
-    area.innerHTML = BIG_CHANNEL_ICONS.map(item => {
-      let targetUrl = '';
-      if (item.urlKey && movie[item.urlKey]) {
-        targetUrl = movie[item.urlKey];
-      } else if (item.fixedUrl) {
-        targetUrl = item.fixedUrl;
-      } else if (item.fallbackUrl) {
-        targetUrl = item.fallbackUrl + title;
-      }
-      const safeUrl = sanitizeUrl(targetUrl) || '#';
+    const validItems = BIG_CHANNEL_ICONS.filter(item => {
+      const raw = String(movie[item.urlKey] || '').trim();
+      return !!sanitizeUrl(raw);
+    });
+
+    if (validItems.length === 0) {
+      area.innerHTML = '';
+      area.style.display = 'none';
+      return;
+    }
+
+    area.style.display = 'grid';
+    area.innerHTML = validItems.map(item => {
+      const safeUrl = sanitizeUrl(movie[item.urlKey]);
       return `
         <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="big-icon-card" title="${escapeHtml(item.label)}">
           <img src="${item.img}" alt="${escapeHtml(item.label)}">
@@ -3283,6 +3346,12 @@
     document.getElementById('newOriginalTitle').value = currentMovie["원제"] || '';
     document.getElementById('newReleaseDate').value = currentMovie["개봉일"] ? currentMovie["개봉일"].substring(0, 10) : '';
 
+    document.getElementById('newBigKbsUrl').value = currentMovie["BIG_KBS"] || '';
+    document.getElementById('newBigNaverUrl').value = currentMovie["BIG_NAVER"] || '';
+    document.getElementById('newBigSubstackUrl').value = currentMovie["BIG_SUBSTACK"] || '';
+    document.getElementById('newBigKinoUrl').value = currentMovie["BIG_KINO"] || '';
+    document.getElementById('newBigNotebookUrl').value = currentMovie["BIG_NOTEBOOK"] || '';
+
     document.getElementById('newGoogleUrl').value = currentMovie["URL1"] || '';
     document.getElementById('newGoogleReviewUrl').value = currentMovie["URL2"] || '';
     document.getElementById('newReviewUrl2').value = currentMovie["URL19"] || '';
@@ -3395,6 +3464,13 @@
     document.getElementById('newTitle').value = prefillTitle || '';
     document.getElementById('newOriginalTitle').value = '';
     document.getElementById('newReleaseDate').value = '';
+
+    document.getElementById('newBigKbsUrl').value = '';
+    document.getElementById('newBigNaverUrl').value = '';
+    document.getElementById('newBigSubstackUrl').value = '';
+    document.getElementById('newBigKinoUrl').value = '';
+    document.getElementById('newBigNotebookUrl').value = '';
+
     document.getElementById('newGoogleUrl').value = '';
     document.getElementById('newGoogleReviewUrl').value = '';
     document.getElementById('newReviewUrl2').value = '';
@@ -3521,6 +3597,12 @@
     const originalTitle = document.getElementById('newOriginalTitle').value.trim();
     const releaseDate = document.getElementById('newReleaseDate').value;
 
+    const bigKbs = document.getElementById('newBigKbsUrl').value.trim();
+    const bigNaver = document.getElementById('newBigNaverUrl').value.trim();
+    const bigSubstack = document.getElementById('newBigSubstackUrl').value.trim();
+    const bigKino = document.getElementById('newBigKinoUrl').value.trim();
+    const bigNotebook = document.getElementById('newBigNotebookUrl').value.trim();
+
     const u1 = document.getElementById('newGoogleUrl').value.trim();
     const u2 = document.getElementById('newGoogleReviewUrl').value.trim();
     const u3 = document.getElementById('newWikiUrl').value.trim();
@@ -3595,6 +3677,11 @@
       원제: originalTitle,
       개봉일: releaseDate,
       구분: category,
+      BIG_KBS: bigKbs,
+      BIG_NAVER: bigNaver,
+      BIG_SUBSTACK: bigSubstack,
+      BIG_KINO: bigKino,
+      BIG_NOTEBOOK: bigNotebook,
       URL1: u1, URL2: u2, URL3: u3, URL4: u4, URL5: u5,
       URL6: u6, URL7: u7, URL8: u8, URL9: u9, URL10: u10,
       URL11: u11, URL12: u12, URL13: u13, URL14: u14, URL15: u15,
@@ -3656,6 +3743,13 @@
       origTitle: originalTitle,
       releaseDate: releaseDate,
       category: category,
+      bigLinks: {
+        BIG_KBS: bigKbs,
+        BIG_NAVER: bigNaver,
+        BIG_SUBSTACK: bigSubstack,
+        BIG_KINO: bigKino,
+        BIG_NOTEBOOK: bigNotebook
+      },
       urls: urls,
       reviews: multiReviews,
       addToPriority: addToPriority
