@@ -143,7 +143,7 @@
     .card {
       background: var(--card-bg);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.05);
       margin-bottom: 12px;
       border: 1px solid var(--border);
@@ -155,6 +155,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     /* 콘텐츠 상세 */
@@ -926,11 +928,11 @@
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 12px;
+      padding: 8px 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       box-shadow: 0 1px 2px rgba(0,0,0,0.02);
     }
     .todo-row.urgent-row {
@@ -942,53 +944,28 @@
       border-left: 3px solid #f59e0b;
       background: #fffbeb;
     }
-    .todo-row.aged-2m {
-      border-left: 3px solid #ea580c;
-      background: #fff7ed;
-    }
     .todo-row.aged-3m {
       border-left: 3px solid #64748b;
+      background: #f8fafc;
+    }
+    .todo-row.aged-etc {
+      border-left: 3px solid #94a3b8;
       background: #f8fafc;
     }
     .todo-row-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 5px;
       flex: 1;
       min-width: 0;
     }
-    .todo-num-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 24px;
-      height: 22px;
-      border: 1px solid #bfdbfe;
-      background: #eff6ff;
-      color: #2563eb;
-      border-radius: 6px;
+    .urgent-dot {
       font-size: 12px;
-      font-weight: 700;
+      line-height: 1;
       flex-shrink: 0;
-    }
-    .todo-num-badge.urgent-badge {
-      background: #fee2e2;
-      border-color: #fca5a5;
-      color: #b91c1c;
-    }
-    .todo-age-tag {
-      font-size: 10px;
-      font-weight: 700;
-      color: #64748b;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      border-radius: 4px;
-      padding: 1px 5px;
-      flex-shrink: 0;
-      white-space: nowrap;
     }
     .todo-text {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
       color: #1e293b;
       overflow: hidden;
@@ -1007,27 +984,28 @@
 
     .todo-btn-group {
       display: flex;
-      gap: 4px;
+      gap: 3px;
       flex-shrink: 0;
     }
     .todo-btn {
-      width: 28px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 5px;
       border: none;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: white;
+      padding: 0;
     }
     .btn-urgent {
       background: #f1f5f9;
       color: #94a3b8;
       border: 1px solid #cbd5e1;
-      font-size: 12px;
+      font-size: 11px;
       transition: all 0.15s;
     }
     .btn-urgent:hover {
@@ -1044,22 +1022,20 @@
     .btn-del { background: var(--red); }
     .btn-keep { background: var(--amber); }
 
-    /* 하단 보관/오래된 숙제 탭 영역 */
+    /* 하단 탭 영역: [킵] [1M+] [3M+] [기타] */
     .bottom-tabs-section {
       margin-top: 16px;
       padding-top: 12px;
       border-top: 1px dashed var(--border);
     }
     .bottom-tab-bar {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 5px;
       margin-bottom: 10px;
-      flex-wrap: wrap;
     }
     .bottom-tab-btn {
-      flex: 1;
-      min-width: 72px;
-      padding: 7px 6px;
+      padding: 7px 4px;
       border: 1px solid var(--border);
       background: #f8fafc;
       color: #475569;
@@ -1070,7 +1046,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       transition: all 0.15s;
       white-space: nowrap;
     }
@@ -1091,20 +1067,20 @@
       background: #b45309;
       border-color: #b45309;
     }
-    .bottom-tab-btn.tab-2m.active {
-      background: #c2410c;
-      border-color: #c2410c;
-    }
     .bottom-tab-btn.tab-3m.active {
       background: #475569;
       border-color: #475569;
+    }
+    .bottom-tab-btn.tab-etc.active {
+      background: #64748b;
+      border-color: #64748b;
     }
     .tab-count-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 18px;
-      height: 16px;
+      min-width: 17px;
+      height: 15px;
       padding: 0 4px;
       border-radius: 999px;
       font-size: 10px;
@@ -1503,7 +1479,7 @@
     <div class="card">
       <div class="card-title">
         <span>🎯 Task Priority To-Do List</span>
-        <span style="font-size:11px; font-weight:600; color:var(--subtext);">🔥=최우선 고정 · 30일↑ 하단 이동</span>
+        <span style="font-size:11px; font-weight:600; color:var(--subtext);">🔥=고정 · 개봉일 기준 분류</span>
       </div>
 
       <div class="todo-input-bar">
@@ -1512,30 +1488,30 @@
         <button class="btn-spin-action" onclick="shuffleCurrentTasks()" title="순서 재지정 (일괄 스핀 · 최우선 제외)">🔀</button>
       </div>
 
-      <!-- 상단: 30일 미만 활성 작업 (최우선 항상 1,2,3...) -->
+      <!-- 상단: 개봉일 미도래 또는 개봉 후 30일 미만 (최우선 항상 위) -->
       <div id="todoListContainer" class="todo-list-container"></div>
 
-      <!-- 하단 탭: [킵된것] / [+1먼스] / [+2먼스] / [+3먼스+] -->
+      <!-- 하단 탭: [킵] / [1M+] / [3M+] / [기타] -->
       <div class="bottom-tabs-section" id="bottomTabsSection">
         <div class="bottom-tab-bar">
           <button type="button" class="bottom-tab-btn tab-keep active" id="tabBtnKeep" onclick="switchBottomTab('keep')">
-            📌 킵된것 <span class="tab-count-pill" id="tabCountKeep">0</span>
+            킵 <span class="tab-count-pill" id="tabCountKeep">0</span>
           </button>
           <button type="button" class="bottom-tab-btn tab-1m" id="tabBtn1m" onclick="switchBottomTab('1m')">
-            +1먼스 <span class="tab-count-pill" id="tabCount1m">0</span>
-          </button>
-          <button type="button" class="bottom-tab-btn tab-2m" id="tabBtn2m" onclick="switchBottomTab('2m')">
-            +2먼스 <span class="tab-count-pill" id="tabCount2m">0</span>
+            1M+ <span class="tab-count-pill" id="tabCount1m">0</span>
           </button>
           <button type="button" class="bottom-tab-btn tab-3m" id="tabBtn3m" onclick="switchBottomTab('3m')">
-            +3먼스+ <span class="tab-count-pill" id="tabCount3m">0</span>
+            3M+ <span class="tab-count-pill" id="tabCount3m">0</span>
+          </button>
+          <button type="button" class="bottom-tab-btn tab-etc" id="tabBtnEtc" onclick="switchBottomTab('etc')">
+            기타 <span class="tab-count-pill" id="tabCountEtc">0</span>
           </button>
         </div>
 
         <div id="bottomTabContentKeep" class="todo-list-container"></div>
         <div id="bottomTabContent1m" class="todo-list-container" style="display:none;"></div>
-        <div id="bottomTabContent2m" class="todo-list-container" style="display:none;"></div>
         <div id="bottomTabContent3m" class="todo-list-container" style="display:none;"></div>
+        <div id="bottomTabContentEtc" class="todo-list-container" style="display:none;"></div>
       </div>
     </div>
   </div>
@@ -1970,7 +1946,7 @@
   const LOCAL_ITEMS_KEY = "parksall_local_catalog_v1";
   const LOCAL_REVIEWS_KEY = "parksall_local_reviews_v1";
   const LOCAL_HOTKEYS_KEY = "parksall_hotkeys_v1";
-  const LOCAL_TASK_META_KEY = "parksall_task_meta_v1"; // createdAt, urgent 로컬 영구 보관
+  const LOCAL_TASK_META_KEY = "parksall_task_meta_v1";
 
   const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
@@ -2038,7 +2014,7 @@
   let editModeOriginalId = null;
   let isQuickDrawerOpen = false;
   let isHotkeyEditorOpen = false;
-  let activeBottomTab = 'keep'; // 'keep' | '1m' | '2m' | '3m'
+  let activeBottomTab = 'keep'; // 'keep' | '1m' | '3m' | 'etc'
 
   let archivePageSize = 10;
   let timelinePastCount = 5;
@@ -2054,7 +2030,7 @@
     loadInitialData();
   };
 
-  /* ================== 할 일 메타(등록일 createdAt / 최우선 urgent) 로컬 관리 ================== */
+  /* ================== 할 일 메타(최우선 urgent 등) 로컬 관리 ================== */
   function getTaskMetaMap() {
     try {
       const raw = localStorage.getItem(LOCAL_TASK_META_KEY);
@@ -2073,9 +2049,7 @@
   function parseTimestampFromTaskId(id) {
     if (!id) return 0;
     const match = String(id).match(/^task_(\d{13})_/);
-    if (match) {
-      return Number(match[1]);
-    }
+    if (match) return Number(match[1]);
     return 0;
   }
 
@@ -2096,10 +2070,7 @@
     const enriched = (taskList || []).map(t => {
       const id = String(t.id || '').trim();
       const saved = (id && metaMap[id]) ? metaMap[id] : {};
-      let createdAt = parseDateValue(t.createdAt) || parseDateValue(saved.createdAt) || parseTimestampFromTaskId(id);
-      if (!createdAt) {
-        createdAt = now;
-      }
+      let createdAt = parseDateValue(t.createdAt) || parseDateValue(saved.createdAt) || parseTimestampFromTaskId(id) || now;
       const urgent = typeof t.urgent === 'boolean' ? t.urgent : !!saved.urgent;
 
       if (id && (!metaMap[id] || metaMap[id].createdAt !== createdAt || !!metaMap[id].urgent !== urgent)) {
@@ -2124,30 +2095,40 @@
     saveTaskMetaMap(metaMap);
   }
 
-  function getTaskAgeDays(task) {
-    const ts = parseDateValue(task.createdAt) || parseTimestampFromTaskId(task.id) || Date.now();
-    const diff = Date.now() - ts;
-    return Math.max(0, Math.floor(diff / MS_PER_DAY));
-  }
+  /* ================== 개봉일 기준 분류 (top / 1m / 3m / etc) ================== */
+  function getTaskReleaseBucket(task) {
+    const matched = findMovieData(task.text, task.movieId);
+    const rawDate = matched && matched["개봉일"] ? String(matched["개봉일"]).trim().substring(0, 10) : '';
 
-  function getTaskAgeBucket(task) {
-    const days = getTaskAgeDays(task);
-    if (days >= 90) return '3m';
-    if (days >= 60) return '2m';
-    if (days >= 30) return '1m';
-    return 'recent';
+    // 개봉일이 없거나 형식이 맞지 않으면 [기타]
+    if (!rawDate || !/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+      return 'etc';
+    }
+
+    const todayStr = getTodayKST();
+    const todayMs = new Date(todayStr + 'T00:00:00+09:00').getTime();
+    const relMs = new Date(rawDate + 'T00:00:00+09:00').getTime();
+    if (isNaN(relMs)) return 'etc';
+
+    const daysSinceRelease = Math.floor((todayMs - relMs) / MS_PER_DAY);
+    if (daysSinceRelease >= 90) return '3m';
+    if (daysSinceRelease >= 30) return '1m';
+    return 'top';
   }
 
   function switchBottomTab(tabName) {
     activeBottomTab = tabName;
-    const tabs = ['keep', '1m', '2m', '3m'];
-    tabs.forEach(t => {
-      const btnId = 'tabBtn' + (t === 'keep' ? 'Keep' : t);
-      const contentId = 'bottomTabContent' + (t === 'keep' ? 'Keep' : t);
-      const btn = document.getElementById(btnId);
-      const content = document.getElementById(contentId);
-      if (btn) btn.classList.toggle('active', t === tabName);
-      if (content) content.style.display = t === tabName ? 'flex' : 'none';
+    const map = [
+      { key: 'keep', suffix: 'Keep' },
+      { key: '1m', suffix: '1m' },
+      { key: '3m', suffix: '3m' },
+      { key: 'etc', suffix: 'Etc' }
+    ];
+    map.forEach(item => {
+      const btn = document.getElementById('tabBtn' + item.suffix);
+      const content = document.getElementById('bottomTabContent' + item.suffix);
+      if (btn) btn.classList.toggle('active', item.key === tabName);
+      if (content) content.style.display = item.key === tabName ? 'flex' : 'none';
     });
   }
 
@@ -2361,7 +2342,7 @@
 
     const backupPayload = {
       app: "Park's All",
-      version: 4,
+      version: 5,
       exportedAt: new Date().toISOString(),
       allMovies: allMovies,
       tasks: tasks,
@@ -3972,10 +3953,6 @@
       }
       return t;
     });
-    if (todoChanged) {
-      renderTodoBoard();
-      syncTodoServer();
-    }
 
     saveItemToLocalCatalog(localItemObj);
     const existingIdx = allMovies.findIndex(m => (itemId && getItemId(m) === itemId) || String(m["영화제목"] || '').trim() === title || (prevTitle && String(m["영화제목"] || '').trim() === prevTitle));
@@ -3983,6 +3960,13 @@
       allMovies[existingIdx] = Object.assign({}, allMovies[existingIdx], localItemObj);
     } else {
       allMovies.push(localItemObj);
+    }
+
+    if (todoChanged) {
+      renderTodoBoard();
+      syncTodoServer();
+    } else {
+      renderTodoBoard();
     }
 
     const validReviews = multiReviews.filter(r => r.url || r.title || r.media);
@@ -4130,13 +4114,11 @@
     return !!findMovieData(title, movieId);
   }
 
-  /* ================== 투두 보드 렌더링 (최우선 상단 고정 + 30일 경과 자동 하단 탭 이동) ================== */
-  function buildTodoRowElement(t, badgeText, rowClass, isUrgentMode, showKeepRestoreBtn) {
+  /* ================== 투두 보드 렌더링 (숫자/날짜 제거 + 개봉일 기준 탭 분류) ================== */
+  function buildTodoRowElement(t, rowClass, showKeepRestoreBtn) {
     const matchedMovie = findMovieData(t.text, t.movieId);
     const displayTitle = matchedMovie ? matchedMovie["영화제목"] : t.text;
     const isMovie = !!matchedMovie;
-    const ageDays = getTaskAgeDays(t);
-    const ageBadgeHtml = ageDays > 0 ? `<span class="todo-age-tag" title="경과일">${ageDays}일</span>` : '';
 
     const row = document.createElement('div');
     row.className = `todo-row ${rowClass || ''}`;
@@ -4148,9 +4130,8 @@
       leftDiv.addEventListener('click', () => goToMovieDetailIfMatches(displayTitle, getItemId(matchedMovie)));
     }
     leftDiv.innerHTML = `
-      <span class="todo-num-badge ${isUrgentMode ? 'urgent-badge' : ''}">${escapeHtml(String(badgeText))}</span>
+      ${t.urgent ? '<span class="urgent-dot" title="최우선">🔥</span>' : ''}
       <span class="todo-text">${escapeHtml(displayTitle)}</span>
-      ${ageBadgeHtml}
     `;
 
     const btnGroup = document.createElement('div');
@@ -4176,33 +4157,33 @@
     const listContainer = document.getElementById('todoListContainer');
     const keepContainer = document.getElementById('bottomTabContentKeep');
     const aged1mContainer = document.getElementById('bottomTabContent1m');
-    const aged2mContainer = document.getElementById('bottomTabContent2m');
     const aged3mContainer = document.getElementById('bottomTabContent3m');
+    const etcContainer = document.getElementById('bottomTabContentEtc');
 
     listContainer.innerHTML = '';
     keepContainer.innerHTML = '';
     aged1mContainer.innerHTML = '';
-    aged2mContainer.innerHTML = '';
     aged3mContainer.innerHTML = '';
+    etcContainer.innerHTML = '';
 
     const activeAll = tasks.filter(t => t.status === 'active');
     const keepTasks = tasks.filter(t => t.status === 'keep');
 
     const topActiveTasks = [];
     const aged1mTasks = [];
-    const aged2mTasks = [];
     const aged3mTasks = [];
+    const etcTasks = [];
 
     activeAll.forEach(t => {
-      // 최우선(🔥) 표시된 항목은 30일이 지나도 항상 상단 1,2,3... 자리에 유지
+      // 최우선(🔥) 표시된 항목은 항상 상단 유지
       if (t.urgent) {
         topActiveTasks.push(t);
         return;
       }
-      const bucket = getTaskAgeBucket(t);
+      const bucket = getTaskReleaseBucket(t);
       if (bucket === '3m') aged3mTasks.push(t);
-      else if (bucket === '2m') aged2mTasks.push(t);
       else if (bucket === '1m') aged1mTasks.push(t);
+      else if (bucket === 'etc') etcTasks.push(t);
       else topActiveTasks.push(t);
     });
 
@@ -4214,54 +4195,53 @@
     if (orderedTop.length === 0) {
       listContainer.innerHTML = '<div style="text-align:center; color:#94a3b8; padding:20px 0; font-size:13px;">진행 중인 우선 작업이 없습니다.</div>';
     } else {
-      orderedTop.forEach((t, idx) => {
+      orderedTop.forEach(t => {
         const rowClass = t.urgent ? 'urgent-row' : '';
-        const badge = t.urgent ? `🔥${idx + 1}` : `${idx + 1}`;
-        listContainer.appendChild(buildTodoRowElement(t, badge, rowClass, t.urgent, false));
+        listContainer.appendChild(buildTodoRowElement(t, rowClass, false));
       });
     }
 
     // 탭 카운트 업데이트
     document.getElementById('tabCountKeep').textContent = keepTasks.length;
     document.getElementById('tabCount1m').textContent = aged1mTasks.length;
-    document.getElementById('tabCount2m').textContent = aged2mTasks.length;
     document.getElementById('tabCount3m').textContent = aged3mTasks.length;
+    document.getElementById('tabCountEtc').textContent = etcTasks.length;
 
-    // 킵된것 탭
+    // [킵] 탭
     if (keepTasks.length === 0) {
       keepContainer.innerHTML = '<div class="tab-empty-msg">키핑 보관된 항목이 없습니다.</div>';
     } else {
       keepTasks.forEach(t => {
-        const el = buildTodoRowElement(t, 'K', '', false, true);
+        const el = buildTodoRowElement(t, '', true);
         el.style.border = '1px dashed #f59e0b';
         keepContainer.appendChild(el);
       });
     }
 
-    // +1먼스 (30~59일)
+    // [1M+] (개봉 후 30~89일)
     if (aged1mTasks.length === 0) {
-      aged1mContainer.innerHTML = '<div class="tab-empty-msg">30~59일 경과된 항목이 없습니다.</div>';
+      aged1mContainer.innerHTML = '<div class="tab-empty-msg">개봉 후 1개월 이상 지난 항목이 없습니다.</div>';
     } else {
-      aged1mTasks.forEach((t, idx) => {
-        aged1mContainer.appendChild(buildTodoRowElement(t, idx + 1, 'aged-1m', false, false));
+      aged1mTasks.forEach(t => {
+        aged1mContainer.appendChild(buildTodoRowElement(t, 'aged-1m', false));
       });
     }
 
-    // +2먼스 (60~89일)
-    if (aged2mTasks.length === 0) {
-      aged2mContainer.innerHTML = '<div class="tab-empty-msg">60~89일 경과된 항목이 없습니다.</div>';
-    } else {
-      aged2mTasks.forEach((t, idx) => {
-        aged2mContainer.appendChild(buildTodoRowElement(t, idx + 1, 'aged-2m', false, false));
-      });
-    }
-
-    // +3먼스+ (90일 이상)
+    // [3M+] (개봉 후 90일 이상)
     if (aged3mTasks.length === 0) {
-      aged3mContainer.innerHTML = '<div class="tab-empty-msg">90일 이상 경과된 항목이 없습니다.</div>';
+      aged3mContainer.innerHTML = '<div class="tab-empty-msg">개봉 후 3개월 이상 지난 항목이 없습니다.</div>';
     } else {
-      aged3mTasks.forEach((t, idx) => {
-        aged3mContainer.appendChild(buildTodoRowElement(t, idx + 1, 'aged-3m', false, false));
+      aged3mTasks.forEach(t => {
+        aged3mContainer.appendChild(buildTodoRowElement(t, 'aged-3m', false));
+      });
+    }
+
+    // [기타] (개봉일 미입력 / 일반 과업)
+    if (etcTasks.length === 0) {
+      etcContainer.innerHTML = '<div class="tab-empty-msg">개봉일 미입력 항목이 없습니다.</div>';
+    } else {
+      etcTasks.forEach(t => {
+        etcContainer.appendChild(buildTodoRowElement(t, 'aged-etc', false));
       });
     }
 
@@ -4408,8 +4388,8 @@
       handleAddTasks();
     }
 
-    // 상단 일반 활성 작업(30일 미만 & 최우선 아님)만 랜덤 스핀
-    let normalActive = tasks.filter(t => t.status === 'active' && !t.urgent && getTaskAgeBucket(t) === 'recent');
+    // 상단 일반 활성 작업(개봉 전/개봉 30일 미만 & 최우선 아님)만 랜덤 스핀
+    let normalActive = tasks.filter(t => t.status === 'active' && !t.urgent && getTaskReleaseBucket(t) === 'top');
     if (normalActive.length <= 1) {
       if (tasks.some(t => t.status === 'active' && t.urgent)) {
         showToast("🔥 최우선 항목은 상단에 고정됩니다.");
@@ -4424,20 +4404,18 @@
 
     let normalIdx = 0;
     tasks = tasks.map(t => {
-      if (t.status === 'active' && !t.urgent && getTaskAgeBucket(t) === 'recent') {
-        const item = normalActive[normalIdx++];
-        return item;
+      if (t.status === 'active' && !t.urgent && getTaskReleaseBucket(t) === 'top') {
+        return normalActive[normalIdx++];
       }
       return t;
     });
 
-    // priority 재정렬 (최우선 먼저)
     let p = 1;
     tasks.forEach(t => {
       if (t.status === 'active' && t.urgent) t.priority = p++;
     });
     tasks.forEach(t => {
-      if (t.status === 'active' && !t.urgent && getTaskAgeBucket(t) === 'recent') t.priority = p++;
+      if (t.status === 'active' && !t.urgent && getTaskReleaseBucket(t) === 'top') t.priority = p++;
     });
 
     renderTodoBoard();
