@@ -378,22 +378,10 @@
       max-width: 100%;
     }
     @media (max-width: 480px) {
-      .big-icon-links-bar {
-        gap: 4px;
-        padding: 6px;
-      }
-      .big-icon-card {
-        padding: 5px 2px;
-        gap: 3px;
-      }
-      .big-icon-card img {
-        width: 26px;
-        height: 26px;
-      }
-      .big-icon-card span {
-        font-size: 9px;
-        letter-spacing: -0.03em;
-      }
+      .big-icon-links-bar { gap: 4px; padding: 6px; }
+      .big-icon-card { padding: 5px 2px; gap: 3px; }
+      .big-icon-card img { width: 26px; height: 26px; }
+      .big-icon-card span { font-size: 9px; letter-spacing: -0.03em; }
     }
 
     /* 리뷰 리스트 */
@@ -430,12 +418,8 @@
       border-left-color: #94a3b8;
       opacity: 0.72;
     }
-    .review-item.blocked-review a {
-      color: #64748b;
-    }
-    .review-item.blocked-review .review-media-tag {
-      color: #64748b;
-    }
+    .review-item.blocked-review a { color: #64748b; }
+    .review-item.blocked-review .review-media-tag { color: #64748b; }
     .blocked-tag-badge {
       display: inline-block;
       background: #e2e8f0;
@@ -554,9 +538,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .quick-expand-btn:hover {
-      background: #e0e7ff;
-    }
+    .quick-expand-btn:hover { background: #e0e7ff; }
 
     .expanded-drawer {
       margin-top: 10px;
@@ -1022,7 +1004,7 @@
     .btn-del { background: var(--red); }
     .btn-keep { background: var(--amber); }
 
-    /* 하단 탭 영역: [킵] [1M+] [3M+] [기타] */
+    /* 하단 탭 영역: [Keep] [Within 2M] [Over 2M] [Etc] */
     .bottom-tabs-section {
       margin-top: 16px;
       padding-top: 12px;
@@ -1040,7 +1022,7 @@
       background: #f8fafc;
       color: #475569;
       border-radius: 8px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -1321,9 +1303,7 @@
       font-size: 12px;
       outline: none;
     }
-    .hotkey-edit-row input:focus {
-      border-color: var(--primary);
-    }
+    .hotkey-edit-row input:focus { border-color: var(--primary); }
     .hotkey-editor-actions {
       display: flex;
       justify-content: space-between;
@@ -1479,7 +1459,7 @@
     <div class="card">
       <div class="card-title">
         <span>🎯 Task Priority To-Do List</span>
-        <span style="font-size:11px; font-weight:600; color:var(--subtext);">🔥=고정 · 개봉일 기준 분류</span>
+        <span style="font-size:11px; font-weight:600; color:var(--subtext);">🔥=상단고정 · 개봉일 2개월 기준</span>
       </div>
 
       <div class="todo-input-bar">
@@ -1488,23 +1468,23 @@
         <button class="btn-spin-action" onclick="shuffleCurrentTasks()" title="순서 재지정 (일괄 스핀 · 최우선 제외)">🔀</button>
       </div>
 
-      <!-- 상단: 개봉일 미도래 또는 개봉 후 30일 미만 (최우선 항상 위) -->
+      <!-- 상단: 최우선(🔥) 고정 + 개봉일 미도래/개봉 후 30일 미만 -->
       <div id="todoListContainer" class="todo-list-container"></div>
 
-      <!-- 하단 탭: [킵] / [1M+] / [3M+] / [기타] -->
+      <!-- 하단 탭: [Keep] / [Within 2M] / [Over 2M] / [Etc] -->
       <div class="bottom-tabs-section" id="bottomTabsSection">
         <div class="bottom-tab-bar">
           <button type="button" class="bottom-tab-btn tab-keep active" id="tabBtnKeep" onclick="switchBottomTab('keep')">
-            킵 <span class="tab-count-pill" id="tabCountKeep">0</span>
+            Keep <span class="tab-count-pill" id="tabCountKeep">0</span>
           </button>
-          <button type="button" class="bottom-tab-btn tab-1m" id="tabBtn1m" onclick="switchBottomTab('1m')">
-            1M+ <span class="tab-count-pill" id="tabCount1m">0</span>
+          <button type="button" class="bottom-tab-btn tab-1m" id="tabBtn1m" onclick="switchBottomTab('1m')" title="개봉일 기준 2개월(60일) 이내">
+            Within 2M <span class="tab-count-pill" id="tabCount1m">0</span>
           </button>
-          <button type="button" class="bottom-tab-btn tab-3m" id="tabBtn3m" onclick="switchBottomTab('3m')">
-            3M+ <span class="tab-count-pill" id="tabCount3m">0</span>
+          <button type="button" class="bottom-tab-btn tab-3m" id="tabBtn3m" onclick="switchBottomTab('3m')" title="개봉일 기준 2개월(60일) 이상">
+            Over 2M <span class="tab-count-pill" id="tabCount3m">0</span>
           </button>
-          <button type="button" class="bottom-tab-btn tab-etc" id="tabBtnEtc" onclick="switchBottomTab('etc')">
-            기타 <span class="tab-count-pill" id="tabCountEtc">0</span>
+          <button type="button" class="bottom-tab-btn tab-etc" id="tabBtnEtc" onclick="switchBottomTab('etc')" title="개봉일 미입력 / 일반 과업">
+            Etc <span class="tab-count-pill" id="tabCountEtc">0</span>
           </button>
         </div>
 
@@ -1516,7 +1496,7 @@
     </div>
   </div>
 
-  <!-- 메인 2: 작업완료 창고 뷰 (최신순) - 영화 중심 -->
+  <!-- 메인 2: 작업완료 창고 뷰 (최신순) -->
   <div id="viewArchive" style="display: none;">
     <div class="card">
       <div class="card-title">
@@ -1528,7 +1508,7 @@
     </div>
   </div>
 
-  <!-- 메인 3: 전체 개봉일 타임라인 뷰 - 영화 전용 (무비팝 포함) -->
+  <!-- 메인 3: 전체 개봉일 타임라인 뷰 -->
   <div id="viewTimeline" style="display: none;">
     <div class="card">
       <div class="card-title">
@@ -1546,7 +1526,7 @@
     </div>
   </div>
 
-  <!-- 메인 3-B: 책 목록 뷰 (최신순 10개 + 더보기) -->
+  <!-- 메인 3-B: 책 목록 뷰 -->
   <div id="viewBook" style="display: none;">
     <div class="card">
       <div class="card-title">
@@ -1561,7 +1541,7 @@
     </div>
   </div>
 
-  <!-- 메인 3-C: 공연 목록 뷰 (최신순 10개 + 더보기) -->
+  <!-- 메인 3-C: 공연 목록 뷰 -->
   <div id="viewStage" style="display: none;">
     <div class="card">
       <div class="card-title">
@@ -1576,7 +1556,7 @@
     </div>
   </div>
 
-  <!-- 메인 3-D: 무비팝(다운/보관 영화) 목록 뷰 (최신순 10개 + 더보기) -->
+  <!-- 메인 3-D: 무비팝 목록 뷰 -->
   <div id="viewMoviepop" style="display: none;">
     <div class="card">
       <div class="card-title">
@@ -1591,7 +1571,7 @@
     </div>
   </div>
 
-  <!-- 메인 4: 상세 뷰 (영화 / 책 / 공연 / 무비팝 공용) -->
+  <!-- 메인 4: 상세 뷰 -->
   <div id="viewMovieDetail" style="display: none;">
     <div class="card">
       <div class="movie-detail-header">
@@ -1615,24 +1595,20 @@
         </div>
       </div>
 
-      <!-- 핵심 채널 아이콘 링크 (입력된 것만 노출 · 모바일 한 줄) -->
       <div id="bigIconLinksArea" class="big-icon-links-bar"></div>
 
-      <!-- 매체별 리뷰 링크 -->
       <div class="card-title" style="font-size: 14px; margin-bottom: 8px;">
         <span>📝 매체별 리뷰/자료 링크 (<span id="reviewCountLabel">0</span>)</span>
       </div>
       <div id="movieReviewsArea"></div>
       <button id="btnReviewsLoadMore" class="btn-load-more" onclick="loadMoreReviews()" style="display:none;">▼ 리뷰 더보기 (+10)</button>
 
-      <!-- 접속 불가 URL 일괄 회색화/하단 이동 도구 -->
       <div class="blocked-bulk-bar">
         <input type="text" id="blockedUrlBulkInput" class="blocked-bulk-input" placeholder="접속 안 된 URL 붙여넣기 (여러 개 줄바꿈/쉼표 구분) → 회색 처리 후 하단 이동">
         <button type="button" class="btn-mini-tool" onclick="applyBlockedUrlsFromInput()">🚫 막힌 URL 하단 이동</button>
         <button type="button" class="btn-mini-tool" onclick="clearBlockedUrls()">회색 해제</button>
       </div>
 
-      <!-- 리뷰 링크 추가 등록 -->
       <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border);">
         <div style="font-size: 12px; font-weight: 600; color:var(--subtext); margin-bottom: 6px;">+ 새 리뷰 링크 등록 (※ google.com/search 검색결과 주소는 자동 제외됨)</div>
         <div style="display: flex; gap: 6px; margin-bottom: 6px;">
@@ -1643,7 +1619,6 @@
         <button class="btn-submit-main" style="padding: 8px; font-size: 13px;" onclick="handleAddReviewOnly()">리뷰 링크 추가</button>
       </div>
 
-      <!-- [리뷰링크추가] 하단 간결 액션바 -->
       <div class="quick-action-strip">
         <span class="quick-run-label">[Run!</span>
         <button type="button" class="quick-action-btn" onclick="copyAllMovieUrls()" title="위에 등록된 전체 URL 뭉치 복사">URLs</button>
@@ -1657,7 +1632,6 @@
         <button type="button" class="quick-expand-btn" id="btnToggleQuickDrawer" onclick="toggleQuickDrawer()">(펼치기)</button>
       </div>
 
-      <!-- 펼치기 시 표시되는 상세 입력/열기 도구 -->
       <div id="quickDrawerArea" class="expanded-drawer" style="display:none;">
         <div class="drawer-open-icons">
           <button type="button" class="drawer-icon-btn" onclick="openYoutubeReviewSearch()" title="유튜브 검색 열기">📺 유튜브 열기</button>
@@ -2062,6 +2036,13 @@
     return isNaN(d) ? 0 : d;
   }
 
+  function toStrictBool(val) {
+    if (val === true) return true;
+    if (val === false || val === null || val === undefined || val === '') return false;
+    const s = String(val).trim().toLowerCase();
+    return s === 'true' || s === '1' || s === 'y' || s === 'yes';
+  }
+
   function enrichAndSyncTaskMeta(taskList) {
     const metaMap = getTaskMetaMap();
     let changed = false;
@@ -2071,9 +2052,12 @@
       const id = String(t.id || '').trim();
       const saved = (id && metaMap[id]) ? metaMap[id] : {};
       let createdAt = parseDateValue(t.createdAt) || parseDateValue(saved.createdAt) || parseTimestampFromTaskId(id) || now;
-      const urgent = typeof t.urgent === 'boolean' ? t.urgent : !!saved.urgent;
 
-      if (id && (!metaMap[id] || metaMap[id].createdAt !== createdAt || !!metaMap[id].urgent !== urgent)) {
+      // 로컬에 저장된 urgent가 있으면 우선 신뢰 (서버 동기화 지연/문자열 누락 방지)
+      const hasSavedUrgent = typeof saved.urgent === 'boolean';
+      const urgent = hasSavedUrgent ? saved.urgent : toStrictBool(t.urgent);
+
+      if (id && (!metaMap[id] || metaMap[id].createdAt !== createdAt || metaMap[id].urgent !== urgent)) {
         metaMap[id] = { createdAt, urgent };
         changed = true;
       }
@@ -2095,12 +2079,12 @@
     saveTaskMetaMap(metaMap);
   }
 
-  /* ================== 개봉일 기준 분류 (top / 1m / 3m / etc) ================== */
+  /* ================== 개봉일 기준 분류 (top / 1m: Within 2M / 3m: Over 2M / etc) ================== */
   function getTaskReleaseBucket(task) {
     const matched = findMovieData(task.text, task.movieId);
     const rawDate = matched && matched["개봉일"] ? String(matched["개봉일"]).trim().substring(0, 10) : '';
 
-    // 개봉일이 없거나 형식이 맞지 않으면 [기타]
+    // 개봉일이 없거나 형식이 맞지 않으면 [Etc]
     if (!rawDate || !/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
       return 'etc';
     }
@@ -2111,9 +2095,9 @@
     if (isNaN(relMs)) return 'etc';
 
     const daysSinceRelease = Math.floor((todayMs - relMs) / MS_PER_DAY);
-    if (daysSinceRelease >= 90) return '3m';
-    if (daysSinceRelease >= 30) return '1m';
-    return 'top';
+    if (daysSinceRelease >= 60) return '3m'; // Over 2M (개봉 60일 이상 경과)
+    if (daysSinceRelease >= 30) return '1m'; // Within 2M (개봉 30~59일 경과)
+    return 'top';                            // 상단 메인 (개봉 전 또는 개봉 30일 미만)
   }
 
   function switchBottomTab(tabName) {
@@ -2138,12 +2122,17 @@
     target.urgent = !target.urgent;
     setTaskUrgentMeta(id, target.urgent);
 
+    // 만약 Keep 상태의 항목을 불꽃 고정하면 상단 고정으로 볼 수 있도록 active로 승격
+    if (target.urgent && target.status === 'keep') {
+      target.status = 'active';
+    }
+
     renderTodoBoard();
     syncTodoServer();
     showToast(target.urgent ? "🔥 최우선 작업으로 상단 고정했습니다." : "최우선 고정을 해제했습니다.");
   }
 
-  /* ================== 핵심 채널 아이콘 바 (입력된 것만 노출) ================== */
+  /* ================== 핵심 채널 아이콘 바 ================== */
   function renderBigIconLinks(movie) {
     const area = document.getElementById('bigIconLinksArea');
     if (!area || !movie) return;
@@ -2470,7 +2459,7 @@
     reader.readAsText(file, 'utf-8');
   }
 
-  /* ================== 카테고리(영화/책/공연/무비팝) 헬퍼 ================== */
+  /* ================== 카테고리 헬퍼 ================== */
   function normalizeCategory(raw) {
     const val = String(raw || '').trim().toLowerCase();
     if (val === 'book' || val === '책' || val === '[책]') return 'book';
@@ -2830,20 +2819,14 @@
               note: t["비고"] || '',
               completedAt: t["완료일시"] || 0,
               createdAt: t["등록일시"] || t["createdAt"] || 0,
-              urgent: !!(t["최우선"] || t["urgent"])
+              urgent: toStrictBool(t["최우선"]) || toStrictBool(t["urgent"])
             }));
             tasks = enrichAndSyncTaskMeta(rawTasks);
           }
           renderTodoBoard();
-          if (document.getElementById('viewBook').style.display === 'block') {
-            renderCategoryListView('book');
-          }
-          if (document.getElementById('viewStage').style.display === 'block') {
-            renderCategoryListView('stage');
-          }
-          if (document.getElementById('viewMoviepop').style.display === 'block') {
-            renderCategoryListView('moviepop');
-          }
+          if (document.getElementById('viewBook').style.display === 'block') renderCategoryListView('book');
+          if (document.getElementById('viewStage').style.display === 'block') renderCategoryListView('stage');
+          if (document.getElementById('viewMoviepop').style.display === 'block') renderCategoryListView('moviepop');
           if (currentMovie) updateMovieTargetButtonUI();
         }
       })
@@ -2963,7 +2946,6 @@
     return '';
   }
 
-  /* 표출 순서: [G][R][R][LB][W][N][K][E][B][P][A][C][D][H][I][Z] [✨][✨][✨][노트북] */
   function getPlatformBadgesHTML(movie, size = 'default') {
     if (!movie) return '';
     const badges = [
@@ -3776,17 +3758,13 @@
   function moveRowUp(btn) {
     const currentRow = btn.closest('.review-dynamic-row');
     const prevRow = currentRow.previousElementSibling;
-    if (prevRow) {
-      currentRow.parentNode.insertBefore(currentRow, prevRow);
-    }
+    if (prevRow) currentRow.parentNode.insertBefore(currentRow, prevRow);
   }
 
   function moveRowDown(btn) {
     const currentRow = btn.closest('.review-dynamic-row');
     const nextRow = currentRow.nextElementSibling;
-    if (nextRow) {
-      currentRow.parentNode.insertBefore(nextRow, currentRow);
-    }
+    if (nextRow) currentRow.parentNode.insertBefore(nextRow, currentRow);
   }
 
   function confirmDeleteRow(btn) {
@@ -4114,7 +4092,7 @@
     return !!findMovieData(title, movieId);
   }
 
-  /* ================== 투두 보드 렌더링 (숫자/날짜 제거 + 개봉일 기준 탭 분류) ================== */
+  /* ================== 투두 보드 렌더링 ================== */
   function buildTodoRowElement(t, rowClass, showKeepRestoreBtn) {
     const matchedMovie = findMovieData(t.text, t.movieId);
     const displayTitle = matchedMovie ? matchedMovie["영화제목"] : t.text;
@@ -4175,7 +4153,7 @@
     const etcTasks = [];
 
     activeAll.forEach(t => {
-      // 최우선(🔥) 표시된 항목은 항상 상단 유지
+      // 최우선(🔥) 표시된 항목은 개봉일과 무관하게 무조건 상단 고정
       if (t.urgent) {
         topActiveTasks.push(t);
         return;
@@ -4187,7 +4165,7 @@
       else topActiveTasks.push(t);
     });
 
-    // 상단 정렬: 최우선(urgent) 항상 맨 위, 그 아래 일반 활성 작업
+    // 상단 정렬: 최우선(urgent) 항상 맨 위
     const urgentTop = topActiveTasks.filter(t => t.urgent);
     const normalTop = topActiveTasks.filter(t => !t.urgent);
     const orderedTop = [...urgentTop, ...normalTop];
@@ -4207,7 +4185,7 @@
     document.getElementById('tabCount3m').textContent = aged3mTasks.length;
     document.getElementById('tabCountEtc').textContent = etcTasks.length;
 
-    // [킵] 탭
+    // [Keep]
     if (keepTasks.length === 0) {
       keepContainer.innerHTML = '<div class="tab-empty-msg">키핑 보관된 항목이 없습니다.</div>';
     } else {
@@ -4218,25 +4196,25 @@
       });
     }
 
-    // [1M+] (개봉 후 30~89일)
+    // [Within 2M] (개봉 후 30~59일)
     if (aged1mTasks.length === 0) {
-      aged1mContainer.innerHTML = '<div class="tab-empty-msg">개봉 후 1개월 이상 지난 항목이 없습니다.</div>';
+      aged1mContainer.innerHTML = '<div class="tab-empty-msg">개봉 후 2개월 이내(30~59일) 항목이 없습니다.</div>';
     } else {
       aged1mTasks.forEach(t => {
         aged1mContainer.appendChild(buildTodoRowElement(t, 'aged-1m', false));
       });
     }
 
-    // [3M+] (개봉 후 90일 이상)
+    // [Over 2M] (개봉 후 60일 이상)
     if (aged3mTasks.length === 0) {
-      aged3mContainer.innerHTML = '<div class="tab-empty-msg">개봉 후 3개월 이상 지난 항목이 없습니다.</div>';
+      aged3mContainer.innerHTML = '<div class="tab-empty-msg">개봉 후 2개월 이상(60일+) 지난 항목이 없습니다.</div>';
     } else {
       aged3mTasks.forEach(t => {
         aged3mContainer.appendChild(buildTodoRowElement(t, 'aged-3m', false));
       });
     }
 
-    // [기타] (개봉일 미입력 / 일반 과업)
+    // [Etc] (개봉일 미입력 / 일반 과업)
     if (etcTasks.length === 0) {
       etcContainer.innerHTML = '<div class="tab-empty-msg">개봉일 미입력 항목이 없습니다.</div>';
     } else {
@@ -4388,7 +4366,6 @@
       handleAddTasks();
     }
 
-    // 상단 일반 활성 작업(개봉 전/개봉 30일 미만 & 최우선 아님)만 랜덤 스핀
     let normalActive = tasks.filter(t => t.status === 'active' && !t.urgent && getTaskReleaseBucket(t) === 'top');
     if (normalActive.length <= 1) {
       if (tasks.some(t => t.status === 'active' && t.urgent)) {
@@ -4475,7 +4452,7 @@
     });
   }
 
-  /* ================== 영화 개봉일 타임라인 (영화 + 무비팝 포함) ================== */
+  /* ================== 영화 개봉일 타임라인 ================== */
   function renderFullTimeline() {
     const pastContainer = document.getElementById('timelinePastContainer');
     const futureContainer = document.getElementById('timelineFutureContainer');
